@@ -4,8 +4,10 @@
 # derived once from the puppetlabs-netscaler 1.x sources and is maintained by
 # hand; run `rake generate:compat` after a change to refresh the
 # lib/puppet/type/netscaler_*.rb files. `autorequire` maps a NITRO resource
-# to the compat attribute (Symbol) or title part (String) naming it; both its
-# netscaler_* and nitro_* types are autorequired. An attribute's `not_sent`
+# to the compat attribute (Symbol) or title part (String) naming it, or to a
+# list of them; both its netscaler_* and nitro_* types are autorequired. The
+# compat types keep puppetlabs-netscaler's autorequires and add those of
+# their nitro_* type. An attribute's `not_sent`
 # lists values NITRO reports but refuses on a write: as puppetlabs-netscaler
 # did, they are accepted and compared, but left out of requests. Special
 # cases live in the lib/puppet/provider/netscaler_* providers. `summary`, when
@@ -122,6 +124,8 @@ module PuppetX
       },
       'netscaler_lbvserver' => {
         nitro: 'lbvserver',
+        # Ordering (autorequire), as nitro_lbvserver
+        autorequire: { 'lbvserver' => [:backup_virtual_server, :push_virtual_server_name] },
         doc: "Manage Load Balanced VServer on the NetScaler appliance.",
         attributes: {
           service_type: { api: 'servicetype', kind: :upcase, init_only: true, desc: "Protocol used by the service (also called the service type). Valid options: HTTP, FTP, TCP, UDP, SSL, SSL_BRIDGE, SSL_TCP, DTLS, NNTP, DNS, DHCPRA, ANY, SIP_UDP, DNS_TCP, RTSP, PUSH, SSL_PUSH, RADIUS, RDP, MYSQL, MSSQL, DIAMETER, SSL_DIAMETER, TFTP, ORACLE." },
@@ -355,8 +359,9 @@ module PuppetX
       },
       'netscaler_csvserver' => {
         nitro: 'csvserver',
-        # Ordering (autorequire), as puppetlabs-netscaler declared it
-        autorequire: { 'lbvserver' => :default_lbvserver },
+        # Ordering (autorequire): default_lbvserver as puppetlabs-netscaler
+        # declared it, the others as nitro_csvserver
+        autorequire: { 'lbvserver' => [:default_lbvserver, :push_virtual_server_name], 'csvserver' => :backup_virtual_server },
         doc: "Manage Content Switching VServer on the NetScaler appliance.",
         attributes: {
           purge_bindings: { kind: :string, ignored: "it did not work in puppetlabs-netscaler, and this module has no rewrite or responder policy bindings", desc: "Remove the rewrite and responder policy bindings of the virtual server that the catalog does not declare." },
@@ -455,6 +460,8 @@ module PuppetX
       },
       'netscaler_sslcertkey' => {
         nitro: 'sslcertkey',
+        # Ordering (autorequire), as nitro_sslcertkey
+        autorequire: { 'sslcertkey' => :linkcert_keyname },
         doc: "Configuration for Imported Certfile resource",
         attributes: {
           certificate_filename: { api: 'cert', kind: :string, init_only: true, desc: "Name of and, optionally, path to the X509 certificate file that is used to form the certificate-key pair. If you use the netscaler_file resource you will need a full path eg /nsconfig/server.cert. This may throw an error the first time you apply the manifest" },
@@ -472,6 +479,10 @@ module PuppetX
       },
       'netscaler_sslvserver' => {
         nitro: 'sslvserver_sslcertkey_binding',
+        # Ordering (autorequire), as nitro_sslvserver_sslcertkey_binding,
+        # except the SSL vserver settings: an `sslvserver` entry would also
+        # point netscaler_sslvserver (this type, a binding) at itself
+        autorequire: { 'lbvserver' => 'vservername', 'csvserver' => 'vservername', 'sslcertkey' => 'certkeyname' },
         doc: "Configuration for SSL virtual server resource.",
         title_format: '%{vservername}/%{certkeyname}',
         title_pattern: %r{\A(?<vservername>[^/]+)/(?<certkeyname>.+)\z},

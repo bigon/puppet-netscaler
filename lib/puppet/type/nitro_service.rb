@@ -18,6 +18,8 @@ The title is the NITRO `name`.
   autorequire: {
     nitro_server: '$servername',
     netscaler_server: '$servername',
+    nitro_lbmonitor: '$monitor_name_svc',
+    netscaler_lbmonitor: '$monitor_name_svc',
   },
   attributes: {
     ensure: {

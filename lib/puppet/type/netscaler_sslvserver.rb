@@ -52,6 +52,15 @@ Puppet::ResourceApi.register_type(
   },
 )
 
+# Ordering (autorequire)
+type = Puppet::Type.type(:netscaler_sslvserver)
+type.autorequire(:netscaler_lbvserver) { self[:name].to_s[%r{\A(?<vservername>[^/]+)/(?<certkeyname>.+)\z}, 'vservername'] }
+type.autorequire(:nitro_lbvserver) { self[:name].to_s[%r{\A(?<vservername>[^/]+)/(?<certkeyname>.+)\z}, 'vservername'] }
+type.autorequire(:netscaler_csvserver) { self[:name].to_s[%r{\A(?<vservername>[^/]+)/(?<certkeyname>.+)\z}, 'vservername'] }
+type.autorequire(:nitro_csvserver) { self[:name].to_s[%r{\A(?<vservername>[^/]+)/(?<certkeyname>.+)\z}, 'vservername'] }
+type.autorequire(:netscaler_sslcertkey) { self[:name].to_s[%r{\A(?<vservername>[^/]+)/(?<certkeyname>.+)\z}, 'certkeyname'] }
+type.autorequire(:nitro_sslcertkey) { self[:name].to_s[%r{\A(?<vservername>[^/]+)/(?<certkeyname>.+)\z}, 'certkeyname'] }
+
 # The transport caches the NITRO listings per device; no Resource API get cache
 if Puppet::Type.type(:netscaler_sslvserver).respond_to?(:rsapi_provider_get_cache)
   Puppet::Type.type(:netscaler_sslvserver).define_singleton_method(:rsapi_provider_get_cache) { Puppet::ResourceApi::ProviderGetCache.new }

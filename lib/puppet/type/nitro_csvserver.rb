@@ -15,6 +15,12 @@ Configuration for CS virtual server resource. Attributes map 1:1 onto the NITRO 
 The title is the NITRO `name`.
   EOS
   features: ['remote_resource', 'simple_get_filter', 'canonicalize'],
+  autorequire: {
+    nitro_csvserver: '$backupvserver',
+    netscaler_csvserver: '$backupvserver',
+    nitro_lbvserver: '$pushvserver',
+    netscaler_lbvserver: '$pushvserver',
+  },
   attributes: {
     ensure: {
       type: 'Enum[present, absent]',

@@ -165,7 +165,7 @@ Puppet::ResourceApi.register_type(
   },
 )
 
-# Ordering, as puppetlabs-netscaler declared it
+# Ordering (autorequire)
 type = Puppet::Type.type(:netscaler_service)
 type.autorequire(:netscaler_server) { self[:server_name] }
 type.autorequire(:nitro_server) { self[:server_name] }

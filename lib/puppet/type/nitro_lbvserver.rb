@@ -16,8 +16,8 @@ The title is the NITRO `name`.
   EOS
   features: ['remote_resource', 'simple_get_filter', 'canonicalize'],
   autorequire: {
-    nitro_lbvserver: '$backupvserver',
-    netscaler_lbvserver: '$backupvserver',
+    nitro_lbvserver: ['$backupvserver', '$pushvserver'],
+    netscaler_lbvserver: ['$backupvserver', '$pushvserver'],
   },
   attributes: {
     ensure: {

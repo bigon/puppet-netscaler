@@ -369,6 +369,11 @@ Puppet::ResourceApi.register_type(
   },
 )
 
+# Ordering (autorequire)
+type = Puppet::Type.type(:netscaler_lbvserver)
+type.autorequire(:netscaler_lbvserver) { [self[:backup_virtual_server], self[:push_virtual_server_name]].compact }
+type.autorequire(:nitro_lbvserver) { [self[:backup_virtual_server], self[:push_virtual_server_name]].compact }
+
 # The transport caches the NITRO listings per device; no Resource API get cache
 if Puppet::Type.type(:netscaler_lbvserver).respond_to?(:rsapi_provider_get_cache)
   Puppet::Type.type(:netscaler_lbvserver).define_singleton_method(:rsapi_provider_get_cache) { Puppet::ResourceApi::ProviderGetCache.new }

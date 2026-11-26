@@ -62,13 +62,16 @@ module CompatGenerator
     deps = compat.fetch(:autorequire, {})
     return '' if deps.empty?
 
-    lines = ['', '# Ordering, as puppetlabs-netscaler declared it', "type = Puppet::Type.type(:#{type_name})"]
-    deps.each do |nitro, source|
-      value = if source.is_a?(Symbol)
-                "self[:#{source}]"
-              else
-                "self[:name].to_s[%r{#{compat[:title_pattern].source}}, '#{source}']"
-              end
+    lines = ['', '# Ordering (autorequire)', "type = Puppet::Type.type(:#{type_name})"]
+    deps.each do |nitro, sources|
+      values = Array(sources).map do |source|
+        if source.is_a?(Symbol)
+          "self[:#{source}]"
+        else
+          "self[:name].to_s[%r{#{compat[:title_pattern].source}}, '#{source}']"
+        end
+      end
+      value = (values.size == 1) ? values.first : "[#{values.join(', ')}].compact"
       %W[netscaler_#{nitro} nitro_#{nitro}].each do |target|
         lines << "type.autorequire(:#{target}) { #{value} }"
       end

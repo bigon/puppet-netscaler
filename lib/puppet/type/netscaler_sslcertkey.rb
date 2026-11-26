@@ -80,6 +80,11 @@ Puppet::ResourceApi.register_type(
   },
 )
 
+# Ordering (autorequire)
+type = Puppet::Type.type(:netscaler_sslcertkey)
+type.autorequire(:netscaler_sslcertkey) { self[:linkcert_keyname] }
+type.autorequire(:nitro_sslcertkey) { self[:linkcert_keyname] }
+
 # Redact the secrets in events, also when given as a plain String
 Puppet::Type.type(:netscaler_sslcertkey).class_eval do
   def set_sensitive_parameters(sensitive_parameters)

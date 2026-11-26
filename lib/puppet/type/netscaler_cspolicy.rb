@@ -49,7 +49,7 @@ Puppet::ResourceApi.register_type(
   },
 )
 
-# Ordering, as puppetlabs-netscaler declared it
+# Ordering (autorequire)
 type = Puppet::Type.type(:netscaler_cspolicy)
 type.autorequire(:netscaler_csaction) { self[:action] }
 type.autorequire(:nitro_csaction) { self[:action] }

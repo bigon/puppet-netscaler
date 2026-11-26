@@ -43,7 +43,7 @@ Puppet::ResourceApi.register_type(
   },
 )
 
-# Ordering, as puppetlabs-netscaler declared it
+# Ordering (autorequire)
 type = Puppet::Type.type(:netscaler_csvserver_cspolicy_binding)
 type.autorequire(:netscaler_csvserver) { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<policyname>.+)\z}, 'name'] }
 type.autorequire(:nitro_csvserver) { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<policyname>.+)\z}, 'name'] }

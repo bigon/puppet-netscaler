@@ -161,6 +161,8 @@ module PuppetX
       "autorequire" => {
         "nitro_server" => ["$servername"].freeze,
         "netscaler_server" => ["$servername"].freeze,
+        "nitro_lbmonitor" => ["$monitor_name_svc"].freeze,
+        "netscaler_lbmonitor" => ["$monitor_name_svc"].freeze,
       }.freeze,
       "doc" => "Configuration for service resource.",
       "nitro_version" => "14.1-73.58",
@@ -591,7 +593,10 @@ module PuppetX
       "rebind_exclude" => [].freeze,
       "update_with" => {}.freeze,
       "action_updates" => {}.freeze,
-      "autorequire" => {}.freeze,
+      "autorequire" => {
+        "nitro_lbmonitor" => ["$monitor_name_svc"].freeze,
+        "netscaler_lbmonitor" => ["$monitor_name_svc"].freeze,
+      }.freeze,
       "doc" => "Configuration for service group resource.",
       "nitro_version" => "14.1-73.58",
       "attributes" => {
@@ -1184,8 +1189,8 @@ module PuppetX
       "update_with" => {}.freeze,
       "action_updates" => {}.freeze,
       "autorequire" => {
-        "nitro_lbvserver" => ["$backupvserver"].freeze,
-        "netscaler_lbvserver" => ["$backupvserver"].freeze,
+        "nitro_lbvserver" => ["$backupvserver", "$pushvserver"].freeze,
+        "netscaler_lbvserver" => ["$backupvserver", "$pushvserver"].freeze,
       }.freeze,
       "doc" => "Configuration for Load Balancing Virtual Server resource.",
       "nitro_version" => "14.1-73.58",
@@ -3327,7 +3332,12 @@ module PuppetX
       "rebind_exclude" => [].freeze,
       "update_with" => {}.freeze,
       "action_updates" => {}.freeze,
-      "autorequire" => {}.freeze,
+      "autorequire" => {
+        "nitro_csvserver" => ["$backupvserver"].freeze,
+        "netscaler_csvserver" => ["$backupvserver"].freeze,
+        "nitro_lbvserver" => ["$pushvserver"].freeze,
+        "netscaler_lbvserver" => ["$pushvserver"].freeze,
+      }.freeze,
       "doc" => "Configuration for CS virtual server resource.",
       "nitro_version" => "14.1-73.58",
       "attributes" => {

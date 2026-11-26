@@ -39,7 +39,7 @@ Puppet::ResourceApi.register_type(
   },
 )
 
-# Ordering, as puppetlabs-netscaler declared it
+# Ordering (autorequire)
 type = Puppet::Type.type(:netscaler_csaction)
 type.autorequire(:netscaler_lbvserver) { self[:target_lbvserver] }
 type.autorequire(:nitro_lbvserver) { self[:target_lbvserver] }

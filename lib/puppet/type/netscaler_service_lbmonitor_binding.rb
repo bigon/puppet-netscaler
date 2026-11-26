@@ -35,7 +35,7 @@ Puppet::ResourceApi.register_type(
   },
 )
 
-# Ordering, as puppetlabs-netscaler declared it
+# Ordering (autorequire)
 type = Puppet::Type.type(:netscaler_service_lbmonitor_binding)
 type.autorequire(:netscaler_service) { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<monitor_name>.+)\z}, 'name'] }
 type.autorequire(:nitro_service) { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<monitor_name>.+)\z}, 'name'] }

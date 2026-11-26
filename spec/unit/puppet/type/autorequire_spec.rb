@@ -69,6 +69,44 @@ describe 'netscaler autorequires' do
     expect(Puppet::Type.type(:nitro_sslvserver_sslciphersuite_binding).type_definition.definition[:autorequire].keys).not_to include(:netscaler_sslvserver)
   end
 
+  it 'orders a vserver after its backup and push vservers' do
+    add(:nitro_lbvserver, 'backup', servicetype: 'HTTP')
+    add(:netscaler_lbvserver, 'push')
+    lb = add(:nitro_lbvserver, 'vs1', servicetype: 'HTTP', backupvserver: 'backup', pushvserver: 'push')
+    expect(required_by(lb)).to contain_exactly('Nitro_lbvserver[backup]', 'Netscaler_lbvserver[push]')
+    compat = add(:netscaler_lbvserver, 'vs2', backup_virtual_server: 'backup', push_virtual_server_name: 'push')
+    expect(required_by(compat)).to contain_exactly('Nitro_lbvserver[backup]', 'Netscaler_lbvserver[push]')
+  end
+
+  it 'orders a content switching vserver after its backup, push and default vservers' do
+    add(:nitro_csvserver, 'cs_backup', servicetype: 'HTTP')
+    add(:nitro_lbvserver, 'push', servicetype: 'HTTP')
+    add(:netscaler_lbvserver, 'default')
+    cs = add(:nitro_csvserver, 'cs1', servicetype: 'HTTP', backupvserver: 'cs_backup', pushvserver: 'push')
+    expect(required_by(cs)).to contain_exactly('Nitro_csvserver[cs_backup]', 'Nitro_lbvserver[push]')
+    compat = add(:netscaler_csvserver, 'cs2', backup_virtual_server: 'cs_backup', push_virtual_server_name: 'push', default_lbvserver: 'default')
+    expect(required_by(compat)).to contain_exactly('Nitro_csvserver[cs_backup]', 'Nitro_lbvserver[push]', 'Netscaler_lbvserver[default]')
+  end
+
+  it 'orders a service and a service group after the monitor named in monitor_name_svc' do
+    add(:nitro_lbmonitor, 'probe1', type: 'HTTP')
+    expect(required_by(add(:nitro_service, 'svc1', monitor_name_svc: 'probe1'))).to eq(['Nitro_lbmonitor[probe1]'])
+    expect(required_by(add(:nitro_servicegroup, 'sg1', monitor_name_svc: 'probe1'))).to eq(['Nitro_lbmonitor[probe1]'])
+  end
+
+  it 'orders a compat certificate after the one it links to' do
+    add(:nitro_sslcertkey, 'ca1')
+    expect(required_by(add(:netscaler_sslcertkey, 'cert1', linkcert_keyname: 'ca1'))).to eq(['Nitro_sslcertkey[ca1]'])
+  end
+
+  it 'orders a compat certificate binding after its vserver and certificate' do
+    add(:netscaler_lbvserver, 'vs1')
+    add(:netscaler_sslcertkey, 'cert1')
+    add(:nitro_sslvserver, 'vs1')
+    binding = add(:netscaler_sslvserver, 'vs1/cert1')
+    expect(required_by(binding)).to contain_exactly('Netscaler_lbvserver[vs1]', 'Netscaler_sslcertkey[cert1]')
+  end
+
   it 'requires nothing when the referenced entities are not managed' do
     expect(required_by(add(:netscaler_lbvserver_service_binding, 'vs1/svc1'))).to be_empty
     expect(required_by(add(:netscaler_service, 'svc1', server_name: 'web1'))).to be_empty

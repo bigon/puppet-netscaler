@@ -45,9 +45,10 @@ server:
   ip_addresses: [ipaddress, translationip, translationmask]
 service:
   ip_addresses: [ip, ipaddress]
-  autorequire: {servername: [server]}
+  autorequire: {servername: [server], monitor_name_svc: [lbmonitor]}
 servicegroup:
   ip_addresses: [nameserver]
+  autorequire: {monitor_name_svc: [lbmonitor]}
 servicegroup_servicegroupmember_binding:
   namevars: [servicegroupname, servername, port]
   title_pattern: '\A(?<servicegroupname>[^/]+)/(?<servername>.+):(?<port>\d+)\z'
@@ -62,7 +63,7 @@ lbvserver:
   # Nested AVP numbers, from parent to child
   ordered: [persistavpno]
   ip_addresses: [ipv46, ippattern, ipmask, netmask, persistmask]
-  autorequire: {backupvserver: [lbvserver]}
+  autorequire: {backupvserver: [lbvserver], pushvserver: [lbvserver]}
 lbvserver_service_binding:
   namevars: [name, servicename]
   autorequire: {name: [lbvserver], servicename: [service]}
@@ -87,6 +88,7 @@ servicegroup_lbmonitor_binding:
   autorequire: {servicegroupname: [servicegroup], monitor_name: [lbmonitor]}
 csvserver:
   ip_addresses: [ipv46, ippattern, ipmask, persistmask, backupip]
+  autorequire: {backupvserver: [csvserver], pushvserver: [lbvserver]}
 cspolicy:
   autorequire: {action: [csaction]}
 csaction:

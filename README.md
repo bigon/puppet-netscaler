@@ -183,7 +183,11 @@ the run. So are the counters the appliance reports as unavailable
 * **Ordering**: bindings are applied after the entities they bind, and a
   service after its server, without explicit `require`. This works across both
   families: a `nitro_*` binding waits for a `netscaler_*` vserver and the other
-  way round. The compat types keep the autorequires of puppetlabs-netscaler.
+  way round. Entities follow what they name too: a vserver its backup and
+  push vservers, a service or service group the monitor named in
+  `monitor_name_svc`, a certificate the one it links to. The compat types
+  keep the autorequires of puppetlabs-netscaler and add those of their
+  `nitro_*` type.
 * **Prefetch**: with `prefetch: true` (the default), each NITRO type is listed
   once per run (`GET /config/<type>`, or `?bulkbindings=yes` for bindings),
   and every lookup, including "does not exist yet", is answered from that

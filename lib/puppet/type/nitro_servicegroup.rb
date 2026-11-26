@@ -15,6 +15,10 @@ Configuration for service group resource. Attributes map 1:1 onto the NITRO `ser
 The title is the NITRO `servicegroupname`.
   EOS
   features: ['remote_resource', 'simple_get_filter', 'canonicalize'],
+  autorequire: {
+    nitro_lbmonitor: '$monitor_name_svc',
+    netscaler_lbmonitor: '$monitor_name_svc',
+  },
   attributes: {
     ensure: {
       type: 'Enum[present, absent]',

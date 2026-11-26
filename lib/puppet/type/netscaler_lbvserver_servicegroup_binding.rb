@@ -27,7 +27,7 @@ Puppet::ResourceApi.register_type(
   },
 )
 
-# Ordering, as puppetlabs-netscaler declared it
+# Ordering (autorequire)
 type = Puppet::Type.type(:netscaler_lbvserver_servicegroup_binding)
 type.autorequire(:netscaler_lbvserver) { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<servicegroupname>.+)\z}, 'name'] }
 type.autorequire(:nitro_lbvserver) { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<servicegroupname>.+)\z}, 'name'] }
