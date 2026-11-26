@@ -73,7 +73,8 @@ lbmonitor:
   write_only: [password, secondarypassword, radkey]
   sensitive: [password, secondarypassword, radkey, snmpcommunity, secureargs]
   init_only: [type]
-  ip_addresses: [destip, dispatcherip, hostipaddress, radnasip, radframedip, ipaddress]
+  ip_addresses:
+    [destip, dispatcherip, hostipaddress, radnasip, radframedip, ipaddress]
 service_lbmonitor_binding:
   namevars: [name, monitor_name]
   autorequire: {name: [service], monitor_name: [lbmonitor]}
