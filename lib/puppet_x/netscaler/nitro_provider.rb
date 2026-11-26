@@ -15,15 +15,18 @@ module PuppetX
         resource.select { |name, value| valid?(context, name, value) }
       end
 
+      # Checked with Puppet's public type system API (TypeParser, instance?)
       def valid?(context, name, value)
         @types ||= {}
         type = context.type.attributes.dig(name.to_sym, :type)
         return true if type.nil?
 
-        @types[name.to_sym] ||= Puppet::ResourceApi::DataTypeHandling.parse_puppet_type(name, type)
-        err = Puppet::ResourceApi::DataTypeHandling.try_validate(@types[name.to_sym], value, '')
-        context.debug("ignoring #{name}=#{value.inspect} returned by NITRO: #{err}") if err
-        err.nil?
+        @types[name.to_sym] ||= Puppet::Pops::Types::TypeParser.singleton.parse(type)
+        return true if @types[name.to_sym].instance?(value)
+
+        context.debug("ignoring #{name}=#{value.inspect} returned by NITRO: expects #{@types[name.to_sym]}, " \
+                      "got #{Puppet::Pops::Types::TypeCalculator.infer_set(value)}")
+        false
       end
     end
 
@@ -120,7 +123,9 @@ module PuppetX
       # Not for the desired state flush compares and passes to set: Resource
       # API (1.9 and 2.0) looks up every key of that hash as a type attribute
       # when it enforces init_only attributes, and crashes on :title
-      # (undefined method `[]' for nil). set adds the title afterwards.
+      # (undefined method `[]' for nil). set adds the title afterwards. The
+      # hashes do not tell the two cases apart (a resource from a compiled
+      # catalog comes without :title too), so the caller is looked up.
       def canonicalize(_context, resources)
         for_flush = flush_target_state?
         resources.each do |r|
@@ -159,7 +164,15 @@ module PuppetX
 
       private
 
-      # Called by Resource API's rsapi_canonicalized_target_state (see canonicalize)
+      # Called by Resource API's rsapi_canonicalized_target_state (see
+      # canonicalize).
+      #
+      # PRIVATE API: this relies on an internal method name of Resource API
+      # (rsapi_canonicalized_target_state, in puppet/resource_api.rb), which
+      # is not part of its public interface and may change in any release.
+      # A rename is caught by the binding scenarios of
+      # spec/integration/apply_spec.rb. It can go once Resource API's flush
+      # skips keys that are not type attributes when it enforces init_only.
       def flush_target_state?
         caller_locations(2, 3).any? { |l| l.label.to_s.end_with?('rsapi_canonicalized_target_state') }
       end
