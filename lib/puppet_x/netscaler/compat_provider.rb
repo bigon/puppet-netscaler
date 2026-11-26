@@ -76,7 +76,7 @@ module PuppetX
       def native(compat, attr)
         return nil if attr[:api].nil?
 
-        SPECS.fetch(compat[:nitro])['attributes'].values.find { |n| n['api'] == attr[:api] }
+        NitroResource.for(compat[:nitro]).attribute(attr[:api])
       end
 
       def puppet_type(attr)
@@ -102,10 +102,10 @@ module PuppetX
       end
 
       # A scalar in the canonical form of the backing nitro_* attribute (IP
-      # addresses as NITRO returns them, see NitroResource.canonical_ip)
+      # addresses as NITRO returns them, see NitroResource.canonical)
       def scalar(compat, attr, value)
         native = native(compat, attr)
-        (native && native['ip_address']) ? NitroResource.canonical_ip(value) : value
+        native ? NitroResource.canonical(native, value) : value
       end
 
       # NITRO's spelling of an enum value. puppetlabs-netscaler accepted any
