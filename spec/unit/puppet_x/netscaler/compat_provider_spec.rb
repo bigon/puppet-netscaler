@@ -123,6 +123,11 @@ describe PuppetX::Netscaler::CompatProvider do
       provider.set(context, change(nil, ensure: 'present', name: 's1', address: '2001:db8::1', comments: 'c'))
     end
 
+    it 'creates a server with a link-local address and its zone as IP based' do
+      expect(client).to receive(:post).with('server', { 'name' => 's1', 'ipaddress' => 'fe80::1%1' })
+      provider.set(context, change(nil, ensure: 'present', name: 's1', address: 'fe80::1%1'))
+    end
+
     it 'creates domain based servers' do
       expect(client).to receive(:post).with('server', { 'name' => 's1', 'domain' => 'www.example.com' })
       provider.set(context, change(nil, ensure: 'present', name: 's1', address: 'www.example.com'))

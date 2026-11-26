@@ -97,6 +97,20 @@ describe PuppetX::Netscaler::NitroResource do
     end
   end
 
+  describe '.ip_address?' do
+    it 'accepts one IPv4 or IPv6 address' do
+      ['10.0.0.1', '010.001.002.003', '0.0.0.0', '2001:DB8::1', '::', '::ffff:10.0.0.1', 'fe80::1%1', 'fe80::1%eth0'].each do |value|
+        expect(described_class).to be_ip_address(value)
+      end
+    end
+
+    it 'refuses prefixes, brackets, names and other values' do
+      ['10.0.0.0/24', '2001:db8::/32', '[2001:db8::1]', '256.1.2.3', '1.2.3', '2001:db8::g', 'web.example.com', 'cafe', '', '%1', nil, 80].each do |value|
+        expect(described_class).not_to be_ip_address(value)
+      end
+    end
+  end
+
   describe '.canonical_ip' do
     # Each pair: what was sent to a NetScaler CPX, what NITRO returned
     {
@@ -110,6 +124,7 @@ describe PuppetX::Netscaler::NitroResource do
       '010.001.002.003' => '10.1.2.3',
       '10.01.2.9' => '10.1.2.9',
       '255.255.255.000' => '255.255.255.0',
+      'FE80::0001%1' => 'fe80::1%1',
     }.each do |sent, returned|
       it "reads #{sent} as #{returned}, like NITRO" do
         expect(described_class.canonical_ip(sent)).to eq(returned)
@@ -121,7 +136,7 @@ describe PuppetX::Netscaler::NitroResource do
     end
 
     it 'leaves anything but a plain address untouched' do
-      ['web.example.com', 'web1', '*', '', '0', '10.1.2.3/24', '2001:db8::/32', '[2001:db8::1]', 'fe80::a%1', '256.1.2.3', '1.2.3', '2001:db8::g', 'cafe'].each do |value|
+      ['web.example.com', 'web1', '*', '', '0', '10.1.2.3/24', '2001:db8::/32', '[2001:db8::1]', '256.1.2.3', '1.2.3', '2001:db8::g', 'cafe'].each do |value|
         expect(described_class.canonical_ip(value)).to eq(value)
       end
     end

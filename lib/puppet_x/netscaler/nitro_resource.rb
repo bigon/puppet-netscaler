@@ -39,26 +39,46 @@ module PuppetX
 
       IPV4 = %r{\A(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\z}.freeze
       IPV6 = %r{\A[0-9A-Fa-f:.]*:[0-9A-Fa-f:.]*\z}.freeze
+      # Zone id of a link-local IPv6 address (fe80::1%1, as NITRO returns it)
+      IPV6_ZONE = %r{%[^%]+\z}.freeze
+
+      # Whether the value is one IP address: IPv4 (also zero-filled, see
+      # canonical_ip), or IPv6, also with a zone id. Not a prefix (CIDR), an
+      # address in brackets, nor a name.
+      def self.ip_address?(value)
+        return false unless value.is_a?(String)
+
+        if (m = IPV4.match(value))
+          return m.captures.all? { |o| Integer(o, 10) <= 255 }
+        end
+
+        address = value.sub(IPV6_ZONE, '')
+        return false unless address.match?(IPV6)
+
+        IPAddr.new(address)
+        true
+      rescue IPAddr::Error
+        false
+      end
 
       # An IP address in the form NITRO returns it: IPv6 compressed and in
       # lower case (2001:DB8:0::1 => 2001:db8::1), IPv4 without leading
       # zeros, which NITRO reads as decimal (010.0.0.1 => 10.0.0.1). The
       # address is the same, so both forms are accepted by NITRO, but only
-      # the canonical one compares equal to what it returns. Anything else
-      # (domain names, '*', prefixes, zone ids) is returned untouched.
+      # the canonical one compares equal to what it returns; a link-local
+      # address keeps its zone id (FE80::0001%1 => fe80::1%1). Anything else
+      # (domain names, '*', prefixes) is returned untouched.
       def self.canonical_ip(value)
         return value.map { |v| canonical_ip(v) } if value.is_a?(Array)
-        return value unless value.is_a?(String)
+        return value unless ip_address?(value)
 
         if (m = IPV4.match(value))
-          octets = m.captures.map { |o| Integer(o, 10) }
-          return (octets.all? { |o| o <= 255 }) ? octets.join('.') : value
+          m.captures.map { |o| Integer(o, 10) }.join('.')
+        else
+          # A zone id (fe80::1%1) is kept as written after the address
+          zone = value[IPV6_ZONE].to_s
+          IPAddr.new(value.delete_suffix(zone)).to_s + zone
         end
-        return value unless value.match?(IPV6)
-
-        IPAddr.new(value).to_s
-      rescue IPAddr::Error
-        value
       end
 
       def self.for(resource)
