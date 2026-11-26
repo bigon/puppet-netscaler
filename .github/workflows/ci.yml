@@ -42,7 +42,7 @@ jobs:
             ruby: '3.2'
           # openvox-agent 9
           - resource_api: '2.0.1'
-            openvox: '~> 9.0'
+            openvox: '9.5.0'
             ruby: '4.0'
     env:
       BUNDLE_WITHOUT: development:system_tests:release
