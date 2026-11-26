@@ -229,7 +229,24 @@ module Puppet::Transport
       end
       @http.open_timeout = @timeout
       @http.read_timeout = @timeout
+      warn_insecure unless @warned
       @http.start
+    end
+
+    # Once per transport (one run of the device), also when the connection
+    # is opened again. The proxy comes from the environment, as with any
+    # Net::HTTP client: http_proxy (also for HTTPS, https_proxy is not read)
+    # and no_proxy; only its host and port are named, its URL may carry
+    # credentials.
+    def warn_insecure
+      @warned = true
+      if !@ssl
+        via = @http.proxy? ? ", through the proxy #{@http.proxy_address}:#{@http.proxy_port}" : ''
+        Puppet.warning("NetScaler #{@host}: ssl is false, the NITRO credentials are sent in clear text#{via}")
+      elsif !@ssl_verify
+        Puppet.warning("NetScaler #{@host}: ssl_verify is false, the appliance's certificate is not verified, " \
+                       'so whoever can intercept the connection can read the NITRO credentials')
+      end
     end
 
     def request(method, path, query: {}, body: nil)

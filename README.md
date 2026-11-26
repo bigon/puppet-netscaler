@@ -52,6 +52,14 @@ For migrations, the legacy puppetlabs-netscaler URL form is still accepted:
 `url https://nsroot:secret@ns01.example.com/nitro/v1/`. Options can be passed as
 query parameters (`?ssl_verify=false&prefetch=false`).
 
+With `ssl: false` the NITRO credentials travel in clear text, and with
+`ssl_verify: false` whoever can intercept the connection can read them:
+each run warns about it. Like any Net::HTTP client, the transport goes
+through the HTTP proxy set in the proxy agent's environment, as
+puppetlabs-netscaler did: `http_proxy`, for HTTPS too (`https_proxy` is not
+read). The `ssl: false` warning names it. Add the appliance to `no_proxy` to
+reach it directly.
+
 Run `puppet device -v --target ns01.example.com`, sign the certificate, and
 classify the node `ns01.example.com` like any other node.
 

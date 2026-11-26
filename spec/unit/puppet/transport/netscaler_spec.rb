@@ -26,6 +26,48 @@ describe Puppet::Transport::Netscaler do
     end
   end
 
+  describe 'insecure connection warnings' do
+    around do |example|
+      saved = ENV.to_h.slice('http_proxy', 'HTTP_PROXY', 'no_proxy', 'NO_PROXY')
+      %w[http_proxy HTTP_PROXY no_proxy NO_PROXY].each { |k| ENV.delete(k) }
+      example.run
+    ensure
+      %w[http_proxy HTTP_PROXY no_proxy NO_PROXY].each { |k| ENV.delete(k) }
+      ENV.update(saved)
+    end
+
+    def connect(info)
+      t = described_class.new(nil, connection_info.merge(info))
+      scheme = (info[:ssl] == false) ? 'http' : 'https'
+      stub_request(:get, "#{scheme}://ns.example.com/nitro/v1/config/nsversion").to_return(json('errorcode' => 0, 'nsversion' => {}))
+      2.times do
+        t.get('nsversion')
+        t.close
+      end
+    end
+
+    it 'warns once per run that ssl false sends the credentials in clear text' do
+      expect(Puppet).to receive(:warning).with('NetScaler ns.example.com: ssl is false, the NITRO credentials are sent in clear text').once
+      connect(ssl: false)
+    end
+
+    it 'names the proxy from the environment, without its credentials' do
+      ENV['http_proxy'] = 'http://user:pw@proxy.example.com:3128'
+      expect(Puppet).to receive(:warning).with(%r{ssl is false, .*, through the proxy proxy\.example\.com:3128\z}).once
+      connect(ssl: false)
+    end
+
+    it 'warns that ssl_verify false lets the credentials be intercepted' do
+      expect(Puppet).to receive(:warning).with(%r{ssl_verify is false, .*can read the NITRO credentials}).once
+      connect(ssl_verify: false)
+    end
+
+    it 'does not warn by default' do
+      expect(Puppet).not_to receive(:warning)
+      connect({})
+    end
+  end
+
   describe '#snapshot' do
     it 'computes a listing once per connection' do
       calls = 0

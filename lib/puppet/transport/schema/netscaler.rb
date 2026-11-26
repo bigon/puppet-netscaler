@@ -19,12 +19,12 @@ Puppet::ResourceApi.register_transport(
     },
     ssl: {
       type: 'Boolean',
-      desc: 'Use HTTPS to connect to the appliance.',
+      desc: 'Use HTTPS to connect to the appliance. Without it, the credentials are sent in clear text (also through an HTTP proxy from the environment); a warning says so on every run.',
       default: true,
     },
     ssl_verify: {
       type: 'Boolean',
-      desc: 'Verify the TLS certificate of the appliance.',
+      desc: 'Verify the TLS certificate of the appliance. Without it, whoever can intercept the connection can read the credentials; a warning says so on every run.',
       default: true,
     },
     ca_file: {
