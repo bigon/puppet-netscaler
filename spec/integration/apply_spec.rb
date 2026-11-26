@@ -273,6 +273,34 @@ describe 'applying netscaler resources', type: :integration do
       end
     end
 
+    it 'purges a service NITRO already deleted together with its server' do
+      stub_lookup('server', 'web1').to_return(json('server' => [{ 'name' => 'web1', 'ipaddress' => '10.0.0.1' }]))
+      # the purge lists the type in both modes; NITRO removed the service with its server
+      stub_request(:get, "#{base}/service").to_return(json('service' => [{ 'name' => 'svc1', 'servername' => 'web1', 'servicetype' => 'HTTP', 'port' => 80 }]))
+      gone = stub_request(:get, "#{base}/service/svc1").to_return(not_found)
+      server = stub_request(:delete, "#{base}/server/web1").to_return(json({}))
+      service = stub_request(:delete, "#{base}/service/svc1").to_return(nitro_error(344, 'No Service', 404))
+      report = run_catalog(Puppet::Type.type(:nitro_server).new(title: 'web1', ensure: 'absent'),
+                           Puppet::Type.type(:resources).new(name: 'nitro_service', purge: true))
+      expect(report.resource_statuses.values.select(&:failed)).to be_empty
+      expect(report.logs.select { |l| l.level == :err }).to be_empty
+      expect(report.resource_statuses['Nitro_service[svc1]']).to be_changed
+      expect(server).to have_been_requested.once
+      expect(service).to have_been_requested.once
+      expect(gone).to have_been_requested.once
+    end
+
+    it 'fails a delete NITRO answers with not found while the object is still there' do
+      monitor = { 'monitorname' => 'm1', 'type' => 'HTTP' }
+      stub_lookup('lbmonitor', 'm1').to_return(json('lbmonitor' => [monitor]))
+      stub_request(:get, "#{base}/lbmonitor/m1").to_return(json('lbmonitor' => [monitor])) if prefetch
+      remove = stub_request(:delete, "#{base}/lbmonitor/m1?args=type:HTTP").to_return(nitro_error(258, 'No such resource', 404))
+      report = run_catalog(Puppet::Type.type(:nitro_lbmonitor).new(title: 'm1', ensure: 'absent'))
+      expect(report.resource_statuses['Nitro_lbmonitor[m1]']).to be_failed
+      expect(report.logs.map(&:message).join("\n")).to include('No such resource')
+      expect(remove).to have_been_requested.once
+    end
+
     it 'updates a settings entity and is idempotent' do
       stub_lookup('sslvserver', 'vs1').to_return(json('sslvserver' => [{ 'vservername' => 'vs1', 'tls1' => 'ENABLED', 'tls13' => 'DISABLED' }]))
       update = stub_request(:put, "#{base}/sslvserver/vs1")

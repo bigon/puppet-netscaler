@@ -269,6 +269,56 @@ describe PuppetX::Netscaler::NitroResource do
       res('servicegroup_servicegroupmember_binding').delete(client, 'servicegroupname' => 'sg', 'servername' => 'web1', 'port' => 80, 'weight' => 1)
     end
 
+    it 'treats an object NITRO no longer has as deleted' do
+      expect(client).to receive(:delete).with('service', 'svc1', {})
+                                        .and_raise(Puppet::Transport::Netscaler::Error.new('No Service', status: 404, errorcode: 344))
+      expect(client).to receive(:get).with('service', 'svc1').and_return(nil)
+      expect { res('service').delete(client, 'name' => 'svc1') }.not_to raise_error
+    end
+
+    it 'treats a binding NITRO no longer has as unbound' do
+      expect(client).to receive(:delete).with('servicegroup_servicegroupmember_binding', 'sg', { 'servername' => 'web1', 'port' => 80 })
+                                        .and_raise(Puppet::Transport::Netscaler::Error.new('No such resource', status: 404, errorcode: 258))
+      expect(client).to receive(:get).with('servicegroup_servicegroupmember_binding', 'sg')
+                                     .and_return('servicegroup_servicegroupmember_binding' => [{ 'servicegroupname' => 'sg', 'servername' => 'web2', 'port' => 80 }])
+      expect { res('servicegroup_servicegroupmember_binding').delete(client, 'servicegroupname' => 'sg', 'servername' => 'web1', 'port' => 80) }.not_to raise_error
+    end
+
+    it 'raises a not found error when the object is still there' do
+      expect(client).to receive(:delete).with('lbmonitor', 'm', { 'type' => 'TCP' })
+                                        .and_raise(Puppet::Transport::Netscaler::Error.new('No such resource', status: 404, errorcode: 258))
+      expect(client).to receive(:get).with('lbmonitor', 'm').and_return('lbmonitor' => [{ 'monitorname' => 'm', 'type' => 'HTTP' }])
+      expect { res('lbmonitor').delete(client, 'monitorname' => 'm', 'type' => 'TCP') }.to raise_error(Puppet::Transport::Netscaler::Error, %r{No such resource})
+    end
+
+    it 'reports the error of the delete when the lookup after it fails' do
+      expect(client).to receive(:delete).with('service', 'svc1', {})
+                                        .and_raise(Puppet::Transport::Netscaler::Error.new('No Service', status: 404, errorcode: 344))
+      expect(client).to receive(:get).with('service', 'svc1').and_raise(Puppet::Transport::Netscaler::Error.new('Not authorized', status: 403, errorcode: 1))
+      expect { res('service').delete(client, 'name' => 'svc1') }.to raise_error(Puppet::Transport::Netscaler::Error, 'No Service')
+    end
+
+    it 'looks the object up again without listing the whole type' do
+      allow(client).to receive(:prefetch?).and_return(true)
+      allow(client).to receive(:invalidate)
+      expect(client).to receive(:delete).and_raise(Puppet::Transport::Netscaler::Error.new('No Service', status: 404, errorcode: 344))
+      expect(client).to receive(:get).with('service', 'svc1').and_return(nil)
+      expect(client).not_to receive(:snapshot)
+      res('service').delete(client, 'name' => 'svc1')
+    end
+
+    it 'raises the other errors of a delete' do
+      expect(client).to receive(:delete).with('lbmonitor', 'ping', { 'type' => 'PING' })
+                                        .and_raise(Puppet::Transport::Netscaler::Error.new('Built-in monitors cannot be deleted', status: 599, errorcode: 2132))
+      expect { res('lbmonitor').delete(client, 'monitorname' => 'ping', 'type' => 'PING') }.to raise_error(Puppet::Transport::Netscaler::Error, %r{Built-in})
+    end
+
+    it 'raises a not found error that did not come from NITRO' do
+      expect(client).to receive(:delete).with('server', 'web1', {})
+                                        .and_raise(Puppet::Transport::Netscaler::Error.new('HTTP 404, not a NITRO answer', status: 404))
+      expect { res('server').delete(client, 'name' => 'web1') }.to raise_error(Puppet::Transport::Netscaler::Error)
+    end
+
     it 'cannot delete settings entities' do
       expect { res('sslvserver').delete(client, 'vservername' => 'vs') }.to raise_error(ArgumentError)
     end

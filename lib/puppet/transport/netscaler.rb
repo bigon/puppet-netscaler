@@ -95,12 +95,17 @@ module Puppet::Transport
       @http = nil
     end
 
+    # True when NITRO answered that the object does not exist
+    def self.not_found?(error)
+      !error.errorcode.nil? && (error.status == 404 || NOT_FOUND_CODES.include?(error.errorcode))
+    end
+
     # GET /nitro/v1/config/<resource>[/<key>]. Returns the parsed body or nil
     # when NITRO says the entity does not exist.
     def get(resource, key = nil, query = {})
       request(:get, path(resource, key), query: query)
     rescue Error => e
-      return nil if e.errorcode && (e.status == 404 || NOT_FOUND_CODES.include?(e.errorcode))
+      return nil if self.class.not_found?(e)
 
       raise
     end

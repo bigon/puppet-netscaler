@@ -221,6 +221,32 @@ the run. So are the counters the appliance reports as unavailable
   subscription, so the run refuses it (`~>` towards it is fine). The run
   also refuses a second `nsconfig_save`.
 
+### Purging
+
+`resources { 'nitro_server': purge => true }` deletes the objects of a type
+that the catalog does not declare. Before using it, know that:
+
+* **Purge one family per NITRO type.** `nitro_server` and `netscaler_server`
+  read the same objects, but Puppet tells resources apart by type: purging
+  `nitro_server` deletes a server declared as `netscaler_server`, and the
+  same run creates it again. Pick one family for a type, declare all its
+  objects with it, and purge only that family.
+* **Built-in objects are listed too.** A type-wide purge also targets what the
+  appliance ships with: the built-in monitors (`ping`, `tcp`, `http`,
+  `ping-default`, ...) and the system certificates (`ns-server-certificate`,
+  `ns-sftrust-certificate`). NITRO refuses to delete them, so each one fails
+  on every run, as with puppetlabs-netscaler. Declare them, or don't purge
+  `lbmonitor` and `sslcertkey`.
+* **NetScaler CPX** creates its `cpx_default_dns_*` vservers, service groups
+  and monitor bindings itself. They are ordinary objects: a purge deletes
+  them, which breaks the CPX's DNS resolution until it restarts.
+* **Children deleted with their parent**: NITRO deletes the services of a
+  server, the members of a service group and the bindings of a vserver
+  together with it. A purged child that is already gone counts as deleted.
+* **`nitro_sslvserver`** has no `ensure` and cannot be purged: Puppet
+  fails the whole run ("Purging is only supported on types that accept
+  'ensure'").
+
 ### Available types
 
 | NITRO-native | puppetlabs-netscaler compatible |

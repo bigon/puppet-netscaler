@@ -206,11 +206,34 @@ module PuppetX
         put(client, should, is, with_companions(changed, is, should)) unless changed.empty?
       end
 
+      # An object NITRO says does not exist may already be gone, e.g. a
+      # binding or a service NITRO deleted together with its parent earlier
+      # in the run (a purge does not look them up again before deleting
+      # them). NITRO also says "not found" when the delete arguments match no
+      # row, so the object is looked up again and the error stands unless it
+      # is really gone.
       def delete_record(client, rec)
         raise ArgumentError, "#{resource} cannot be deleted" if settings?
 
         args = spec['delete_args'].each_with_object({}) { |a, h| h[a] = rec[a] unless rec[a].nil? }
         client.delete(resource, rec[key], args)
+      rescue Puppet::Transport::Netscaler::Error => e
+        raise unless Puppet::Transport::Netscaler.not_found?(e) && gone?(client, rec, e)
+
+        Puppet.debug("NetScaler: #{resource} #{rec[key]} was already deleted (#{e.message})")
+      end
+
+      # One GET of the object (of the bindings of its parent for a binding),
+      # past the listing of the run: a purge of many children deleted with
+      # their parent would list the whole type once each. If that lookup
+      # fails, the delete's own error is the one reported.
+      def gone?(client, rec, error)
+        extract(client.get(resource, rec[key])).none? do |row|
+          found = normalize(row)
+          spec['namevars'].all? { |nv| found[nv] == rec[nv] }
+        end
+      rescue Puppet::Transport::Netscaler::Error
+        raise error
       end
 
       # Attributes NITRO only accepts together with others (update_with): add
