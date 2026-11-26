@@ -26,7 +26,7 @@ Puppet::ResourceApi.register_type(
     },
     purge_bindings: {
       type: "Optional[String]",
-      desc: "Accepted so that manifests written for puppetlabs-netscaler still compile.\n\nIgnored: never implemented by puppetlabs-netscaler.",
+      desc: "Remove the rewrite and responder policy bindings of the virtual server that the catalog does not declare.\n\nIgnored: it did not work in puppetlabs-netscaler, and this module has no rewrite or responder policy bindings.",
       behaviour: :parameter,
     },
     traffic_domain: {

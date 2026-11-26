@@ -359,7 +359,7 @@ module PuppetX
         autorequire: { 'lbvserver' => :default_lbvserver },
         doc: "Manage Content Switching VServer on the NetScaler appliance.",
         attributes: {
-          purge_bindings: { kind: :string, ignored: "never implemented by puppetlabs-netscaler", desc: "Accepted so that manifests written for puppetlabs-netscaler still compile." },
+          purge_bindings: { kind: :string, ignored: "it did not work in puppetlabs-netscaler, and this module has no rewrite or responder policy bindings", desc: "Remove the rewrite and responder policy bindings of the virtual server that the catalog does not declare." },
           traffic_domain: { api: 'td', kind: :integer, init_only: true, desc: "Integer value that uniquely identifies the traffic domain in which you want to configure the entity. If you do not specify an ID, the entity becomes part of the default traffic domain, which has an ID of 0.\nMinimum value = 0\nMaximum value = 4094" },
           service_type: { api: 'servicetype', kind: :upcase, init_only: true, desc: "The service type of the virtual server. Valid options: HTTP, SSL, TCP, FTP, RTSP, SSL_TCP, UDP, DNS, SIP_UDP, ANY, RADIUS, RDP, MYSQL, MSSQL, DIAMETER, SSL_DIAMETER." },
           ip_address: { api: 'ipv46', kind: :string, desc: "The new IP address of the virtual server." },

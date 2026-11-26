@@ -541,8 +541,8 @@ Name of the object.
 
 Data type: `Optional[String]`
 
-Accepted so that manifests written for puppetlabs-netscaler still compile.\n\nIgnored: never implemented by
-puppetlabs-netscaler.
+Remove the rewrite and responder policy bindings of the virtual server that the catalog does not declare.\n\nIgnored: it
+did not work in puppetlabs-netscaler, and this module has no rewrite or responder policy bindings.
 
 ### <a name="netscaler_csvserver_cspolicy_binding"></a>`netscaler_csvserver_cspolicy_binding`
 
