@@ -140,6 +140,19 @@ module NitroGenerator
     end
   end
 
+  # String with the OAS length bounds (minLength/maxLength), if any
+  def string_type(schema)
+    min = schema['minLength']
+    max = schema['maxLength']
+    if max
+      "String[#{min ? min.to_i : 0}, #{max.to_i}]"
+    elsif min
+      "String[#{min.to_i}]"
+    else
+      'String'
+    end
+  end
+
   def puppet_type(schema)
     enum = schema['enum'] || schema.dig('items', 'enum')
     base = case schema['type']
@@ -147,14 +160,14 @@ module NitroGenerator
            when 'number' then 'Numeric'
            when 'boolean' then 'Boolean'
            when 'array'
-             # The bounds of an integer list apply to its elements
+             # The bounds of a list apply to its elements
              item = if enum then "Enum[#{enum.map { |e| quote(e) }.join(', ')}]"
                     elsif item_kind(schema) == 'integer' then integer_type(schema)
-                    else 'String'
+                    else string_type(schema)
                     end
              "Array[#{item}]"
            else
-             enum ? "Enum[#{enum.map { |e| quote(e) }.join(', ')}]" : 'String'
+             enum ? "Enum[#{enum.map { |e| quote(e) }.join(', ')}]" : string_type(schema)
            end
     "Optional[#{base}]"
   end
@@ -224,9 +237,10 @@ module NitroGenerator
                   end
       type = puppet_type(schema)
       if sensitive.include?(api)
-        raise DefinitionError, "#{resource}: sensitive attribute #{api} is not a string" unless type == 'Optional[String]'
+        string = type[%r{\AOptional\[(String(?:\[[^\]]*\])?)\]\z}, 1]
+        raise DefinitionError, "#{resource}: sensitive attribute #{api} is not a string" unless string
 
-        type = 'Optional[Variant[String, Sensitive[String]]]'
+        type = "Optional[Variant[#{string}, Sensitive[#{string}]]]"
       end
       if behaviour == 'namevar'
         # Title patterns only yield strings, Resource API does not munge them

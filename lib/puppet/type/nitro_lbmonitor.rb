@@ -22,7 +22,7 @@ The title is the NITRO `monitorname`.
       default: 'present',
     },
     name: {
-      type: "String",
+      type: "String[1]",
       desc: "Name for the monitor. Must begin with an ASCII alphanumeric or underscore (_) character, and must contain only ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at (@), equals (=), and hyphen (-) characters.\n\nCLI Users:  If the name includes one or more spaces, enclose the name in double or single quotation marks (for example, \"my monitor\" or 'my monitor'). (NITRO: `monitorname`)",
       behaviour: :namevar,
     },
@@ -39,11 +39,11 @@ The title is the NITRO `monitorname`.
       desc: "Number of consecutive probe failures after which the appliance generates an SNMP trap called monProbeFailed.",
     },
     application: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Name of the application used to determine the state of the service. Applicable to monitors of type CITRIX-XML-SERVICE.",
     },
     attribute: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Attribute to evaluate when the LDAP server responds to the query. Success or failure of the monitoring probe depends on whether the attribute exists in the response. Optional.",
     },
     authapplicationid: {
@@ -51,11 +51,11 @@ The title is the NITRO `monitorname`.
       desc: "List of Auth-Application-Id attribute value pairs (AVPs) for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers. A maximum of eight of these AVPs are supported in a monitoring CER message.",
     },
     basedn: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "The base distinguished name of the LDAP service, from where the LDAP server can begin the search for the attributes in the monitoring query. Required for LDAP service monitoring.",
     },
     binddn: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "The distinguished name with which an LDAP monitor can perform the Bind operation on the LDAP server. Optional. Applicable to LDAP monitors.",
     },
     customheaders: {
@@ -63,7 +63,7 @@ The title is the NITRO `monitorname`.
       desc: "Custom header string to include in the monitoring probes.",
     },
     database: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Name of the database to connect to during authentication.",
     },
     destip: {
@@ -103,11 +103,11 @@ The title is the NITRO `monitorname`.
       desc: "Number of retries that must fail, out of the number specified for the Retries parameter, for a service to be marked as DOWN. For example, if the Retries parameter is set to 10 and the Failure Retries parameter is set to 6, out of the ten probes sent, at least six probes must fail if the service is to be marked as DOWN. The default value of 0 means that all the retries must fail if the service is to be marked as DOWN.",
     },
     filename: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Name of a file on the FTP server. The appliance monitors the FTP service by periodically checking the existence of the file on the server. Applicable to FTP-EXTENDED monitors.",
     },
     filter: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Filter criteria for the LDAP query. Optional.",
     },
     firmwarerevision: {
@@ -115,7 +115,7 @@ The title is the NITRO `monitorname`.
       desc: "Firmware-Revision value for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers.",
     },
     group: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Name of a newsgroup available on the NNTP service that is to be monitored. The appliance periodically generates an NNTP query for the name of the newsgroup and evaluates the response. If the newsgroup is found on the server, the service is marked as UP. If the newsgroup does not exist or if the search fails, the service is marked as DOWN. Applicable to NNTP monitors.",
     },
     grpchealthcheck: {
@@ -131,11 +131,11 @@ The title is the NITRO `monitorname`.
       desc: "gRPC status codes for which to mark the service as UP. The default value is 12(health check unimplemented). If the gRPC status code 0 is received from the backend this configuration is ignored.",
     },
     hostipaddress: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Host-IP-Address value for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers. If Host-IP-Address is not specified, the appliance inserts the mapped IP (MIP) address or subnet IP (SNIP) address from which the CER request (the monitoring probe) is sent.",
     },
     hostname: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Hostname in the FQDN format (Example: porche.cars.org). Applicable to STOREFRONT monitors.",
     },
     httprequest: {
@@ -151,7 +151,7 @@ The title is the NITRO `monitorname`.
       desc: "Time interval between two successive probes. Must be greater than the value of Response Time-out.",
     },
     ipaddress: {
-      type: "Optional[Array[String]]",
+      type: "Optional[Array[String[1]]]",
       desc: "Set of IP addresses expected in the monitoring response from the DNS server, if the record type is A or AAAA. Applicable to DNS monitors.",
     },
     iptunnel: {
@@ -159,7 +159,7 @@ The title is the NITRO `monitorname`.
       desc: "Send the monitoring probe to the service through an IP tunnel. A destination IP address must be specified.",
     },
     kcdaccount: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 32]]",
       desc: "KCD Account used by MSSQL monitor",
     },
     lasversion: {
@@ -179,11 +179,11 @@ The title is the NITRO `monitorname`.
       desc: "Maximum number of hops that the SIP request used for monitoring can traverse to reach the server. Applicable only to monitors of type SIP-UDP.",
     },
     metric: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 37]]",
       desc: "Metric name in the metric table, whose setting is changed. A value zero disables the metric and it will not be used for load calculation",
     },
     metrictable: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 99]]",
       desc: "Metric table to which to bind metrics.",
     },
     metricthreshold: {
@@ -207,28 +207,28 @@ The title is the NITRO `monitorname`.
       desc: "Version of MSSQL server that is to be monitored.",
     },
     netprofile: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 127]]",
       desc: "Name of the network profile.",
     },
     oraclesid: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Name of the service identifier that is used to connect to the Oracle database during authentication.",
     },
     originhost: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Origin-Host value for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers.",
     },
     originrealm: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Origin-Realm value for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers.",
     },
     password: {
-      type: "Optional[Variant[String, Sensitive[String]]]",
+      type: "Optional[Variant[String[1], Sensitive[String[1]]]]",
       desc: "Password that is required for logging on to the RADIUS, NNTP, FTP, FTP-EXTENDED, MYSQL, MSSQL, POP3, CITRIX-AG, CITRIX-XD-DDC, CITRIX-WI-EXTENDED, CITRIX-XNC-ECV or CITRIX-XDM server. Used in conjunction with the user name specified for the User Name parameter.",
       behaviour: :parameter,
     },
     productname: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Product-Name value for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers.",
     },
     query: {
@@ -240,7 +240,7 @@ The title is the NITRO `monitorname`.
       desc: "Type of DNS record for which to send monitoring queries. Set to Address for querying A records, AAAA for querying AAAA records, and Zone for querying the SOA record.",
     },
     radaccountsession: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Account Session ID to be used in Account Request Packet. Applicable to monitors of type RADIUS_ACCOUNTING.",
     },
     radaccounttype: {
@@ -248,7 +248,7 @@ The title is the NITRO `monitorname`.
       desc: "Account Type to be used in Account Request Packet. Applicable to monitors of type RADIUS_ACCOUNTING.",
     },
     radapn: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Called Station Id to be used in Account Request Packet. Applicable to monitors of type RADIUS_ACCOUNTING.",
     },
     radframedip: {
@@ -256,16 +256,16 @@ The title is the NITRO `monitorname`.
       desc: "Source ip with which the packet will go out . Applicable to monitors of type RADIUS_ACCOUNTING.",
     },
     radkey: {
-      type: "Optional[Variant[String, Sensitive[String]]]",
+      type: "Optional[Variant[String[1], Sensitive[String[1]]]]",
       desc: "Authentication key (shared secret text string) for RADIUS clients and servers to exchange. Applicable to monitors of type RADIUS and RADIUS_ACCOUNTING.",
       behaviour: :parameter,
     },
     radmsisdn: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Calling Stations Id to be used in Account Request Packet. Applicable to monitors of type RADIUS_ACCOUNTING.",
     },
     radnasid: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "NAS-Identifier to send in the Access-Request packet. Applicable to monitors of type RADIUS.",
     },
     radnasip: {
@@ -305,7 +305,7 @@ The title is the NITRO `monitorname`.
       desc: "String of arguments for the script. The string is copied verbatim into the request.",
     },
     scriptname: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Path and name of the script to execute. The script must be available on the Citrix ADC, in the /nsconfig/monitors/ directory.",
     },
     secondarypassword: {
@@ -326,12 +326,12 @@ The title is the NITRO `monitorname`.
       desc: "String to send to the service. Applicable to TCP-ECV, HTTP-ECV, and UDP-ECV monitors.",
     },
     servicegroupname: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "The name of the service group to which the monitor is to be bound.",
       behaviour: :parameter,
     },
     servicename: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "The name of the service to which the monitor is bound.",
       behaviour: :parameter,
     },
@@ -340,27 +340,27 @@ The title is the NITRO `monitorname`.
       desc: "SIP method to use for the query. Applicable only to monitors of type SIP-UDP.",
     },
     sipreguri: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "SIP user to be registered. Applicable only if the monitor is of type SIP-UDP and the SIP Method parameter is set to REGISTER.",
     },
     sipuri: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "SIP URI string to send to the service (for example, sip:sip.test). Applicable only to monitors of type SIP-UDP.",
     },
     sitepath: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "URL of the logon page. For monitors of type CITRIX-WEB-INTERFACE, to monitor a dynamic page under the site path, terminate the site path with a slash (/). Applicable to CITRIX-WEB-INTERFACE, CITRIX-WI-EXTENDED and CITRIX-XDM monitors.",
     },
     snmpcommunity: {
-      type: "Optional[Variant[String, Sensitive[String]]]",
+      type: "Optional[Variant[String[1], Sensitive[String[1]]]]",
       desc: "Community name for SNMP monitors.",
     },
     snmpoid: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "SNMP OID for SNMP monitors. (NITRO: `Snmpoid`)",
     },
     snmpthreshold: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Threshold for SNMP monitors.",
     },
     snmpversion: {
@@ -368,11 +368,11 @@ The title is the NITRO `monitorname`.
       desc: "SNMP version to be used for SNMP monitors.",
     },
     sqlquery: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "SQL query for a MYSQL-ECV or MSSQL-ECV monitor. Sent to the database server after the server authenticates the connection.",
     },
     sslprofile: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 127]]",
       desc: "SSL Profile associated with the monitor",
     },
     state: {
@@ -392,7 +392,7 @@ The title is the NITRO `monitorname`.
       desc: "This option will enable monitoring of services running on storefront server. Storefront services are monitored by probing to a Windows service that runs on the Storefront server and exposes details of which storefront services are running.",
     },
     storename: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Store Name. For monitors of type STOREFRONT, STORENAME is an optional argument defining storefront service store name. Applicable to STOREFRONT monitors.",
     },
     successretries: {
@@ -445,7 +445,7 @@ The title is the NITRO `monitorname`.
       desc: "monitor response timeout units",
     },
     username: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "User name with which to probe the RADIUS, NNTP, FTP, FTP-EXTENDED, MYSQL, MSSQL, POP3, CITRIX-AG, CITRIX-XD-DDC, CITRIX-WI-EXTENDED, CITRIX-XNC or CITRIX-XDM server.",
     },
     validatecred: {

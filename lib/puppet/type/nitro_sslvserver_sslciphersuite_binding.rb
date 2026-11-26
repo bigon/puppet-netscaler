@@ -33,7 +33,7 @@ The title is split into `vservername`, `ciphername`.
       default: 'present',
     },
     vservername: {
-      type: "String",
+      type: "String[1]",
       desc: "Name of the SSL virtual server.",
       behaviour: :namevar,
     },

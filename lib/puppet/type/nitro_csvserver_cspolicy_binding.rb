@@ -34,7 +34,7 @@ The title is split into `name`, `policyname`.
       default: 'present',
     },
     name: {
-      type: "String",
+      type: "String[1]",
       desc: "Name of the content switching virtual server to which the content switching policy applies.",
       behaviour: :namevar,
     },

@@ -26,7 +26,7 @@ The title is the NITRO `policyname`.
       default: 'present',
     },
     name: {
-      type: "String",
+      type: "String[1]",
       desc: "Name for the content switching policy. Must begin with an ASCII alphanumeric or underscore (_) character, and must contain only ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at sign (@), equal sign (=), and hyphen (-) characters. Cannot be changed after a policy is created.\nThe following requirement applies only to the Citrix ADC CLI:\nIf the name includes one or more spaces, enclose the name in double or single quotation marks (for example, \"my policy\" or 'my policy'). (NITRO: `policyname`)",
       behaviour: :namevar,
     },

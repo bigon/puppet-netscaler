@@ -32,7 +32,7 @@ The title is split into `name`, `monitor_name`.
       default: 'present',
     },
     name: {
-      type: "String",
+      type: "String[1]",
       desc: "Name of the service to which to bind a monitor.",
       behaviour: :namevar,
     },

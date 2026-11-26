@@ -2706,7 +2706,7 @@ Name of the VPN, GSLB or Authentication virtual server to which the content is s
 
 ##### `targetvserverexpr`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[0, 1499]]`
 
 Information about this content switching action.
 
@@ -2775,7 +2775,7 @@ The following parameters are available in the `nitro_cspolicy` type.
 
 namevar
 
-Data type: `String`
+Data type: `String[1]`
 
 Name for the content switching policy. Must begin with an ASCII alphanumeric or underscore (_) character, and must
 contain only ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at sign (@), equal sign (=), and
@@ -2796,13 +2796,13 @@ The following properties are available in the `nitro_csvserver` type.
 
 ##### `aigwprofilename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 255]]`
 
 Name of the AIGW frontend profile. For the content switching vserver to function as AI gateway, this parameter must be set. Once this parameter is set using add cs vserver, it cannot be unset
 
 ##### `apiprofile`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 The API profile where one or more API specs are bounded to.
 
@@ -2820,7 +2820,7 @@ Authenticate users who request a connection to the content switching virtual ser
 
 ##### `authenticationhost`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[3, 252]]`
 
 FQDN of the authentication virtual server. The service type of the virtual server should be either HTTP or SSL.
 
@@ -2838,13 +2838,13 @@ Name of the authentication profile to be used when authentication is turned on.
 
 ##### `authnvsname`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 252]]`
 
 Name of authentication virtual server that authenticates the incoming user requests to this content switching virtual server.
 
 ##### `backupip`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 0
 
@@ -2856,7 +2856,7 @@ Time period for which backup persistence is in effect.
 
 ##### `backupvserver`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Name of the backup virtual server that you are configuring. Must begin with an ASCII alphanumeric or underscore (_) character, and must contain only ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at sign (@), equal sign (=), and hyphen (-) characters. Can be changed after the backup virtual server is created. You can assign a different backup virtual server or rename the existing virtual server.\nThe following requirement applies only to the Citrix ADC CLI:\nIf the name includes one or more spaces, enclose the name in double or single quotation marks.
 
@@ -2886,7 +2886,7 @@ Information about this virtual server.
 
 ##### `cookiedomain`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 0
 
@@ -2904,7 +2904,7 @@ Data type: `Optional[Integer[0, 1440]]`
 
 ##### `dbprofilename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 127]]`
 
 Name of the DB profile.
 
@@ -2922,7 +2922,7 @@ This option is used to enable/disable DNS over HTTPS (DoH) processing.
 
 ##### `dnsprofilename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 127]]`
 
 Name of the DNS profile to be associated with the VServer. DNS profile properties will applied to the transactions processed by a VServer. This parameter is valid only for DNS and DNS-TCP VServers.
 
@@ -2934,7 +2934,7 @@ Data type: `Optional[Enum['A', 'AAAA', 'CNAME', 'NAPTR']]`
 
 ##### `domainname`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Domain name for which to change the time to live (TTL) and/or backup service IP address.
 
@@ -2960,7 +2960,7 @@ Default value: `present`
 
 ##### `httpprofilename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 127]]`
 
 Name of the HTTP profile containing HTTP configuration settings for the virtual server. The service type of the virtual server should be either HTTP or SSL.
 
@@ -2996,13 +2996,13 @@ IP address pattern, in dotted decimal notation, for identifying packets to be ac
 
 ##### `ipset`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 The list of IPv4/IPv6 addresses bound to ipset would form a part of listening service on the current cs vserver
 
 ##### `ipv46`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 IP address of the content switching virtual server.
 
@@ -3056,13 +3056,13 @@ The server capabilities returned by the mysql vserver.
 
 ##### `mysqlserverversion`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 31]]`
 
 The server version string returned by the mysql vserver.
 
 ##### `netprofile`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 127]]`
 
 The name of the network profile.
 
@@ -3092,7 +3092,7 @@ Type of persistence for the virtual server. Available settings function as follo
 
 ##### `persistmask`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Persistence mask for IP based persistence types, for IPv4 virtual servers.
 
@@ -3122,7 +3122,7 @@ Citrix ADC provides support for external health check of the vserver status. Sel
 
 ##### `probesuccessresponsecode`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 64]]`
 
 HTTP code to return in SUCCESS case.
 
@@ -3146,13 +3146,13 @@ Allow multiple Web 2.0 connections from the same client to connect to the virtua
 
 ##### `pushvserver`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Name of the load balancing virtual server, of type PUSH or SSL_PUSH, to which the server pushes updates received on the client-facing load balancing virtual server.
 
 ##### `quicprofilename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 255]]`
 
 Name of QUIC profile which will be attached to the Content Switching VServer.
 
@@ -3176,7 +3176,7 @@ State of port rewrite while performing HTTP redirect.
 
 ##### `redirecturl`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 URL to which traffic is redirected if the virtual server becomes unavailable. The service type of the virtual server should be either HTTP or SSL.\nCaution: Make sure that the domain in the URL does not match the domain specified for a content switching policy. If it does, requests are continuously redirected to the unavailable virtual server.
 
@@ -3260,7 +3260,7 @@ Port number for external TCP probe. NetScaler provides support for external TCP 
 
 ##### `tcpprofilename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 127]]`
 
 Name of the TCP profile containing TCP configuration settings for the virtual server.
 
@@ -3290,7 +3290,7 @@ Persistence mask for IP based persistence types, for IPv6 virtual servers.
 
 ##### `vipheader`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Name of virtual server IP and port header, for use with the VServer IP Port Insertion parameter.
 
@@ -3310,7 +3310,7 @@ The following parameters are available in the `nitro_csvserver` type.
 
 namevar
 
-Data type: `String`
+Data type: `String[1]`
 
 Name for the content switching virtual server. Must begin with an ASCII alphanumeric or underscore (_) character, and
 must contain only ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at sign (@), equal sign (=),
@@ -3390,7 +3390,7 @@ The following parameters are available in the `nitro_csvserver_cspolicy_binding`
 
 namevar
 
-Data type: `String`
+Data type: `String[1]`
 
 Name of the content switching virtual server to which the content switching policy applies.
 
@@ -3423,7 +3423,7 @@ Default value: `present`
 
 ##### `targetvserver`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 The virtual server name (created with the add lb vserver command) to which content will be switched.
 
@@ -3438,7 +3438,7 @@ The following parameters are available in the `nitro_csvserver_lbvserver_binding
 
 namevar
 
-Data type: `String`
+Data type: `String[1]`
 
 Name of the default lb vserver bound. Use this param for Default binding only. For Example: bind cs vserver cs1
 -lbvserver lb1
@@ -3447,7 +3447,7 @@ Name of the default lb vserver bound. Use this param for Default binding only. F
 
 namevar
 
-Data type: `String`
+Data type: `String[1]`
 
 Name of the content switching virtual server to which the content switching policy applies.
 
@@ -3482,13 +3482,13 @@ Number of consecutive probe failures after which the appliance generates an SNMP
 
 ##### `application`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Name of the application used to determine the state of the service. Applicable to monitors of type CITRIX-XML-SERVICE.
 
 ##### `attribute`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Attribute to evaluate when the LDAP server responds to the query. Success or failure of the monitoring probe depends on whether the attribute exists in the response. Optional.
 
@@ -3500,13 +3500,13 @@ List of Auth-Application-Id attribute value pairs (AVPs) for the Capabilities-Ex
 
 ##### `basedn`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 The base distinguished name of the LDAP service, from where the LDAP server can begin the search for the attributes in the monitoring query. Required for LDAP service monitoring.
 
 ##### `binddn`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 The distinguished name with which an LDAP monitor can perform the Bind operation on the LDAP server. Optional. Applicable to LDAP monitors.
 
@@ -3518,7 +3518,7 @@ Custom header string to include in the monitoring probes.
 
 ##### `database`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Name of the database to connect to during authentication.
 
@@ -3586,13 +3586,13 @@ Number of retries that must fail, out of the number specified for the Retries pa
 
 ##### `filename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Name of a file on the FTP server. The appliance monitors the FTP service by periodically checking the existence of the file on the server. Applicable to FTP-EXTENDED monitors.
 
 ##### `filter`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Filter criteria for the LDAP query. Optional.
 
@@ -3604,7 +3604,7 @@ Firmware-Revision value for the Capabilities-Exchange-Request (CER) message to u
 
 ##### `group`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Name of a newsgroup available on the NNTP service that is to be monitored. The appliance periodically generates an NNTP query for the name of the newsgroup and evaluates the response. If the newsgroup is found on the server, the service is marked as UP. If the newsgroup does not exist or if the search fails, the service is marked as DOWN. Applicable to NNTP monitors.
 
@@ -3628,13 +3628,13 @@ gRPC status codes for which to mark the service as UP. The default value is 12(h
 
 ##### `hostipaddress`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Host-IP-Address value for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers. If Host-IP-Address is not specified, the appliance inserts the mapped IP (MIP) address or subnet IP (SNIP) address from which the CER request (the monitoring probe) is sent.
 
 ##### `hostname`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Hostname in the FQDN format (Example: porche.cars.org). Applicable to STOREFRONT monitors.
 
@@ -3658,7 +3658,7 @@ Time interval between two successive probes. Must be greater than the value of R
 
 ##### `ipaddress`
 
-Data type: `Optional[Array[String]]`
+Data type: `Optional[Array[String[1]]]`
 
 Set of IP addresses expected in the monitoring response from the DNS server, if the record type is A or AAAA. Applicable to DNS monitors.
 
@@ -3670,7 +3670,7 @@ Send the monitoring probe to the service through an IP tunnel. A destination IP 
 
 ##### `kcdaccount`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 32]]`
 
 KCD Account used by MSSQL monitor
 
@@ -3700,13 +3700,13 @@ Maximum number of hops that the SIP request used for monitoring can traverse to 
 
 ##### `metric`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 37]]`
 
 Metric name in the metric table, whose setting is changed. A value zero disables the metric and it will not be used for load calculation
 
 ##### `metrictable`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 99]]`
 
 Metric table to which to bind metrics.
 
@@ -3742,31 +3742,31 @@ Version of MSSQL server that is to be monitored.
 
 ##### `netprofile`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 127]]`
 
 Name of the network profile.
 
 ##### `oraclesid`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Name of the service identifier that is used to connect to the Oracle database during authentication.
 
 ##### `originhost`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Origin-Host value for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers.
 
 ##### `originrealm`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Origin-Realm value for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers.
 
 ##### `productname`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Product-Name value for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers.
 
@@ -3784,7 +3784,7 @@ Type of DNS record for which to send monitoring queries. Set to Address for quer
 
 ##### `radaccountsession`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Account Session ID to be used in Account Request Packet. Applicable to monitors of type RADIUS_ACCOUNTING.
 
@@ -3796,7 +3796,7 @@ Account Type to be used in Account Request Packet. Applicable to monitors of typ
 
 ##### `radapn`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Called Station Id to be used in Account Request Packet. Applicable to monitors of type RADIUS_ACCOUNTING.
 
@@ -3808,13 +3808,13 @@ Source ip with which the packet will go out . Applicable to monitors of type RAD
 
 ##### `radmsisdn`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Calling Stations Id to be used in Account Request Packet. Applicable to monitors of type RADIUS_ACCOUNTING.
 
 ##### `radnasid`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 NAS-Identifier to send in the Access-Request packet. Applicable to monitors of type RADIUS.
 
@@ -3874,7 +3874,7 @@ String of arguments for the script. The string is copied verbatim into the reque
 
 ##### `scriptname`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Path and name of the script to execute. The script must be available on the Citrix ADC, in the /nsconfig/monitors/ directory.
 
@@ -3904,37 +3904,37 @@ SIP method to use for the query. Applicable only to monitors of type SIP-UDP.
 
 ##### `sipreguri`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 SIP user to be registered. Applicable only if the monitor is of type SIP-UDP and the SIP Method parameter is set to REGISTER.
 
 ##### `sipuri`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 SIP URI string to send to the service (for example, sip:sip.test). Applicable only to monitors of type SIP-UDP.
 
 ##### `sitepath`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 URL of the logon page. For monitors of type CITRIX-WEB-INTERFACE, to monitor a dynamic page under the site path, terminate the site path with a slash (/). Applicable to CITRIX-WEB-INTERFACE, CITRIX-WI-EXTENDED and CITRIX-XDM monitors.
 
 ##### `snmpcommunity`
 
-Data type: `Optional[Variant[String, Sensitive[String]]]`
+Data type: `Optional[Variant[String[1], Sensitive[String[1]]]]`
 
 Community name for SNMP monitors.
 
 ##### `snmpoid`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 SNMP OID for SNMP monitors. (NITRO: `Snmpoid`)
 
 ##### `snmpthreshold`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Threshold for SNMP monitors.
 
@@ -3946,13 +3946,13 @@ SNMP version to be used for SNMP monitors.
 
 ##### `sqlquery`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 SQL query for a MYSQL-ECV or MSSQL-ECV monitor. Sent to the database server after the server authenticates the connection.
 
 ##### `sslprofile`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 127]]`
 
 SSL Profile associated with the monitor
 
@@ -3982,7 +3982,7 @@ This option will enable monitoring of services running on storefront server. Sto
 
 ##### `storename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Store Name. For monitors of type STOREFRONT, STORENAME is an optional argument defining storefront service store name. Applicable to STOREFRONT monitors.
 
@@ -4060,7 +4060,7 @@ monitor response timeout units
 
 ##### `username`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 User name with which to probe the RADIUS, NNTP, FTP, FTP-EXTENDED, MYSQL, MSSQL, POP3, CITRIX-AG, CITRIX-XD-DDC, CITRIX-WI-EXTENDED, CITRIX-XNC or CITRIX-XDM server.
 
@@ -4109,7 +4109,7 @@ The following parameters are available in the `nitro_lbmonitor` type.
 
 namevar
 
-Data type: `String`
+Data type: `String[1]`
 
 Name for the monitor. Must begin with an ASCII alphanumeric or underscore (_) character, and must contain only ASCII
 alphanumeric, underscore, hash (#), period (.), space, colon (:), at (@), equals (=), and hyphen (-) characters.\n\nCLI
@@ -4118,7 +4118,7 @@ monitor\" or 'my monitor'). (NITRO: `monitorname`)
 
 ##### <a name="-nitro_lbmonitor--password"></a>`password`
 
-Data type: `Optional[Variant[String, Sensitive[String]]]`
+Data type: `Optional[Variant[String[1], Sensitive[String[1]]]]`
 
 Password that is required for logging on to the RADIUS, NNTP, FTP, FTP-EXTENDED, MYSQL, MSSQL, POP3, CITRIX-AG,
 CITRIX-XD-DDC, CITRIX-WI-EXTENDED, CITRIX-XNC-ECV or CITRIX-XDM server. Used in conjunction with the user name specified
@@ -4126,7 +4126,7 @@ for the User Name parameter.
 
 ##### <a name="-nitro_lbmonitor--radkey"></a>`radkey`
 
-Data type: `Optional[Variant[String, Sensitive[String]]]`
+Data type: `Optional[Variant[String[1], Sensitive[String[1]]]]`
 
 Authentication key (shared secret text string) for RADIUS clients and servers to exchange. Applicable to monitors of
 type RADIUS and RADIUS_ACCOUNTING.
@@ -4140,13 +4140,13 @@ monitors.
 
 ##### <a name="-nitro_lbmonitor--servicegroupname"></a>`servicegroupname`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 The name of the service group to which the monitor is to be bound.
 
 ##### <a name="-nitro_lbmonitor--servicename"></a>`servicename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 The name of the service to which the monitor is bound.
 
@@ -4169,13 +4169,13 @@ Name of the adfsProxy profile to be used to support ADFSPIP protocol for ADFS se
 
 ##### `aigwprofilename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 255]]`
 
 Name of the AIGW frontend profile. For the LB vserver to function as AI gateway, this parameter must be set. Once this parameter is set using add lb vserver, it cannot be unset
 
 ##### `apiprofile`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 The API profile where one or more API specs are bounded to.
 
@@ -4193,7 +4193,7 @@ Enable or disable user authentication.
 
 ##### `authenticationhost`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[3, 252]]`
 
 Fully qualified domain name (FQDN) of the authentication virtual server to which the user must be redirected for authentication. Make sure that the Authentication parameter is set to ENABLED.
 
@@ -4211,7 +4211,7 @@ Name of the authentication profile to be used when authentication is turned on.
 
 ##### `authnvsname`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 252]]`
 
 Name of an authentication virtual server with which to authenticate users.
 
@@ -4229,7 +4229,7 @@ Time period for which backup persistence is in effect.
 
 ##### `backupvserver`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Name of the backup virtual server to which to forward requests if the primary virtual server goes DOWN or reaches its spillover threshold.
 
@@ -4283,7 +4283,7 @@ Offset to be considered when extracting a token from the TCP payload. Applicable
 
 ##### `dbprofilename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 127]]`
 
 Name of the DB profile whose settings are to be applied to the virtual server.
 
@@ -4313,7 +4313,7 @@ This option is used to enable/disable DNS over HTTPS (DoH) processing.
 
 ##### `dnsprofilename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 127]]`
 
 Name of the DNS profile to be associated with the VServer. DNS profile properties will be applied to the transactions processed by a VServer. This parameter is valid only for DNS and DNS-TCP VServers.
 
@@ -4345,7 +4345,7 @@ Threshold in percent of active services below which vserver state is made down. 
 
 ##### `httpprofilename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 127]]`
 
 Name of the HTTP profile whose settings are to be applied to the virtual server.
 
@@ -4381,7 +4381,7 @@ IP address pattern, in dotted decimal notation, for identifying packets to be ac
 
 ##### `ipset`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 The list of IPv4/IPv6 addresses bound to ipset would form a part of listening service on the current lb vserver
 
@@ -4477,19 +4477,19 @@ Server capabilities that the virtual server advertises to clients.
 
 ##### `mysqlserverversion`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 31]]`
 
 MySQL server version string that the virtual server advertises to clients.
 
 ##### `netmask`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 IPv4 subnet mask to apply to the destination IP address or source IP address when the load balancing method is DESTINATIONIPHASH or SOURCEIPHASH.
 
 ##### `netprofile`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 127]]`
 
 Name of the network profile to associate with the virtual server. If you set this parameter, the virtual server uses only the IP addresses in the network profile as source IP addresses when initiating connections with servers.
 
@@ -4549,7 +4549,7 @@ Type of persistence for the virtual server. Available settings function as follo
 
 ##### `persistmask`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Persistence mask for IP based persistence types, for IPv4 virtual servers.
 
@@ -4573,7 +4573,7 @@ Citrix ADC provides support for external health check of the vserver status. Sel
 
 ##### `probesuccessresponsecode`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 64]]`
 
 HTTP code to return in SUCCESS case.
 
@@ -4603,19 +4603,19 @@ Allow multiple Web 2.0 connections from the same client to connect to the virtua
 
 ##### `pushvserver`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Name of the load balancing virtual server, of type PUSH or SSL_PUSH, to which the server pushes updates received on the load balancing virtual server that you are configuring.
 
 ##### `quicbridgeprofilename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 127]]`
 
 Name of the QUIC Bridge profile whose settings are to be applied to the virtual server.
 
 ##### `quicprofilename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 255]]`
 
 Name of QUIC profile which will be attached to the VServer.
 
@@ -4645,7 +4645,7 @@ Rewrite the port and change the protocol to ensure successful HTTP redirects fro
 
 ##### `redirurl`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 URL to which to redirect traffic if the virtual server becomes unavailable.\nWARNING! Make sure that the domain in the URL does not match the domain specified for a content switching policy. If it does, requests are continuously redirected to the unavailable virtual server.
 
@@ -4681,7 +4681,7 @@ Expression, or name of a named expression, against which traffic is evaluated.\n
 
 ##### `servicename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Service to bind to the virtual server.
 
@@ -4747,7 +4747,7 @@ Port number for external TCP probe. NetScaler provides support for external TCP 
 
 ##### `tcpprofilename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 127]]`
 
 Name of the TCP profile whose settings are to be applied to the virtual server.
 
@@ -4795,7 +4795,7 @@ Persistence mask for IP based persistence types, for IPv6 virtual servers.
 
 ##### `vipheader`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Name for the inserted header. The default name is vip-header.
 
@@ -4821,7 +4821,7 @@ The following parameters are available in the `nitro_lbvserver` type.
 
 namevar
 
-Data type: `String`
+Data type: `String[1]`
 
 Name for the virtual server. Must begin with an ASCII alphanumeric or underscore (_) character, and must contain only
 ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at sign (@), equal sign (=), and hyphen (-)
@@ -4855,7 +4855,7 @@ Order number to be assigned to the service when it is bound to the lb vserver.
 
 ##### `servicegroupname`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Name of the service group.
 
@@ -4876,7 +4876,7 @@ The following parameters are available in the `nitro_lbvserver_service_binding` 
 
 namevar
 
-Data type: `String`
+Data type: `String[1]`
 
 Name for the virtual server. Must begin with an ASCII alphanumeric or underscore (_) character, and must contain only
 ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at sign (@), equal sign (=), and hyphen (-)
@@ -4887,7 +4887,7 @@ enclose the name in double or single quotation marks (for example, \"my vserver\
 
 namevar
 
-Data type: `String`
+Data type: `String[1]`
 
 Service to bind to the virtual server.
 
@@ -4918,7 +4918,7 @@ Order number to be assigned to the service when it is bound to the lb vserver.
 
 ##### `servicename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Service to bind to the virtual server.
 
@@ -4939,7 +4939,7 @@ The following parameters are available in the `nitro_lbvserver_servicegroup_bind
 
 namevar
 
-Data type: `String`
+Data type: `String[1]`
 
 Name for the virtual server. Must begin with an ASCII alphanumeric or underscore (_) character, and must contain only
 ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at sign (@), equal sign (=), and hyphen (-)
@@ -4973,7 +4973,7 @@ Any information about the server.
 
 ##### `domain`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Domain name of the server. For a domain based configuration, you must create the server first.
 
@@ -5065,7 +5065,7 @@ closed.
 
 namevar
 
-Data type: `String`
+Data type: `String[1]`
 
 Name for the server.\nMust begin with an ASCII alphabetic or underscore (_) character, and must contain only ASCII
 alphanumeric, underscore, hash (#), period (.), space, colon (:), at (@), equals (=), and hyphen (-) characters.\nCan be
@@ -5090,7 +5090,7 @@ Use Layer 2 mode to bridge the packets sent to this service if it is marked as D
 
 ##### `aigwprofilename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 255]]`
 
 Name of the AIGW Profile that contains AIGW Endpoint setting for the service.
 
@@ -5120,7 +5120,7 @@ Before forwarding a request to the service, insert an HTTP header with the clien
 
 ##### `cipheader`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Name for the HTTP header whose value must be set to the IP address of the client. Used with the Client IP parameter. If you set the Client IP parameter, and you do not specify a name for the header, the appliance uses the header name specified for the global Client IP Header parameter (the cipHeader parameter in the set ns param CLI command or the Client IP Header parameter in the Configure HTTP Parameters dialog box at System > Settings > Change HTTP parameters). If the global Client IP Header parameter is not specified, the appliance inserts a header with the name \"client-ip.\"
 
@@ -5156,7 +5156,7 @@ Any information about the service.
 
 ##### `contentinspectionprofilename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 127]]`
 
 Name of the ContentInspection profile that contains IPS/IDS communication related setting for the service
 
@@ -5168,7 +5168,7 @@ Unique identifier for the service. Used when the persistency type for the virtua
 
 ##### `dnsprofilename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 127]]`
 
 Name of the DNS profile to be associated with the service. DNS profile properties will applied to the transactions processed by a service. This parameter is valid only for ADNS, ADNS-TCP and ADNS-DOT services.
 
@@ -5200,7 +5200,7 @@ Monitor the health of this service. Available settings function as follows:\nYES
 
 ##### `httpprofilename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 127]]`
 
 Name of the HTTP profile that contains HTTP configuration settings for the service.
 
@@ -5248,7 +5248,7 @@ Minimum sum of weights of the monitors that are bound to this service. Used to d
 
 ##### `netprofile`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 127]]`
 
 Network profile to use for the service.
 
@@ -5278,7 +5278,7 @@ By turning on this option packets destined to a service in a cluster will not un
 
 ##### `quicprofilename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 255]]`
 
 Name of QUIC profile which will be attached to the service.
 
@@ -5296,7 +5296,7 @@ The  identifier for the service. This is used when the persistency type is set t
 
 ##### `servername`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Name of the server that hosts the service.
 
@@ -5332,7 +5332,7 @@ Enable TCP buffering for the service.
 
 ##### `tcpprofilename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 127]]`
 
 Name of the TCP profile that contains TCP configuration settings for the service.
 
@@ -5356,7 +5356,7 @@ Use the client's IP address as the source IP address when initiating a connectio
 
 ##### `wasmmodule`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 127]]`
 
 Name of the WASM module to bind to this service.
 
@@ -5394,13 +5394,13 @@ closed.
 
 ##### <a name="-nitro_service--ip"></a>`ip`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 IP to assign to the service.
 
 ##### <a name="-nitro_service--monitor_name_svc"></a>`monitor_name_svc`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Name of the monitor bound to the specified service.
 
@@ -5408,7 +5408,7 @@ Name of the monitor bound to the specified service.
 
 namevar
 
-Data type: `String`
+Data type: `String[1]`
 
 Name for the service. Must begin with an ASCII alphabetic or underscore (_) character, and must contain only ASCII
 alphanumeric, underscore, hash (#), period (.), space, colon (:), at (@), equals (=), and hyphen (-) characters. Cannot
@@ -5470,7 +5470,7 @@ The monitor Names.
 
 namevar
 
-Data type: `String`
+Data type: `String[1]`
 
 Name of the service to which to bind a monitor.
 
@@ -5487,7 +5487,7 @@ The following properties are available in the `nitro_servicegroup` type.
 
 ##### `aigwprofilename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 255]]`
 
 Name of the backend AIGW Profile which will be attached to the servicegroup. This parameter enables the servicegroup to process the LLM request/response based on the profile config. Any service item bound to the servicegroup will inherit the backend AIGW Profile bound at the servicegroup level, if it does not have an explicit AIGW Profile given at bind time.
 
@@ -5547,7 +5547,7 @@ Insert the Client IP header in requests forwarded to the service.
 
 ##### `cipheader`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Name of the HTTP header whose value must be set to the IP address of the client. Used with the Client IP parameter. If client IP insertion is enabled, and the client IP header is not specified, the value of Client IP Header parameter or the value set by the set ns config command is used as client's IP header name.
 
@@ -5615,7 +5615,7 @@ Monitor the health of this service.  Available settings function as follows:\nYE
 
 ##### `httpprofilename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 127]]`
 
 Name of the HTTP profile that contains HTTP configuration settings for the service group.
 
@@ -5669,7 +5669,7 @@ Specify the nameserver to which the query for bound domain needs to be sent. If 
 
 ##### `netprofile`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 127]]`
 
 Network profile for the service group.
 
@@ -5699,7 +5699,7 @@ Server port number.
 
 ##### `quicprofilename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 255]]`
 
 Name of QUIC profile which will be attached to the service group.
 
@@ -5717,7 +5717,7 @@ The  identifier for the service. This is used when the persistency type is set t
 
 ##### `servername`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Name of the server to which to bind the service group.
 
@@ -5753,7 +5753,7 @@ Enable TCP buffering for the service group.
 
 ##### `tcpprofilename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 127]]`
 
 Name of the TCP profile that contains TCP configuration settings for the service group.
 
@@ -5783,7 +5783,7 @@ Use client's IP address as the source IP address when initiating connection to t
 
 ##### `wasmmodule`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 127]]`
 
 Name of the WASM module to bind to this service.
 
@@ -5826,7 +5826,7 @@ Wait for all existing connections to the service to terminate before shutting do
 
 ##### <a name="-nitro_servicegroup--monitor_name_svc"></a>`monitor_name_svc`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Name of the monitor bound to the service group. Used to assign a weight to the monitor.
 
@@ -5834,7 +5834,7 @@ Name of the monitor bound to the service group. Used to assign a weight to the m
 
 namevar
 
-Data type: `String`
+Data type: `String[1]`
 
 Name of the service group. Must begin with an ASCII alphabetic or underscore (_) character, and must contain only ASCII
 alphanumeric, underscore, hash (#), period (.), space, colon (:), at (@), equals (=), and hyphen (-) characters. Can be
@@ -5853,7 +5853,7 @@ The following properties are available in the `nitro_servicegroup_lbmonitor_bind
 
 ##### `aigwprofilename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 255]]`
 
 Name of the backend AIGW Profile which will be attached to the servicegroup. This parameter enables the servicegroup to process the LLM request/response based on the profile config. Any service item bound to the servicegroup will inherit the backend AIGW Profile bound at the servicegroup level, if it does not have an explicit AIGW Profile given at bind time.
 
@@ -5950,7 +5950,7 @@ Monitor name.
 
 namevar
 
-Data type: `String`
+Data type: `String[1]`
 
 Name of the service group.
 
@@ -5967,7 +5967,7 @@ The following properties are available in the `nitro_servicegroup_servicegroupme
 
 ##### `aigwprofilename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 255]]`
 
 Name of the backend AIGW Profile which will be attached to the servicegroup. This parameter enables the servicegroup to process the LLM request/response based on the profile config. Any service item bound to the servicegroup will inherit the backend AIGW Profile bound at the servicegroup level, if it does not have an explicit AIGW Profile given at bind time.
 
@@ -6054,7 +6054,7 @@ Server port number. A string of digits, as in the title: quote the value.
 
 namevar
 
-Data type: `String`
+Data type: `String[1]`
 
 Name of the server to which to bind the service group.
 
@@ -6062,7 +6062,7 @@ Name of the server to which to bind the service group.
 
 namevar
 
-Data type: `String`
+Data type: `String[1]`
 
 Name of the service group.
 
@@ -6079,7 +6079,7 @@ The following properties are available in the `nitro_sslcertkey` type.
 
 ##### `cert`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Name of and, optionally, path to the X509 certificate file that is used to form the certificate-key pair. The certificate file should be present on the appliance's hard-disk drive or solid-state drive. Storing a certificate in any location other than the default might cause inconsistency in a high availability setup. /nsconfig/ssl/ is the default path.
 
@@ -6105,13 +6105,13 @@ Issue an alert when the certificate is about to expire.
 
 ##### `fipskey`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Name of the FIPS key that was created inside the Hardware Security Module (HSM) of a FIPS appliance, or a key that was imported into the HSM.
 
 ##### `hsmkey`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Name of the HSM key that was created in the External Hardware Security Module (HSM) of a FIPS appliance.
 
@@ -6123,13 +6123,13 @@ Input format of the certificate and the private-key files. The three formats sup
 
 ##### `key`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Name of and, optionally, path to the private-key file that is used to form the certificate-key pair. The certificate file should be present on the appliance's hard-disk drive or solid-state drive. Storing a certificate in any location other than the default might cause inconsistency in a high availability setup. /nsconfig/ssl/ is the default path.
 
 ##### `linkcertkeyname`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Name of the Certificate Authority certificate-key pair to which to link a certificate-key pair.
 
@@ -6160,7 +6160,7 @@ file.
 
 namevar
 
-Data type: `String`
+Data type: `String[1]`
 
 Name for the certificate and private-key pair. Must begin with an ASCII alphanumeric or underscore (_) character, and
 must contain only ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at (@), equals (=), and hyphen
@@ -6176,7 +6176,7 @@ Override the check for matching domain names during a certificate update operati
 
 ##### <a name="-nitro_sslcertkey--passplain"></a>`passplain`
 
-Data type: `Optional[Variant[String, Sensitive[String]]]`
+Data type: `Optional[Variant[String[1], Sensitive[String[1]]]]`
 
 Pass phrase used to encrypt the private-key. Required when adding an encrypted private-key in PEM format.
 
@@ -6229,7 +6229,7 @@ Type of client authentication. If this parameter is set to MANDATORY, the applia
 
 ##### `defaultsni`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 126]]`
 
 Default domain name supported by the SSL virtual server. The parameter is effective, when zero touch certificate management is active for the SSL virtual server i.e. no manual SNI cert or default server cert is bound to the v-server.\nFor SSL transactions, when SNI is not presented by the client, server-certificate corresponding to the default SNI, if available in the cert-store, is selected else connection is terminated.
 
@@ -6253,7 +6253,7 @@ Whether or not the SSL Virtual Server will require a DHE key exchange to occur w
 
 ##### `dhfile`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1]]`
 
 Name of and, optionally, path to the DH parameter file, in PEM format, to be installed. /nsconfig/ssl/ is the default path.
 
@@ -6277,7 +6277,7 @@ State of DTLSv1.2 protocol support for the SSL Virtual Server.
 
 ##### `dtlsprofilename`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 127]]`
 
 Name of the DTLS profile whose settings are to be applied to the virtual server.
 
@@ -6379,7 +6379,7 @@ This parameter is used to enable or disable the logging of additional informatio
 
 ##### `sslprofile`
 
-Data type: `Optional[String]`
+Data type: `Optional[String[1, 127]]`
 
 Name of the SSL profile that contains SSL settings for the virtual server.
 
@@ -6459,7 +6459,7 @@ The following parameters are available in the `nitro_sslvserver` type.
 
 namevar
 
-Data type: `String`
+Data type: `String[1]`
 
 Name of the SSL virtual server for which to set advanced configuration. (NITRO: `vservername`)
 
@@ -6531,7 +6531,7 @@ The name of the certificate key pair binding.
 
 namevar
 
-Data type: `String`
+Data type: `String[1]`
 
 Name of the SSL virtual server.
 
@@ -6573,7 +6573,7 @@ The cipher group/alias/individual cipher configuration
 
 namevar
 
-Data type: `String`
+Data type: `String[1]`
 
 Name of the SSL virtual server.
 

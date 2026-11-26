@@ -32,17 +32,17 @@ The title is split into `name`, `lbvserver`.
       default: 'present',
     },
     name: {
-      type: "String",
+      type: "String[1]",
       desc: "Name of the content switching virtual server to which the content switching policy applies.",
       behaviour: :namevar,
     },
     lbvserver: {
-      type: "String",
+      type: "String[1]",
       desc: "Name of the default lb vserver bound. Use this param for Default binding only. For Example: bind cs vserver cs1 -lbvserver lb1",
       behaviour: :namevar,
     },
     targetvserver: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "The virtual server name (created with the add lb vserver command) to which content will be switched.",
     },
   },

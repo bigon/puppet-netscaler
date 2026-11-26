@@ -26,7 +26,7 @@ The title is the NITRO `name`.
       default: 'present',
     },
     name: {
-      type: "String",
+      type: "String[1]",
       desc: "Name for the virtual server. Must begin with an ASCII alphanumeric or underscore (_) character, and must contain only ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at sign (@), equal sign (=), and hyphen (-) characters. Can be changed after the virtual server is created.\n\nCLI Users: If the name includes one or more spaces, enclose the name in double or single quotation marks (for example, \"my vserver\" or 'my vserver').",
       behaviour: :namevar,
     },
@@ -35,12 +35,12 @@ The title is the NITRO `name`.
       desc: "Name of the adfsProxy profile to be used to support ADFSPIP protocol for ADFS servers.",
     },
     aigwprofilename: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 255]]",
       desc: "Name of the AIGW frontend profile. For the LB vserver to function as AI gateway, this parameter must be set. Once this parameter is set using add lb vserver, it cannot be unset",
       behaviour: :init_only,
     },
     apiprofile: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "The API profile where one or more API specs are bounded to.",
     },
     appflowlog: {
@@ -52,7 +52,7 @@ The title is the NITRO `name`.
       desc: "Enable or disable user authentication.",
     },
     authenticationhost: {
-      type: "Optional[String]",
+      type: "Optional[String[3, 252]]",
       desc: "Fully qualified domain name (FQDN) of the authentication virtual server to which the user must be redirected for authentication. Make sure that the Authentication parameter is set to ENABLED.",
     },
     authn401: {
@@ -64,7 +64,7 @@ The title is the NITRO `name`.
       desc: "Name of the authentication profile to be used when authentication is turned on.",
     },
     authnvsname: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 252]]",
       desc: "Name of an authentication virtual server with which to authenticate users.",
     },
     backuplbmethod: {
@@ -76,7 +76,7 @@ The title is the NITRO `name`.
       desc: "Time period for which backup persistence is in effect.",
     },
     backupvserver: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Name of the backup virtual server to which to forward requests if the primary virtual server goes DOWN or reaches its spillover threshold.",
     },
     bypassaaaa: {
@@ -112,7 +112,7 @@ The title is the NITRO `name`.
       desc: "Offset to be considered when extracting a token from the TCP payload. Applicable to virtual servers, of type TCP, using the token method of load balancing. Must be within the first 24 KB of the TCP payload.",
     },
     dbprofilename: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 127]]",
       desc: "Name of the DB profile whose settings are to be applied to the virtual server.",
     },
     dbslb: {
@@ -132,7 +132,7 @@ The title is the NITRO `name`.
       desc: "This option is used to enable/disable DNS over HTTPS (DoH) processing.",
     },
     dnsprofilename: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 127]]",
       desc: "Name of the DNS profile to be associated with the VServer. DNS profile properties will be applied to the transactions processed by a VServer. This parameter is valid only for DNS and DNS-TCP VServers.",
     },
     downstateflush: {
@@ -148,7 +148,7 @@ The title is the NITRO `name`.
       desc: "Threshold in percent of active services below which vserver state is made down. If this threshold is 0, vserver state will be up even if one bound service is up.",
     },
     httpprofilename: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 127]]",
       desc: "Name of the HTTP profile whose settings are to be applied to the virtual server.",
     },
     httpsredirecturl: {
@@ -172,7 +172,7 @@ The title is the NITRO `name`.
       desc: "IP address pattern, in dotted decimal notation, for identifying packets to be accepted by the virtual server. The IP Mask parameter specifies which part of the destination IP address is matched against the pattern.  Mutually exclusive with the IP Address parameter.\nFor example, if the IP pattern assigned to the virtual server is 198.51.100.0 and the IP mask is 255.255.240.0 (a forward mask), the first 20 bits in the destination IP addresses are matched with the first 20 bits in the pattern. The virtual server accepts requests with IP addresses that range from 198.51.96.1 to 198.51.111.254.  You can also use a pattern such as 0.0.2.2 and a mask such as 0.0.255.255 (a reverse mask).\nIf a destination IP address matches more than one IP pattern, the pattern with the longest match is selected, and the associated virtual server processes the request. For example, if virtual servers vs1 and vs2 have the same IP pattern, 0.0.100.128, but different IP masks of 0.0.255.255 and 0.0.224.255, a destination IP address of 198.51.100.128 has the longest match with the IP pattern of vs1. If a destination IP address matches two or more virtual servers to the same extent, the request is processed by the virtual server whose port number matches the port number in the request.",
     },
     ipset: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "The list of IPv4/IPv6 addresses bound to ipset would form a part of listening service on the current lb vserver",
     },
     ipv46: {
@@ -236,15 +236,15 @@ The title is the NITRO `name`.
       desc: "Server capabilities that the virtual server advertises to clients.",
     },
     mysqlserverversion: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 31]]",
       desc: "MySQL server version string that the virtual server advertises to clients.",
     },
     netmask: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "IPv4 subnet mask to apply to the destination IP address or source IP address when the load balancing method is DESTINATIONIPHASH or SOURCEIPHASH.",
     },
     netprofile: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 127]]",
       desc: "Name of the network profile to associate with the virtual server. If you set this parameter, the virtual server uses only the IP addresses in the network profile as source IP addresses when initiating connections with servers.",
     },
     newservicerequest: {
@@ -284,7 +284,7 @@ The title is the NITRO `name`.
       desc: "Type of persistence for the virtual server. Available settings function as follows:\n* SOURCEIP - Connections from the same client IP address belong to the same persistence session.\n* COOKIEINSERT - Connections that have the same HTTP Cookie, inserted by a Set-Cookie directive from a server, belong to the same persistence session.\n* SSLSESSION - Connections that have the same SSL Session ID belong to the same persistence session.\n* CUSTOMSERVERID - Connections with the same server ID form part of the same session. For this persistence type, set the Server ID (CustomServerID) parameter for each service and configure the Rule parameter to identify the server ID in a request.\n* RULE - All connections that match a user defined rule belong to the same persistence session.\n* URLPASSIVE - Requests that have the same server ID in the URL query belong to the same persistence session. The server ID is the hexadecimal representation of the IP address and port of the service to which the request must be forwarded. This persistence type requires a rule to identify the server ID in the request.\n* DESTIP - Connections to the same destination IP address belong to the same persistence session.\n* SRCIPDESTIP - Connections that have the same source IP address and destination IP address belong to the same persistence session.\n* CALLID - Connections that have the same CALL-ID SIP header belong to the same persistence session.\n* RTSPSID - Connections that have the same RTSP Session ID belong to the same persistence session.\n* FIXSESSION - Connections that have the same SenderCompID and TargetCompID values belong to the same persistence session.\n* USERSESSION - Persistence session is created based on the persistence parameter value provided from an extension.",
     },
     persistmask: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Persistence mask for IP based persistence types, for IPv4 virtual servers.",
     },
     port: {
@@ -301,7 +301,7 @@ The title is the NITRO `name`.
       desc: "Citrix ADC provides support for external health check of the vserver status. Select HTTP or TCP probes for healthcheck",
     },
     probesuccessresponsecode: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 64]]",
       desc: "HTTP code to return in SUCCESS case.",
     },
     processlocal: {
@@ -321,15 +321,15 @@ The title is the NITRO `name`.
       desc: "Allow multiple Web 2.0 connections from the same client to connect to the virtual server and expect updates.",
     },
     pushvserver: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Name of the load balancing virtual server, of type PUSH or SSL_PUSH, to which the server pushes updates received on the load balancing virtual server that you are configuring.",
     },
     quicbridgeprofilename: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 127]]",
       desc: "Name of the QUIC Bridge profile whose settings are to be applied to the virtual server.",
     },
     quicprofilename: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 255]]",
       desc: "Name of QUIC profile which will be attached to the VServer.",
     },
     range: {
@@ -350,7 +350,7 @@ The title is the NITRO `name`.
       desc: "Rewrite the port and change the protocol to ensure successful HTTP redirects from services.",
     },
     redirurl: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "URL to which to redirect traffic if the virtual server becomes unavailable.\nWARNING! Make sure that the domain in the URL does not match the domain specified for a content switching policy. If it does, requests are continuously redirected to the unavailable virtual server.",
     },
     resrule: {
@@ -374,7 +374,7 @@ The title is the NITRO `name`.
       desc: "Expression, or name of a named expression, against which traffic is evaluated.\nThe following requirements apply only to the Citrix ADC CLI:\n* If the expression includes one or more spaces, enclose the entire expression in double quotation marks.\n* If the expression itself includes double quotation marks, escape the quotations by using the \\ character.\n* Alternatively, you can use single quotation marks to enclose the rule, in which case you do not have to escape the double quotation marks.",
     },
     servicename: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Service to bind to the virtual server.",
     },
     servicetype: {
@@ -419,7 +419,7 @@ The title is the NITRO `name`.
       desc: "Port number for external TCP probe. NetScaler provides support for external TCP health check of the vserver status over the selected port. This option is only supported for vservers assigned with an IPAddress or ipset.",
     },
     tcpprofilename: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 127]]",
       desc: "Name of the TCP profile whose settings are to be applied to the virtual server.",
     },
     td: {
@@ -452,7 +452,7 @@ The title is the NITRO `name`.
       desc: "Persistence mask for IP based persistence types, for IPv6 virtual servers.",
     },
     vipheader: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Name for the inserted header. The default name is vip-header.",
     },
     wasmmodule: {

@@ -108,6 +108,14 @@ describe NitroGenerator do
       expect(described_class.puppet_type('type' => 'integer', 'minimum' => 1)).to eq('Optional[Integer[1]]')
       expect(described_class.puppet_type('type' => 'integer', 'maximum' => 9)).to eq('Optional[Integer[default, 9]]')
     end
+
+    it 'bounds strings and string lists by their length' do
+      expect(described_class.puppet_type('type' => 'string', 'minLength' => 1, 'maxLength' => 31)).to eq('Optional[String[1, 31]]')
+      expect(described_class.puppet_type('type' => 'string', 'minLength' => 1)).to eq('Optional[String[1]]')
+      expect(described_class.puppet_type('type' => 'string', 'maxLength' => 9)).to eq('Optional[String[0, 9]]')
+      expect(described_class.puppet_type('type' => 'array', 'items' => { 'type' => 'string' }, 'minLength' => 1)).to eq('Optional[Array[String[1]]]')
+      expect(described_class.puppet_type('type' => 'string', 'enum' => ['A'], 'minLength' => 1)).to eq("Optional[Enum['A']]")
+    end
   end
 
   describe '.parse_yaml' do
@@ -148,6 +156,7 @@ describe NitroGenerator do
 
       it 'accept Sensitive values' do
         expect(spec['attributes']['comment']).to include('sensitive' => true, 'type' => 'Optional[Variant[String, Sensitive[String]]]')
+        expect(spec['attributes']['ipaddress']).to include('sensitive' => true, 'type' => 'Optional[Variant[String[1, 255], Sensitive[String[1, 255]]]]')
         expect(spec['attributes']['domain']).not_to have_key('sensitive')
       end
 

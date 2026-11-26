@@ -28,7 +28,7 @@ The title is the NITRO `name`.
       default: 'present',
     },
     name: {
-      type: "String",
+      type: "String[1]",
       desc: "Name for the service. Must begin with an ASCII alphabetic or underscore (_) character, and must contain only ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at (@), equals (=), and hyphen (-) characters. Cannot be changed after the service has been created.",
       behaviour: :namevar,
     },
@@ -37,7 +37,7 @@ The title is the NITRO `name`.
       desc: "Use Layer 2 mode to bridge the packets sent to this service if it is marked as DOWN. If the service is DOWN, and this parameter is disabled, the packets are dropped.",
     },
     aigwprofilename: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 255]]",
       desc: "Name of the AIGW Profile that contains AIGW Endpoint setting for the service.",
       behaviour: :init_only,
     },
@@ -59,7 +59,7 @@ The title is the NITRO `name`.
       desc: "Before forwarding a request to the service, insert an HTTP header with the client's IPv4 or IPv6 address as its value. Used if the server needs the client's IP address for security, accounting, or other purposes, and setting the Use Source IP parameter is not a viable option.",
     },
     cipheader: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Name for the HTTP header whose value must be set to the IP address of the client. Used with the Client IP parameter. If you set the Client IP parameter, and you do not specify a name for the header, the appliance uses the header name specified for the global Client IP Header parameter (the cipHeader parameter in the set ns param CLI command or the Client IP Header parameter in the Configure HTTP Parameters dialog box at System > Settings > Change HTTP parameters). If the global Client IP Header parameter is not specified, the appliance inserts a header with the name \"client-ip.\"",
     },
     cka: {
@@ -84,7 +84,7 @@ The title is the NITRO `name`.
       desc: "Any information about the service.",
     },
     contentinspectionprofilename: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 127]]",
       desc: "Name of the ContentInspection profile that contains IPS/IDS communication related setting for the service",
     },
     customserverid: {
@@ -97,7 +97,7 @@ The title is the NITRO `name`.
       behaviour: :parameter,
     },
     dnsprofilename: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 127]]",
       desc: "Name of the DNS profile to be associated with the service. DNS profile properties will applied to the transactions processed by a service. This parameter is valid only for ADNS, ADNS-TCP and ADNS-DOT services.",
     },
     downstateflush: {
@@ -118,11 +118,11 @@ The title is the NITRO `name`.
       desc: "Monitor the health of this service. Available settings function as follows:\nYES - Send probes to check the health of the service.\nNO - Do not send probes to check the health of the service. With the NO option, the appliance shows the service as UP at all times.",
     },
     httpprofilename: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 127]]",
       desc: "Name of the HTTP profile that contains HTTP configuration settings for the service.",
     },
     ip: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "IP to assign to the service.",
       behaviour: :parameter,
     },
@@ -151,7 +151,7 @@ The title is the NITRO `name`.
       desc: "Close monitoring connections by sending the service a connection termination message with the specified bit set.",
     },
     monitor_name_svc: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Name of the monitor bound to the specified service.",
       behaviour: :parameter,
     },
@@ -160,7 +160,7 @@ The title is the NITRO `name`.
       desc: "Minimum sum of weights of the monitors that are bound to this service. Used to determine whether to mark a service as UP or DOWN.",
     },
     netprofile: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 127]]",
       desc: "Network profile to use for the service.",
     },
     pathmonitor: {
@@ -181,7 +181,7 @@ The title is the NITRO `name`.
       desc: "By turning on this option packets destined to a service in a cluster will not under go any steering. Turn this option for single packet request response mode or when the upstream device is performing a proper RSS for connection based distribution.",
     },
     quicprofilename: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 255]]",
       desc: "Name of QUIC profile which will be attached to the service.",
     },
     rtspsessionidremap: {
@@ -193,7 +193,7 @@ The title is the NITRO `name`.
       desc: "The  identifier for the service. This is used when the persistency type is set to Custom Server ID.",
     },
     servername: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Name of the server that hosts the service.",
       behaviour: :init_only,
     },
@@ -219,7 +219,7 @@ The title is the NITRO `name`.
       desc: "Enable TCP buffering for the service.",
     },
     tcpprofilename: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 127]]",
       desc: "Name of the TCP profile that contains TCP configuration settings for the service.",
     },
     td: {
@@ -236,7 +236,7 @@ The title is the NITRO `name`.
       desc: "Use the client's IP address as the source IP address when initiating a connection to the server. When creating a service, if you do not set this parameter, the service inherits the global Use Source IP setting (available in the enable ns mode and disable ns mode CLI commands, or in the System > Settings > Configure modes > Configure Modes dialog box). However, you can override this setting after you create the service.",
     },
     wasmmodule: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 127]]",
       desc: "Name of the WASM module to bind to this service.",
     },
     weight: {

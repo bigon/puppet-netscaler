@@ -43,7 +43,7 @@ The title is the NITRO `name`.
       desc: "Name of the VPN, GSLB or Authentication virtual server to which the content is switched.",
     },
     targetvserverexpr: {
-      type: "Optional[String]",
+      type: "Optional[String[0, 1499]]",
       desc: "Information about this content switching action.",
     },
   },

@@ -32,12 +32,12 @@ The title is split into `servicegroupname`, `servername`, `port`.
       default: 'present',
     },
     servicegroupname: {
-      type: "String",
+      type: "String[1]",
       desc: "Name of the service group.",
       behaviour: :namevar,
     },
     servername: {
-      type: "String",
+      type: "String[1]",
       desc: "Name of the server to which to bind the service group.",
       behaviour: :namevar,
     },
@@ -47,7 +47,7 @@ The title is split into `servicegroupname`, `servername`, `port`.
       behaviour: :namevar,
     },
     aigwprofilename: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 255]]",
       desc: "Name of the backend AIGW Profile which will be attached to the servicegroup. This parameter enables the servicegroup to process the LLM request/response based on the profile config. Any service item bound to the servicegroup will inherit the backend AIGW Profile bound at the servicegroup level, if it does not have an explicit AIGW Profile given at bind time.",
     },
     customserverid: {

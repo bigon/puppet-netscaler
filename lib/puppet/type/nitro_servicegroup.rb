@@ -26,12 +26,12 @@ The title is the NITRO `servicegroupname`.
       default: 'present',
     },
     name: {
-      type: "String",
+      type: "String[1]",
       desc: "Name of the service group. Must begin with an ASCII alphabetic or underscore (_) character, and must contain only ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at (@), equals (=), and hyphen (-) characters. Can be changed after the name is created. (NITRO: `servicegroupname`)",
       behaviour: :namevar,
     },
     aigwprofilename: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 255]]",
       desc: "Name of the backend AIGW Profile which will be attached to the servicegroup. This parameter enables the servicegroup to process the LLM request/response based on the profile config. Any service item bound to the servicegroup will inherit the backend AIGW Profile bound at the servicegroup level, if it does not have an explicit AIGW Profile given at bind time.",
       behaviour: :init_only,
     },
@@ -74,7 +74,7 @@ The title is the NITRO `servicegroupname`.
       desc: "Insert the Client IP header in requests forwarded to the service.",
     },
     cipheader: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Name of the HTTP header whose value must be set to the IP address of the client. Used with the Client IP parameter. If client IP insertion is enabled, and the client IP header is not specified, the value of Client IP Header parameter or the value set by the set ns config command is used as client's IP header name.",
     },
     cka: {
@@ -129,7 +129,7 @@ The title is the NITRO `servicegroupname`.
       desc: "Monitor the health of this service.  Available settings function as follows:\nYES - Send probes to check the health of the service.\nNO - Do not send probes to check the health of the service. With the NO option, the appliance shows the service as UP at all times.",
     },
     httpprofilename: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 127]]",
       desc: "Name of the HTTP profile that contains HTTP configuration settings for the service group.",
     },
     maxbandwidth: {
@@ -158,7 +158,7 @@ The title is the NITRO `servicegroupname`.
       desc: "Close monitoring connections by sending the service a connection termination message with the specified bit set.",
     },
     monitor_name_svc: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Name of the monitor bound to the service group. Used to assign a weight to the monitor.",
       behaviour: :parameter,
     },
@@ -171,7 +171,7 @@ The title is the NITRO `servicegroupname`.
       desc: "Specify the nameserver to which the query for bound domain needs to be sent. If not specified, use the global nameserver",
     },
     netprofile: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 127]]",
       desc: "Network profile for the service group.",
     },
     order: {
@@ -191,7 +191,7 @@ The title is the NITRO `servicegroupname`.
       desc: "Server port number.",
     },
     quicprofilename: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 255]]",
       desc: "Name of QUIC profile which will be attached to the service group.",
     },
     rtspsessionidremap: {
@@ -203,7 +203,7 @@ The title is the NITRO `servicegroupname`.
       desc: "The  identifier for the service. This is used when the persistency type is set to Custom Server ID.",
     },
     servername: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Name of the server to which to bind the service group.",
     },
     servicetype: {
@@ -228,7 +228,7 @@ The title is the NITRO `servicegroupname`.
       desc: "Enable TCP buffering for the service group.",
     },
     tcpprofilename: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 127]]",
       desc: "Name of the TCP profile that contains TCP configuration settings for the service group.",
     },
     td: {
@@ -250,7 +250,7 @@ The title is the NITRO `servicegroupname`.
       desc: "Use client's IP address as the source IP address when initiating connection to the server. With the NO setting, which is the default, a mapped IP (MIP) address or subnet IP (SNIP) address is used as the source IP address to initiate server side connections.",
     },
     wasmmodule: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 127]]",
       desc: "Name of the WASM module to bind to this service.",
     },
     weight: {

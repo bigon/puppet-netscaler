@@ -23,7 +23,7 @@ This entity cannot be created or deleted; it exists together with its parent and
   },
   attributes: {
     name: {
-      type: "String",
+      type: "String[1]",
       desc: "Name of the SSL virtual server for which to set advanced configuration. (NITRO: `vservername`)",
       behaviour: :namevar,
     },
@@ -48,7 +48,7 @@ This entity cannot be created or deleted; it exists together with its parent and
       desc: "Type of client authentication. If this parameter is set to MANDATORY, the appliance terminates the SSL handshake if the SSL client does not provide a valid certificate. With the OPTIONAL setting, the appliance requests a certificate from the SSL clients but proceeds with the SSL transaction even if the client presents an invalid certificate.\nCaution: Define proper access control policies before changing this setting to Optional.",
     },
     defaultsni: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 126]]",
       desc: "Default domain name supported by the SSL virtual server. The parameter is effective, when zero touch certificate management is active for the SSL virtual server i.e. no manual SNI cert or default server cert is bound to the v-server.\nFor SSL transactions, when SNI is not presented by the client, server-certificate corresponding to the default SNI, if available in the cert-store, is selected else connection is terminated.",
     },
     dh: {
@@ -64,7 +64,7 @@ This entity cannot be created or deleted; it exists together with its parent and
       desc: "Whether or not the SSL Virtual Server will require a DHE key exchange to occur when a PSK is accepted during a TLS 1.3 resumption handshake.\nA DHE key exchange ensures forward secrecy even in the event that ticket keys are compromised, at the expense of an additional round trip and resources required to carry out the DHE key exchange.\nIf disabled, a DHE key exchange will be performed when a PSK is accepted but only if requested by the client.\nIf enabled, the server will require a DHE key exchange when a PSK is accepted regardless of whether the client supports combined PSK-DHE key exchange. This setting only has an effect when resumption is enabled.",
     },
     dhfile: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Name of and, optionally, path to the DH parameter file, in PEM format, to be installed. /nsconfig/ssl/ is the default path.",
     },
     dhkeyexpsizelimit: {
@@ -80,7 +80,7 @@ This entity cannot be created or deleted; it exists together with its parent and
       desc: "State of DTLSv1.2 protocol support for the SSL Virtual Server.",
     },
     dtlsprofilename: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 127]]",
       desc: "Name of the DTLS profile whose settings are to be applied to the virtual server.",
     },
     ersa: {
@@ -148,7 +148,7 @@ This entity cannot be created or deleted; it exists together with its parent and
       desc: "This parameter is used to enable or disable the logging of additional information, such as the Session ID and SNI names, from SSL handshakes to the audit logs.",
     },
     sslprofile: {
-      type: "Optional[String]",
+      type: "Optional[String[1, 127]]",
       desc: "Name of the SSL profile that contains SSL settings for the virtual server.",
     },
     sslredirect: {

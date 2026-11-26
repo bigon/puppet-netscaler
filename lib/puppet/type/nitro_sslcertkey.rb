@@ -26,7 +26,7 @@ The title is the NITRO `certkey`.
       default: 'present',
     },
     name: {
-      type: "String",
+      type: "String[1]",
       desc: "Name for the certificate and private-key pair. Must begin with an ASCII alphanumeric or underscore (_) character, and must contain only ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at (@), equals (=), and hyphen (-) characters. Cannot be changed after the certificate-key pair is created.\n\nThe following requirement applies only to the Citrix ADC CLI:\nIf the name includes one or more spaces, enclose the name in double or single quotation marks (for example, \"my cert\" or 'my cert'). (NITRO: `certkey`)",
       behaviour: :namevar,
     },
@@ -36,7 +36,7 @@ The title is the NITRO `certkey`.
       behaviour: :parameter,
     },
     cert: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Name of and, optionally, path to the X509 certificate file that is used to form the certificate-key pair. The certificate file should be present on the appliance's hard-disk drive or solid-state drive. Storing a certificate in any location other than the default might cause inconsistency in a high availability setup. /nsconfig/ssl/ is the default path.",
     },
     deletecertkeyfilesonremoval: {
@@ -48,11 +48,11 @@ The title is the NITRO `certkey`.
       desc: "Issue an alert when the certificate is about to expire.",
     },
     fipskey: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Name of the FIPS key that was created inside the Hardware Security Module (HSM) of a FIPS appliance, or a key that was imported into the HSM.",
     },
     hsmkey: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Name of the HSM key that was created in the External Hardware Security Module (HSM) of a FIPS appliance.",
       behaviour: :init_only,
     },
@@ -61,11 +61,11 @@ The title is the NITRO `certkey`.
       desc: "Input format of the certificate and the private-key files. The three formats supported by the appliance are:\nPEM - Privacy Enhanced Mail\nDER - Distinguished Encoding Rule\nPFX - Personal Information Exchange",
     },
     key: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Name of and, optionally, path to the private-key file that is used to form the certificate-key pair. The certificate file should be present on the appliance's hard-disk drive or solid-state drive. Storing a certificate in any location other than the default might cause inconsistency in a high availability setup. /nsconfig/ssl/ is the default path.",
     },
     linkcertkeyname: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Name of the Certificate Authority certificate-key pair to which to link a certificate-key pair.",
     },
     nodomaincheck: {
@@ -78,7 +78,7 @@ The title is the NITRO `certkey`.
       desc: "Time, in number of days, before certificate expiration, at which to generate an alert that the certificate is about to expire.",
     },
     passplain: {
-      type: "Optional[Variant[String, Sensitive[String]]]",
+      type: "Optional[Variant[String[1], Sensitive[String[1]]]]",
       desc: "Pass phrase used to encrypt the private-key. Required when adding an encrypted private-key in PEM format.",
       behaviour: :parameter,
     },

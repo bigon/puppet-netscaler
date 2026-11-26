@@ -22,7 +22,7 @@ The title is the NITRO `name`.
       default: 'present',
     },
     name: {
-      type: "String",
+      type: "String[1]",
       desc: "Name for the server.\nMust begin with an ASCII alphabetic or underscore (_) character, and must contain only ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at (@), equals (=), and hyphen (-) characters.\nCan be changed after the name is created.",
       behaviour: :namevar,
     },
@@ -36,7 +36,7 @@ The title is the NITRO `name`.
       behaviour: :parameter,
     },
     domain: {
-      type: "Optional[String]",
+      type: "Optional[String[1]]",
       desc: "Domain name of the server. For a domain based configuration, you must create the server first.",
       behaviour: :init_only,
     },

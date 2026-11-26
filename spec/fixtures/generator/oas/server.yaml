@@ -25,6 +25,8 @@ components:
           type: string
         ipaddress: &ipaddress
           description: Fixture address.
+          maxLength: 255
+          minLength: 1
           type: string
         domain: &domain
           description: 'Fixture domain, not #{interpolated} nor \n escaped.'

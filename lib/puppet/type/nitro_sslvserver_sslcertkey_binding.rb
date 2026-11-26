@@ -35,7 +35,7 @@ The title is split into `vservername`, `certkeyname`.
       default: 'present',
     },
     vservername: {
-      type: "String",
+      type: "String[1]",
       desc: "Name of the SSL virtual server.",
       behaviour: :namevar,
     },
