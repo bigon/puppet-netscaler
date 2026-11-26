@@ -6,12 +6,7 @@
 
 ### Classes
 
-* [`netscaler`](#netscaler): Compatibility class for puppetlabs-netscaler.
-
-puppetlabs-netscaler asked you to classify the `puppet device` proxy
-agent with `class { 'netscaler': }` so it installed the faraday gems.
-This module only uses the Ruby standard library, so the class does
-nothing. It exists so existing manifests that include it keep compiling.
+* [`netscaler`](#netscaler): Compatibility class for puppetlabs-netscaler; it does nothing.
 
 ### Resource types
 
@@ -19,14 +14,14 @@ nothing. It exists so existing manifests that include it keep compiling.
 * [`netscaler_cspolicy`](#netscaler_cspolicy): Manage basic netscaler cs policy objects.
 * [`netscaler_csvserver`](#netscaler_csvserver): Manage Content Switching VServer on the NetScaler appliance.
 * [`netscaler_csvserver_cspolicy_binding`](#netscaler_csvserver_cspolicy_binding): Manage a binding between a content switching vserver and a content switching policy.
-* [`netscaler_lbmonitor`](#netscaler_lbmonitor): Manage service on the NetScaler appliance. If the service is domain based, before you create the service, create the server entry by using the add server command. Then, in this command, specify the Server parameter.
+* [`netscaler_lbmonitor`](#netscaler_lbmonitor): Manage load balancing monitors on the NetScaler appliance.
 * [`netscaler_lbvserver`](#netscaler_lbvserver): Manage Load Balanced VServer on the NetScaler appliance.
 * [`netscaler_lbvserver_service_binding`](#netscaler_lbvserver_service_binding): Manage a binding between a loadbalancing vserver and a service.
 * [`netscaler_lbvserver_servicegroup_binding`](#netscaler_lbvserver_servicegroup_binding): Manage a binding between a loadbalancing vserver and a servicegroup.
-* [`netscaler_server`](#netscaler_server): Manage basic netscaler server objects. The NetScaler appliance supports two types of servers: IP address based servers and domain based servers.
-* [`netscaler_service`](#netscaler_service): Manage service on the NetScaler appliance. If the service is domain based, before you create the service, create the server entry by using the add server command. Then, in this command, specify the Server parameter.
+* [`netscaler_server`](#netscaler_server): Manage servers on the NetScaler appliance.
+* [`netscaler_service`](#netscaler_service): Manage services on the NetScaler appliance.
 * [`netscaler_service_lbmonitor_binding`](#netscaler_service_lbmonitor_binding): Manage a binding between a service and a loadbalancing monitor.
-* [`netscaler_servicegroup`](#netscaler_servicegroup): Configuring a service group enables you to manage a group of services as easily as a single service. For example, if you enable or disable any option, such as compression, health monitoring or graceful shutdown, for a service group, the option gets enabled for all the members of the service group.
+* [`netscaler_servicegroup`](#netscaler_servicegroup): Manage service groups on the NetScaler appliance.
 * [`netscaler_servicegroup_lbmonitor_binding`](#netscaler_servicegroup_lbmonitor_binding): Manage a binding between a servicegroup and a loadbalancing monitor.
 * [`netscaler_servicegroup_member`](#netscaler_servicegroup_member): Manage a member of a servicegroup.
 * [`netscaler_sslcertkey`](#netscaler_sslcertkey): Configuration for Imported Certfile resource
@@ -55,8 +50,6 @@ nothing. It exists so existing manifests that include it keep compiling.
 ## Classes
 
 ### <a name="netscaler"></a>`netscaler`
-
-Compatibility class for puppetlabs-netscaler.
 
 puppetlabs-netscaler asked you to classify the `puppet device` proxy
 agent with `class { 'netscaler': }` so it installed the faraday gems.
@@ -548,7 +541,8 @@ Name of the object.
 
 Data type: `Optional[String]`
 
-NITRO `purgebindings`.\n\nIgnored: never implemented by puppetlabs-netscaler.
+Accepted so that manifests written for puppetlabs-netscaler still compile.\n\nIgnored: never implemented by
+puppetlabs-netscaler.
 
 ### <a name="netscaler_csvserver_cspolicy_binding"></a>`netscaler_csvserver_cspolicy_binding`
 
@@ -1738,8 +1732,7 @@ Name of the object.
 
 Data type: `Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]`
 
-Use priority queuing on the virtual server. based persistence types, for IPv6 virtual servers.\n\nIgnored: priority
-queuing was removed from NetScaler firmware.
+Use priority queuing on the virtual server.\n\nIgnored: priority queuing was removed from NetScaler firmware.
 
 ##### <a name="-netscaler_lbvserver--sure_connect"></a>`sure_connect`
 
@@ -1815,6 +1808,8 @@ Data type: `String`
 Title in the form `<name>/<servicegroupname>`.
 
 ### <a name="netscaler_server"></a>`netscaler_server`
+
+Manage basic netscaler server objects. The NetScaler appliance supports two types of servers: IP address based servers and domain based servers.
 
 Compatibility type for manifests written for puppetlabs-netscaler. It is backed by the `nitro_server` implementation; new code should use `nitro_server`.
 
@@ -1912,6 +1907,8 @@ Data type: `String`
 Name of the object.
 
 ### <a name="netscaler_service"></a>`netscaler_service`
+
+Manage service on the NetScaler appliance. If the service is domain based, before you create the service, create the server entry by using the add server command. Then, in this command, specify the Server parameter.
 
 Compatibility type for manifests written for puppetlabs-netscaler. It is backed by the `nitro_service` implementation; new code should use `nitro_service`.
 
@@ -2190,6 +2187,8 @@ Data type: `String`
 Title in the form `<name>/<monitor_name>`.
 
 ### <a name="netscaler_servicegroup"></a>`netscaler_servicegroup`
+
+Configuring a service group enables you to manage a group of services as easily as a single service. For example, if you enable or disable any option, such as compression, health monitoring or graceful shutdown, for a service group, the option gets enabled for all the members of the service group.
 
 Compatibility type for manifests written for puppetlabs-netscaler. It is backed by the `nitro_servicegroup` implementation; new code should use `nitro_servicegroup`.
 
@@ -6049,7 +6048,7 @@ namevar
 Data type: `Pattern[/\\A\\d+\\z/]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Server port number.
+Server port number. A string of digits, as in the title: quote the value.
 
 ##### <a name="-nitro_servicegroup_servicegroupmember_binding--servername"></a>`servername`
 

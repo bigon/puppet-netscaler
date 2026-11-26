@@ -43,7 +43,7 @@ The title is split into `servicegroupname`, `servername`, `port`.
     },
     port: {
       type: "Pattern[/\\A\\d+\\z/]",
-      desc: "Server port number.",
+      desc: "Server port number. A string of digits, as in the title: quote the value.",
       behaviour: :namevar,
     },
     aigwprofilename: {

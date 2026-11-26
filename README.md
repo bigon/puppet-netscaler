@@ -3,10 +3,12 @@
 Manage NetScaler (Citrix ADC) configuration with Puppet through the NITRO REST
 API (`/nitro/v1/config`).
 
-This module is a NITRO-based successor of, and drop-in replacement for,
+This module is a NITRO-based successor of
 [puppetlabs-netscaler](https://github.com/puppetlabs/puppetlabs-netscaler): it
-has the same module name, the same `netscaler` device type and the same
-`netscaler_*` types.
+has the same module name and the same `netscaler` device type. It is a drop-in
+replacement for the 16 load balancing, content switching and SSL types of
+puppetlabs-netscaler (`netscaler_server`, `netscaler_lbvserver`, ..., see
+[Available types](#available-types)); its other types have no equivalent yet.
 
 The module has two layers:
 
@@ -121,8 +123,10 @@ the run. So are the counters the appliance reports as unavailable
   vserver) are `init_only`. Changing them fails with an explicit error instead
   of silently recreating the object.
 * **`state`** (`ENABLED`/`DISABLED`) is applied with the NITRO enable and
-  disable actions. On `nitro_server` and `nitro_service`, `delay` and
-  `graceful` are passed along when disabling.
+  disable actions. On `nitro_server`, `nitro_service` and
+  `nitro_servicegroup`, `delay` and `graceful` are passed along when
+  disabling. So are `servicename`/`servicegroupname` on `nitro_lbmonitor`
+  and `servername`/`port` on `nitro_servicegroup`.
 * **Bindings** take composite titles (`<bound-to>/<bound>`). NITRO cannot
   modify a binding in place, so a changed binding attribute (for example
   `weight`) is unbound and bound again.
@@ -148,9 +152,13 @@ the run. So are the counters the appliance reports as unavailable
   is. Names stay text: a server NITRO creates on its own for an IP (a
   service or a service group member given by `ip`) is named after the
   canonical form, so refer to it by that name.
-* **Write-only secrets** (`lbmonitor` `password`/`secondarypassword`/`radkey`,
-  `sslcertkey` `passplain`) are sent but never compared, because NITRO does not
-  return them.
+* **Attributes NITRO does not return** are sent but never compared, so
+  changing only such an attribute does not update an existing object. They
+  are the secrets (`lbmonitor` `password`, `secondarypassword` and `radkey`,
+  `sslcertkey` `passplain`), `sslcertkey` `password`, `nodomaincheck` and
+  `bundle`, `service` `ip`, `service`/`servicegroup` `monitor_name_svc`,
+  `servicegroup` `dup_weight`, `server` `domainresolvenow`, `lbmonitor`
+  `servicename`/`servicegroupname`, and `delay`/`graceful`.
 * **Secrets accept `Sensitive`**: `lbmonitor` `password`, `secondarypassword`,
   `radkey`, `snmpcommunity` and `secureargs`, `sslcertkey` `passplain`, and their
   `netscaler_*` counterparts. Their values are redacted in logs, reports and
@@ -334,15 +342,26 @@ After that, regenerate `REFERENCE.md` with `rake strings:generate:reference`.
   and in the header of every generated file. The archives themselves are not
   part of this module.
 
-See [NOTICE](NOTICE).
+This section covers the same attributions as the
+[NOTICE](https://github.com/bigon/puppet-netscaler/blob/main/NOTICE) file
+of the repository, which the module package does not include.
 
 ## Development
 
-Tests run in the Vox Pupuli voxbox container:
+Tests and checks run in the Vox Pupuli voxbox container (its entrypoint is
+`rake`, so several tasks can be passed at once):
 
 ```console
-podman run --rm -v $PWD:/repo:Z -w /repo ghcr.io/voxpupuli/voxbox:10.1.1-openvox8 spec
-podman run --rm -v $PWD:/repo:Z -w /repo ghcr.io/voxpupuli/voxbox:10.1.1-openvox8 rubocop
+podman run --rm -v $PWD:/repo:Z -w /repo ghcr.io/voxpupuli/voxbox:10.1.1-openvox8 syntax spec lint rubocop metadata_lint check
+podman run --rm -v $PWD:/repo:Z -w /repo -e SPEC=spec/unit/puppet_x/netscaler/nitro_resource_spec.rb ghcr.io/voxpupuli/voxbox:10.1.1-openvox8 spec
+podman run --rm -v $PWD:/repo:Z -w /repo ghcr.io/voxpupuli/voxbox:10.1.1-openvox8 rubocop:autocorrect
+```
+
+After a change to the documentation of a type or class, regenerate
+`REFERENCE.md` (CI checks it is up to date):
+
+```console
+podman run --rm -v $PWD:/repo:Z -w /repo ghcr.io/voxpupuli/voxbox:10.1.1-openvox8 strings:generate:reference
 ```
 
 With Bundler, `PUPPET_RESOURCE_API_VERSION` selects the Resource API release

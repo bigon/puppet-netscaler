@@ -43,7 +43,8 @@ module PuppetX
         end
         {
           name: type_name,
-          docs: "@summary #{c[:doc]}\n\nCompatibility type for manifests written for puppetlabs-netscaler. " \
+          docs: "@summary #{c[:summary] || c[:doc]}\n\n#{"#{c[:doc]}\n\n" if c[:summary]}" \
+                'Compatibility type for manifests written for puppetlabs-netscaler. ' \
                 "It is backed by the `nitro_#{c[:nitro]}` implementation; new code should use `nitro_#{c[:nitro]}`.",
           features: %w[remote_resource canonicalize simple_get_filter],
           attributes: attributes,

@@ -8,12 +8,14 @@
 # netscaler_* and nitro_* types are autorequired. An attribute's `not_sent`
 # lists values NITRO reports but refuses on a write: as puppetlabs-netscaler
 # did, they are accepted and compared, but left out of requests. Special
-# cases live in the lib/puppet/provider/netscaler_* providers.
+# cases live in the lib/puppet/provider/netscaler_* providers. `summary`, when
+# set, is the type's one-line summary and `doc` follows it as the description.
 module PuppetX
   module Netscaler
     COMPAT = {
       'netscaler_server' => {
         nitro: 'server',
+        summary: "Manage servers on the NetScaler appliance.",
         doc: "Manage basic netscaler server objects. The NetScaler appliance supports two types of servers: IP address based servers and domain based servers.",
         attributes: {
           address: { api: 'ipaddress', kind: :string, desc: "The domain name, IPv4 address, or IPv6 address of the server. When creating an IP address-based server, you can specify the name of the server instead of its IP address, when creating a service." },
@@ -32,6 +34,7 @@ module PuppetX
         nitro: 'service',
         # Ordering (autorequire), as puppetlabs-netscaler declared it
         autorequire: { 'server' => :server_name },
+        summary: "Manage services on the NetScaler appliance.",
         doc: "Manage service on the NetScaler appliance. If the service is domain based, before you create the service, create the server entry by using the add server command. Then, in this command, specify the Server parameter.",
         attributes: {
           protocol: { api: 'servicetype', kind: :upcase, init_only: true, desc: "Protocol in which data is exchanged with the service. Required." },
@@ -70,6 +73,7 @@ module PuppetX
       },
       'netscaler_servicegroup' => {
         nitro: 'servicegroup',
+        summary: "Manage service groups on the NetScaler appliance.",
         doc: "Configuring a service group enables you to manage a group of services as easily as a single service. For example, if you enable or disable any option, such as compression, health monitoring or graceful shutdown, for a service group, the option gets enabled for all the members of the service group.",
         attributes: {
           protocol: { api: 'servicetype', kind: :upcase, init_only: true, desc: "Protocol in which data is exchanged with the service group. Required." },
@@ -141,7 +145,7 @@ module PuppetX
           response_rule: { api: 'resrule', kind: :string, desc: "Default syntax expression specifying which part of a server's response to use for creating rule based persistence sessions (persistence type RULE). Can be either an expression or the name of a named expression.\nExample:\nHTTP.RES.HEADER(\\\"setcookie\\\").VALUE(0).TYPECAST_NVLIST_T('=',';').VALUE(\\\"server1\\\")." },
           persistence_ipv4_mask: { api: 'persistmask', kind: :string, desc: "Persistence mask for IP based persistence types, for IPv4 virtual servers." },
           persistence_ipv6_mask_length: { api: 'v6persistmasklen', kind: :integer, desc: "Persistence mask for IP based persistence types, for IPv6 virtual servers.\nMinimum value: 1\nMaximum value: 128" },
-          priority_queuing: { kind: :truthy, values: ["ON", "OFF"], ignored: "priority queuing was removed from NetScaler firmware", desc: "Use priority queuing on the virtual server. based persistence types, for IPv6 virtual servers." },
+          priority_queuing: { kind: :truthy, values: ["ON", "OFF"], ignored: "priority queuing was removed from NetScaler firmware", desc: "Use priority queuing on the virtual server." },
           sure_connect: { kind: :truthy, values: ["ON", "OFF"], ignored: "SureConnect was removed from NetScaler firmware", desc: "Use SureConnect on the virtual server." },
           rtsp_natting: { api: 'rtspnat', kind: :truthy, values: ["ON", "OFF"], desc: "Use network address translation (NAT) for RTSP data connections." },
           redirection_mode: { api: 'm', kind: :upcase, desc: "Redirection mode for load balancing. Available settings function as follows:\n* IP - Before forwarding a request to a server, change the destination IP address to the server's IP address.\n* MAC - Before forwarding a request to a server, change the destination MAC address to the server's MAC address. The destination IP address is not changed. MAC-based redirection mode is used mostly in firewall load balancing deployments.\n* IPTUNNEL - Perform IP-in-IP encapsulation for client IP packets. In the outer IP headers, set the destination IP address to the IP address of the server and the source IP address to the subnet IP (SNIP). The client IP packets are not modified. Applicable to both IPv4 and IPv6 packets.\n* TOS - Encode the virtual server's TOS ID in the TOS field of the IP header.\nYou can use either the IPTUNNEL or the TOS option to implement Direct Server Return (DSR)." },
@@ -232,7 +236,7 @@ module PuppetX
       },
       'netscaler_lbmonitor' => {
         nitro: 'lbmonitor',
-        doc: "Manage service on the NetScaler appliance. If the service is domain based, before you create the service, create the server entry by using the add server command. Then, in this command, specify the Server parameter.",
+        doc: "Manage load balancing monitors on the NetScaler appliance.",
         attributes: {
           type: { api: 'type', kind: :upcase, init_only: true, desc: "Type of monitor that you want to create.\nPossible values: PING, TCP, HTTP, TCP-ECV, HTTP-ECV, UDP-ECV, DNS, FTP, LDNS-PING, LDNS-TCP, LDNS-DNS, RADIUS, USER, HTTP-INLINE, SIP-UDP, LOAD, FTP-EXTENDED, SMTP, SNMP, NNTP, MYSQL, MYSQL-ECV, MSSQL-ECV, ORACLE-ECV, LDAP, POP3, CITRIX-XML-SERVICE, CITRIX-WEB-INTERFACE, DNS-TCP, RTSP, ARP, CITRIX-AG, CITRIX-AAC-LOGINPAGE, CITRIX-AAC-LAS, CITRIX-XD-DDC, ND6, CITRIX-WI-EXTENDED, DIAMETER, RADIUS_ACCOUNTING, STOREFRONT, APPC, CITRIX-XNC-ECV, CITRIX-XDM" },
           interval: { api: 'interval', kind: :integer, desc: "Time interval between two successive probes. Must be greater than the value of Response Time-out.\nDefault value: 5\nMinimum value: 1\nMaximum value: 20940000" },
@@ -355,7 +359,7 @@ module PuppetX
         autorequire: { 'lbvserver' => :default_lbvserver },
         doc: "Manage Content Switching VServer on the NetScaler appliance.",
         attributes: {
-          purge_bindings: { kind: :string, ignored: "never implemented by puppetlabs-netscaler", desc: "NITRO `purgebindings`." },
+          purge_bindings: { kind: :string, ignored: "never implemented by puppetlabs-netscaler", desc: "Accepted so that manifests written for puppetlabs-netscaler still compile." },
           traffic_domain: { api: 'td', kind: :integer, init_only: true, desc: "Integer value that uniquely identifies the traffic domain in which you want to configure the entity. If you do not specify an ID, the entity becomes part of the default traffic domain, which has an ID of 0.\nMinimum value = 0\nMaximum value = 4094" },
           service_type: { api: 'servicetype', kind: :upcase, init_only: true, desc: "The service type of the virtual server. Valid options: HTTP, SSL, TCP, FTP, RTSP, SSL_TCP, UDP, DNS, SIP_UDP, ANY, RADIUS, RDP, MYSQL, MSSQL, DIAMETER, SSL_DIAMETER." },
           ip_address: { api: 'ipv46', kind: :string, desc: "The new IP address of the virtual server." },

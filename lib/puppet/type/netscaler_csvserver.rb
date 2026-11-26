@@ -26,7 +26,7 @@ Puppet::ResourceApi.register_type(
     },
     purge_bindings: {
       type: "Optional[String]",
-      desc: "NITRO `purgebindings`.\n\nIgnored: never implemented by puppetlabs-netscaler.",
+      desc: "Accepted so that manifests written for puppetlabs-netscaler still compile.\n\nIgnored: never implemented by puppetlabs-netscaler.",
       behaviour: :parameter,
     },
     traffic_domain: {

@@ -232,11 +232,14 @@ module NitroGenerator
         # Title patterns only yield strings, Resource API does not munge them
         type = (attr_kind(schema) == 'integer') ? 'Pattern[/\A\d+\z/]' : type.sub(%r{\AOptional\[(.*)\]\z}, '\1')
       end
+      desc = clean_desc(schema['description'])
+      # Integer namevars are typed as digit strings (see above)
+      desc += ' A string of digits, as in the title: quote the value.' if behaviour == 'namevar' && attr_kind(schema) == 'integer'
       attributes[pname] = {
         'api' => api,
         'kind' => attr_kind(schema),
         'type' => type,
-        'desc' => clean_desc(schema['description']),
+        'desc' => desc,
         'behaviour' => behaviour,
         'create' => create && !(state_actions && dis.key?(api) && !add.key?(api)),
         'update' => update,

@@ -113,7 +113,7 @@ Puppet::ResourceApi.register_type(
     },
     priority_queuing: {
       type: "Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]",
-      desc: "Use priority queuing on the virtual server. based persistence types, for IPv6 virtual servers.\n\nIgnored: priority queuing was removed from NetScaler firmware.",
+      desc: "Use priority queuing on the virtual server.\n\nIgnored: priority queuing was removed from NetScaler firmware.",
       behaviour: :parameter,
     },
     sure_connect: {
