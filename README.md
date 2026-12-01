@@ -411,10 +411,86 @@ only 1.9.2 or later, so test older releases with openvox 8.23.1, as CI does:
 OPENVOX_GEM_VERSION=8.23.1 PUPPET_RESOURCE_API_VERSION=1.8.16 bundle exec rake spec
 ```
 
+### Acceptance tests
+
+`spec/acceptance` runs the real `puppet device` against a real NITRO API and
+checks the result with plain NITRO calls: the load balancer of
+`examples/loadbalancer.pp` (`nitro_*` types) and the puppetlabs-netscaler
+manifest of `examples/legacy.pp` (`netscaler_*` types, legacy device.conf URL),
+each with and without prefetch, then `nsconfig_save` and the device facts.
+Every run must change what it should, then a second run must change nothing.
+
+Both tasks below run the tests in VoxBox, as the calling user, from the host
+(`VOXBOX` selects the image). Against a local
+[NetScaler CPX](https://quay.io/repository/netscaler/netscaler-cpx) container
+(`CPX` selects its name, default `netscaler-cpx-test`), VoxBox joins the CPX's
+podman network and uses NITRO over HTTPS on 9443. The CPX certificate is valid
+for no address, so certificates are not verified there. The nsroot password is
+read from the CPX unless `NETSCALER_PASSWORD` is set:
+
+```console
+rake acceptance:cpx
+SPEC=spec/acceptance/facts_spec.rb rake acceptance:cpx
+```
+
+Against any other appliance (use a lab appliance only), set the endpoint in the
+environment (`VOXBOX_NETWORK` picks VoxBox's podman network if needed):
+
+```console
+export NETSCALER_HOST=vpx.example.com NETSCALER_PASSWORD=... NETSCALER_CA_FILE=/path/to/ca.pem
+rake acceptance:remote
+```
+
+With a bundle on the host, `rake acceptance` (or `rspec spec/acceptance`)
+runs them directly; `PUPPET_BIN` overrides how `puppet` is started (default:
+the `puppet` executable of the openvox or puppet gem). Without `NETSCALER_HOST`
+and `NETSCALER_PASSWORD` every acceptance example is skipped (the rake tasks
+fail instead); the unit specs are not affected when they run in the same
+process.
+
+Certificates are verified by name: `NETSCALER_HOST` must match the
+appliance certificate (its subject alternative names), not only be signed by
+`NETSCALER_CA_FILE`.
+
+| Variable | Default |
+|---|---|
+| `NETSCALER_HOST`, `NETSCALER_PASSWORD` | required |
+| `NETSCALER_USER` | `nsroot` |
+| `NETSCALER_SSL`, `NETSCALER_SSL_VERIFY` | `true` |
+| `NETSCALER_PORT` | 443, or 80 without SSL |
+| `NETSCALER_CA_FILE` | none (with the legacy URL, which has no `ca_file` option, the tests pass it as `SSL_CERT_FILE`); `acceptance:remote` copies it into `.acceptance/` for the run |
+| `NETSCALER_ALLOW_SAVE` | `no`: the `nsconfig_save` test saves the appliance configuration, all of it: including changes other people have not saved yet (`rake acceptance:cpx` sets it to `yes`) |
+| `NETSCALER_KEEP` | `no`: `yes` keeps each example's `puppet device` directory (device.conf, credentials, run reports) for debugging, under `.acceptance/` with the rake tasks |
+| `NETSCALER_BREAK_LOCK` | `no`: `yes` takes the appliance over from a run that is gone (see below) |
+
+Boolean variables are false when `false`, `no` or `0`, true for any other
+value, and take their default when empty or unset.
+
+The tests only create objects named `puppetacc_*`, with addresses in
+198.51.100.0/24 (TEST-NET-2). Before each example and at the end they delete
+leftovers: objects whose name starts with `puppetacc_` (in any case, NITRO
+names are case-insensitive) and, for servers, services and vservers, whose
+address is in that subnet. Servicegroups and monitors have no address: the
+tests leave those bound to other objects alone, with a warning. Only one run at a time can use an appliance, as
+runs would delete each other's objects: a run creates the server
+`puppetacc_lock` (198.51.100.254, its comment names the run) and removes it at
+the end; another run fails while it exists. After a run was killed, delete
+that server or set `NETSCALER_BREAK_LOCK=yes`.
+
+`puppet device --apply` ignores `--detailed-exitcodes` and exits 0 even when
+resources fail, so the tests read the run status from the device's
+`last_run_report.yaml`.
+
+Removing a whole load balancer in one run fails, and examples assert that
+it does: Puppet does not reverse autorequires for `ensure => absent`, so
+a monitor or an lbvserver is deleted before the binding or csvserver referring
+to it, and NITRO refuses (errorcode 2131 or 1409). The other examples remove
+the referring resources first.
+
 ## Limitations
 
-* The tests mock all HTTP traffic. The module has not yet been validated
-  against a live appliance.
+* The unit and integration tests mock all HTTP traffic. The acceptance tests
+  (see Development) talk to a real appliance but only run locally, not in CI.
 * Requires Puppet or OpenVox 8 or newer. The unit tests run against the
   Puppet Resource API releases the agent packages ship: 1.8.16 (puppet-agent
   8.0 and 8.1), 1.9.0 (puppet-agent 8.2 to 8.10, openvox-agent 8 before

@@ -11,3 +11,4 @@
 /.yardoc/
 /doc/
 .rerun.json
+/.acceptance/
