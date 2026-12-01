@@ -23,7 +23,8 @@ module Puppet::Util::NetworkDevice::Netscaler
       uri = URI.parse(url_or_config)
       query = URI.decode_www_form(uri.query.to_s).to_h
       config = {
-        host: uri.host,
+        # hostname, not host: without the brackets of an IPv6 address
+        host: uri.hostname,
         port: uri.port,
         ssl: uri.scheme.casecmp('https').zero?,
         user: decode_userinfo(uri.user),

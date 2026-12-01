@@ -26,6 +26,10 @@ describe Puppet::Util::NetworkDevice::Netscaler::Device do
       )
     end
 
+    it 'drops the brackets of an IPv6 host' do
+      expect(described_class.legacy_url_to_config('https://nsroot:pw@[2001:db8::1]:8443/nitro/v1/')).to include(host: '2001:db8::1', port: 8443)
+    end
+
     it 'accepts prefetch=false' do
       expect(described_class.legacy_url_to_config('https://admin:pw@ns/nitro/v1/?prefetch=false')).to include(prefetch: false)
     end
