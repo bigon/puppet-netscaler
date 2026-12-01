@@ -12,7 +12,8 @@
 #   save the appliance configuration, run them on lab appliances only),
 #   NETSCALER_KEEP (no: keep each example's directory, credentials included),
 #   NETSCALER_BREAK_LOCK (no: take over the appliance from a run that is
-#   gone), NETSCALER_REQUIRED (no: fail instead of skipping when the endpoint
+#   gone), NETSCALER_READ_ONLY (no: only the read-only examples, no lock or
+#   sweep, and any HTTP request but GET refused: for production appliances), NETSCALER_REQUIRED (no: fail instead of skipping when the endpoint
 #   is not set; the rake tasks set it)
 #
 # Every object the tests create is named puppetacc_* and, when it has an
@@ -82,6 +83,13 @@ module NetscalerAcceptance
   def allow_save?
     flag('ALLOW_SAVE', false)
   end
+
+  def read_only?
+    flag('READ_ONLY', false)
+  end
+
+  # Refuses any HTTP request but GET (see get_only.rb)
+  GET_ONLY = File.expand_path('acceptance/get_only.rb', __dir__)
 
   # WebMock (loaded by spec_helper.rb when the unit specs run in the same
   # process) blocks real HTTP: lift it while the block runs
@@ -354,6 +362,7 @@ module NetscalerAcceptance
     def environment
       env = { 'HOME' => File.join(@dir, 'home') }
       env['SSL_CERT_FILE'] = @info[:ca_file] if @legacy && @info[:ca_file]
+      env['RUBYOPT'] = "#{ENV.fetch('RUBYOPT', nil)} -r#{GET_ONLY}".strip if NetscalerAcceptance.read_only?
       env
     end
 
@@ -413,7 +422,21 @@ RSpec.configure do |config|
   config.define_derived_metadata(file_path: %r{/spec/acceptance/}) { |metadata| metadata[:acceptance] = true }
   config.include NetscalerAcceptance::Helpers, :acceptance
 
-  if NetscalerAcceptance.configured?
+  if NetscalerAcceptance.configured? && NetscalerAcceptance.read_only?
+    # Production appliances: nothing may change, so no lock and no sweep.
+    # The guard is loaded inside real_http, where Net::HTTP is the real class
+    # even while WebMock (unit specs in the same process) has replaced it, so
+    # it wraps the real class whenever WebMock swaps it
+    config.around(:each, :acceptance) do |example|
+      NetscalerAcceptance.real_http do
+        require NetscalerAcceptance::GET_ONLY
+        example.run
+      end
+    end
+    config.before(:each, :acceptance) do |example|
+      skip 'NETSCALER_READ_ONLY: this example changes the appliance' unless example.metadata[:read_only]
+    end
+  elsif NetscalerAcceptance.configured?
     config.around(:each, :acceptance) { |example| NetscalerAcceptance.real_http { example.run } }
     # Each example starts from a clean appliance, even after a failure; the
     # first one takes the appliance (every example fails while another run

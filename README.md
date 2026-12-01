@@ -462,6 +462,7 @@ appliance certificate (its subject alternative names), not only be signed by
 | `NETSCALER_ALLOW_SAVE` | `no`: the `nsconfig_save` test saves the appliance configuration, all of it: including changes other people have not saved yet (`rake acceptance:cpx` sets it to `yes`) |
 | `NETSCALER_KEEP` | `no`: `yes` keeps each example's `puppet device` directory (device.conf, credentials, run reports) for debugging, under `.acceptance/` with the rake tasks |
 | `NETSCALER_BREAK_LOCK` | `no`: `yes` takes the appliance over from a run that is gone (see below) |
+| `NETSCALER_READ_ONLY` | `no`: `yes` for a production appliance: only the read-only examples (the facts) run, without lock or sweep, and `puppet device` and the tests refuse any HTTP request but GET |
 
 Boolean variables are false when `false`, `no` or `0`, true for any other
 value, and take their default when empty or unset.

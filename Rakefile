@@ -75,7 +75,7 @@ task 'acceptance:remote' do
   abort 'Set NETSCALER_HOST and NETSCALER_PASSWORD' if ENV.fetch('NETSCALER_HOST', '').empty? || ENV.fetch('NETSCALER_PASSWORD', '').empty?
 
   # Passed by name: the values stay in the environment
-  args = %w[HOST PORT USER PASSWORD SSL SSL_VERIFY ALLOW_SAVE BREAK_LOCK].select { |v| ENV.key?("NETSCALER_#{v}") }.flat_map { |v| ['-e', "NETSCALER_#{v}"] }
+  args = %w[HOST PORT USER PASSWORD SSL SSL_VERIFY ALLOW_SAVE BREAK_LOCK READ_ONLY].select { |v| ENV.key?("NETSCALER_#{v}") }.flat_map { |v| ['-e', "NETSCALER_#{v}"] }
   ca = ENV.fetch('NETSCALER_CA_FILE', '')
   copy = nil
   unless ca.empty?

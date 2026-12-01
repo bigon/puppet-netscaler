@@ -2,7 +2,8 @@
 
 require 'spec_helper_acceptance'
 
-describe 'puppet device --facts' do
+# Only reads: also runs with NETSCALER_READ_ONLY=yes
+describe 'puppet device --facts', :read_only do
   let(:device) { NetscalerAcceptance::Device.new }
 
   after { device.cleanup }
