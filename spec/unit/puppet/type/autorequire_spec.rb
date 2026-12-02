@@ -3,7 +3,8 @@
 require 'spec_helper'
 require 'puppet_x/netscaler/specs'
 
-# Ordering between NetScaler entities, without explicit require
+# Ordering between NetScaler entities, without explicit require: created after
+# the objects they refer to, removed before them
 describe 'netscaler autorequires' do
   let(:catalog) { Puppet::Resource::Catalog.new }
 
@@ -13,6 +14,10 @@ describe 'netscaler autorequires' do
 
   def required_by(resource)
     resource.autorequire(catalog).map { |rel| rel.source.ref }
+  end
+
+  def removed_before(resource)
+    resource.autobefore(catalog).map { |rel| rel.target.ref }
   end
 
   it 'orders a compat service after its server' do
@@ -66,7 +71,7 @@ describe 'netscaler autorequires' do
     add(:netscaler_sslvserver, 'vs1/cert1')
     binding = add(:nitro_sslvserver_sslciphersuite_binding, 'vs1/C')
     expect(required_by(binding)).to be_empty
-    expect(Puppet::Type.type(:nitro_sslvserver_sslciphersuite_binding).type_definition.definition[:autorequire].keys).not_to include(:netscaler_sslvserver)
+    expect(PuppetX::Netscaler::SPECS['sslvserver_sslciphersuite_binding']['autorequire'].keys).not_to include('netscaler_sslvserver')
   end
 
   it 'orders a vserver after its backup and push vservers' do
@@ -105,6 +110,47 @@ describe 'netscaler autorequires' do
     add(:nitro_sslvserver, 'vs1')
     binding = add(:netscaler_sslvserver, 'vs1/cert1')
     expect(required_by(binding)).to contain_exactly('Netscaler_lbvserver[vs1]', 'Netscaler_sslcertkey[cert1]')
+  end
+
+  it 'orders nothing before when present' do
+    add(:netscaler_lbvserver, 'vs1')
+    expect(removed_before(add(:netscaler_lbvserver_service_binding, 'vs1/svc1'))).to be_empty
+  end
+
+  it 'removes a compat binding before both sides' do
+    add(:netscaler_lbvserver, 'vs1', ensure: 'absent')
+    add(:netscaler_service, 'svc1', ensure: 'absent')
+    binding = add(:netscaler_lbvserver_service_binding, 'vs1/svc1', ensure: 'absent')
+    expect(required_by(binding)).to be_empty
+    expect(removed_before(binding)).to contain_exactly('Netscaler_lbvserver[vs1]', 'Netscaler_service[svc1]')
+  end
+
+  it 'removes a compat monitor binding before its monitor (NITRO refuses to delete a bound monitor)' do
+    add(:netscaler_servicegroup, 'sg1', ensure: 'absent')
+    add(:netscaler_lbmonitor, 'probe1', ensure: 'absent')
+    binding = add(:netscaler_servicegroup_lbmonitor_binding, 'sg1/probe1', ensure: 'absent')
+    expect(removed_before(binding)).to contain_exactly('Netscaler_servicegroup[sg1]', 'Netscaler_lbmonitor[probe1]')
+  end
+
+  it 'removes a compat content switching vserver before its default lbvserver' do
+    add(:netscaler_lbvserver, 'default', ensure: 'absent')
+    cs = add(:netscaler_csvserver, 'cs1', default_lbvserver: 'default', ensure: 'absent')
+    expect(required_by(cs)).to be_empty
+    expect(removed_before(cs)).to eq(['Netscaler_lbvserver[default]'])
+  end
+
+  it 'removes a nitro binding before its entities' do
+    add(:nitro_servicegroup, 'sg1', ensure: 'absent')
+    add(:nitro_lbmonitor, 'probe1', ensure: 'absent')
+    binding = add(:nitro_servicegroup_lbmonitor_binding, 'sg1/probe1', ensure: 'absent')
+    expect(required_by(binding)).to be_empty
+    expect(removed_before(binding)).to contain_exactly('Nitro_servicegroup[sg1]', 'Nitro_lbmonitor[probe1]')
+  end
+
+  it 'removes a nitro vserver before its backup vserver' do
+    add(:nitro_lbvserver, 'backup', servicetype: 'HTTP', ensure: 'absent')
+    lb = add(:nitro_lbvserver, 'vs1', servicetype: 'HTTP', backupvserver: 'backup', ensure: 'absent')
+    expect(removed_before(lb)).to eq(['Nitro_lbvserver[backup]'])
   end
 
   it 'requires nothing when the referenced entities are not managed' do

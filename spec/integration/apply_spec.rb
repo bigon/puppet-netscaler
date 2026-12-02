@@ -273,6 +273,29 @@ describe 'applying netscaler resources', type: :integration do
       end
     end
 
+    { nitro: %i[nitro_servicegroup_lbmonitor_binding nitro_lbmonitor], netscaler: %i[netscaler_servicegroup_lbmonitor_binding netscaler_lbmonitor] }
+      .each do |family, (binding_type, monitor_type)|
+      it "removes a #{family} monitor binding before its monitor in one run" do
+        stub_lookup('servicegroup_lbmonitor_binding', 'sg1')
+          .to_return(json('servicegroup_lbmonitor_binding' => [{ 'servicegroupname' => 'sg1', 'monitor_name' => 'm1' }]))
+        stub_lookup('lbmonitor', 'm1').to_return(json('lbmonitor' => [{ 'monitorname' => 'm1', 'type' => 'HTTP' }]))
+        order = []
+        stub_request(:delete, "#{base}/servicegroup_lbmonitor_binding/sg1?args=monitor_name:m1").to_return do
+          order << :unbind
+          json({})
+        end
+        # NITRO refuses to delete a monitor that is still bound (errorcode 2131)
+        stub_request(:delete, "#{base}/lbmonitor/m1?args=type:HTTP").to_return do
+          order << :delete_monitor
+          order.include?(:unbind) ? json({}) : nitro_error(2131, 'Monitor must be unbound before it can be deleted', 599)
+        end
+        report = run_catalog(Puppet::Type.type(monitor_type).new(title: 'm1', ensure: 'absent'),
+                             Puppet::Type.type(binding_type).new(title: 'sg1/m1', ensure: 'absent'))
+        expect(report.resource_statuses.values.select(&:failed)).to be_empty
+        expect(order).to eq(%i[unbind delete_monitor])
+      end
+    end
+
     it 'purges a service NITRO already deleted together with its server' do
       stub_lookup('server', 'web1').to_return(json('server' => [{ 'name' => 'web1', 'ipaddress' => '10.0.0.1' }]))
       # the purge lists the type in both modes; NITRO removed the service with its server
@@ -480,10 +503,12 @@ describe 'applying netscaler resources', type: :integration do
                                                                  { 'name' => 'vs2', 'servicename' => 'svc2', 'weight' => '1' },]))
                  .then.to_return(json('lbvserver_service_binding' => [{ 'name' => 'vs2', 'servicename' => 'svc2', 'weight' => '1' }]))
       remove = stub_request(:delete, "#{base}/lbvserver/vs1").to_return(json({}))
-      # vs2/svc2 lists the bindings before vs1 goes; NITRO removes the bindings of vs1 with it
+      # vs2/svc2 lists the bindings before vs1 goes; NITRO removes the bindings
+      # of vs1 with it. The explicit require puts vs1/svc1 after vs1 (the
+      # automatic ordering would remove the binding first).
       apply_all([[:nitro_lbvserver_service_binding, 'vs2/svc2', { weight: 1 }],
                  [:nitro_lbvserver, 'vs1', { ensure: 'absent' }],
-                 [:nitro_lbvserver_service_binding, 'vs1/svc1', { ensure: 'absent' }],])
+                 [:nitro_lbvserver_service_binding, 'vs1/svc1', { ensure: 'absent', require: 'Nitro_lbvserver[vs1]' }],])
       expect(remove).to have_been_requested.once
       expect(bindings).to have_been_requested.twice
       expect(a_request(:delete, %r{lbvserver_service_binding})).not_to have_been_made

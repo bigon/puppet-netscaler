@@ -15,10 +15,6 @@ Configuration for Content Switching action resource. Attributes map 1:1 onto the
 The title is the NITRO `name`.
   EOS
   features: ['remote_resource', 'simple_get_filter', 'canonicalize'],
-  autorequire: {
-    nitro_lbvserver: '$targetlbvserver',
-    netscaler_lbvserver: '$targetlbvserver',
-  },
   attributes: {
     ensure: {
       type: 'Enum[present, absent]',
@@ -47,6 +43,13 @@ The title is the NITRO `name`.
       desc: "Information about this content switching action.",
     },
   },
+)
+
+# Created after the objects it refers to, removed before them
+require_relative '../../puppet_x/netscaler/ordering'
+PuppetX::Netscaler::Ordering.register(Puppet::Type.type(:nitro_csaction),
+  nitro_lbvserver: proc { self[:targetlbvserver] },
+  netscaler_lbvserver: proc { self[:targetlbvserver] },
 )
 
 # The transport caches the NITRO listings per device; no Resource API get cache

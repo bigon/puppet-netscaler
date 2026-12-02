@@ -254,6 +254,15 @@ describe NitroGenerator do
       )
     end
 
+    it 'orders by ensure: created after the referenced entities, removed before them' do
+      spec = spec_for('lbvserver_service_binding', 'namevars' => %w[name servicename], 'autorequire' => { 'name' => ['lbvserver'] })
+      code = described_class.render_type(spec)
+      expect(code).not_to include('autorequire:')
+      expect(code).to include('PuppetX::Netscaler::Ordering.register(Puppet::Type.type(:nitro_lbvserver_service_binding),',
+                              'nitro_lbvserver: proc { self[:name] },')
+      expect { load_rendered_type(code, :nitro_lbvserver_service_binding) }.not_to raise_error
+    end
+
     it 'rejects autorequires on unknown attributes' do
       expect { spec_for('lbvserver_service_binding', 'namevars' => %w[name servicename], 'autorequire' => { 'nope' => ['lbvserver'] }) }
         .to raise_error(ArgumentError, %r{unknown attribute nope})

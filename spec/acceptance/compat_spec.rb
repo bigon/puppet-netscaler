@@ -62,22 +62,18 @@ describe 'a puppetlabs-netscaler manifest with the netscaler_* types' do
         converge(device, manifest(comments: 'Changed'))
         expect(nitro.get('service/puppetacc_service1').first['comment']).to eq('Changed')
 
-        # Referrers first: see the single run example below
+        # In one run: the csvserver goes before its default lbvserver (NITRO
+        # refuses to delete an lbvserver a csvserver still uses)
+        converge(device, manifest(ensure_value: 'absent'))
+        %w[csvserver lbvserver service server].each { |type| expect(nitro.leftovers(type)).to be_empty }
+      end
+
+      it 'removes the referrers alone, keeping the lbvserver' do
+        apply_on_device(device, manifest, expected: 'changed')
         converge(device, manifest(referrers: 'absent'))
         expect(nitro.leftovers('csvserver')).to be_empty
         expect(nitro.get('lbvserver_service_binding/puppetacc_lbvserver1')).to be_nil
-        converge(device, manifest(ensure_value: 'absent'))
-        %w[lbvserver service server].each { |type| expect(nitro.leftovers(type)).to be_empty }
-      end
-
-      # Known limitation: Puppet does not reverse autorequires for
-      # ensure => absent, so the lbvserver is deleted before the csvserver
-      # using it as default_lbvserver. Fails loudly when that changes, either
-      # way.
-      it 'cannot remove it in a single run' do
-        apply_on_device(device, manifest, expected: 'changed')
-        output = apply_on_device(device, manifest(ensure_value: 'absent'), expected: 'failed')
-        expect(output).to match(%r{netscaler_lbvserver\[puppetacc_lbvserver1\]: Deleting: Failed.*errorcode 1409}), output
+        expect(nitro.get('lbvserver/puppetacc_lbvserver1')).not_to be_nil
       end
     end
   end

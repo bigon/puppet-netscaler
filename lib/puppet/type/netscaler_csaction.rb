@@ -39,10 +39,12 @@ Puppet::ResourceApi.register_type(
   },
 )
 
-# Ordering (autorequire)
-type = Puppet::Type.type(:netscaler_csaction)
-type.autorequire(:netscaler_lbvserver) { self[:target_lbvserver] }
-type.autorequire(:nitro_lbvserver) { self[:target_lbvserver] }
+# Created after the objects it refers to, removed before them
+require_relative '../../puppet_x/netscaler/ordering'
+PuppetX::Netscaler::Ordering.register(Puppet::Type.type(:netscaler_csaction),
+  netscaler_lbvserver: proc { self[:target_lbvserver] },
+  nitro_lbvserver: proc { self[:target_lbvserver] },
+)
 
 # The transport caches the NITRO listings per device; no Resource API get cache
 if Puppet::Type.type(:netscaler_csaction).respond_to?(:rsapi_provider_get_cache)

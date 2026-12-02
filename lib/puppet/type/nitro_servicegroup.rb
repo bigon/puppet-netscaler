@@ -15,10 +15,6 @@ Configuration for service group resource. Attributes map 1:1 onto the NITRO `ser
 The title is the NITRO `servicegroupname`.
   EOS
   features: ['remote_resource', 'simple_get_filter', 'canonicalize'],
-  autorequire: {
-    nitro_lbmonitor: '$monitor_name_svc',
-    netscaler_lbmonitor: '$monitor_name_svc',
-  },
   attributes: {
     ensure: {
       type: 'Enum[present, absent]',
@@ -258,6 +254,13 @@ The title is the NITRO `servicegroupname`.
       desc: "Weight to assign to the servers in the service group. Specifies the capacity of the servers relative to the other servers in the load balancing configuration. The higher the weight, the higher the percentage of requests sent to the service.",
     },
   },
+)
+
+# Created after the objects it refers to, removed before them
+require_relative '../../puppet_x/netscaler/ordering'
+PuppetX::Netscaler::Ordering.register(Puppet::Type.type(:nitro_servicegroup),
+  nitro_lbmonitor: proc { self[:monitor_name_svc] },
+  netscaler_lbmonitor: proc { self[:monitor_name_svc] },
 )
 
 # The transport caches the NITRO listings per device; no Resource API get cache

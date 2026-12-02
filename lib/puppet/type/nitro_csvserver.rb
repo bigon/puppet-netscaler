@@ -15,12 +15,6 @@ Configuration for CS virtual server resource. Attributes map 1:1 onto the NITRO 
 The title is the NITRO `name`.
   EOS
   features: ['remote_resource', 'simple_get_filter', 'canonicalize'],
-  autorequire: {
-    nitro_csvserver: '$backupvserver',
-    netscaler_csvserver: '$backupvserver',
-    nitro_lbvserver: '$pushvserver',
-    netscaler_lbvserver: '$pushvserver',
-  },
   attributes: {
     ensure: {
       type: 'Enum[present, absent]',
@@ -371,6 +365,15 @@ The title is the NITRO `name`.
       desc: "Name of the WASM module to assign to this virtual server.",
     },
   },
+)
+
+# Created after the objects it refers to, removed before them
+require_relative '../../puppet_x/netscaler/ordering'
+PuppetX::Netscaler::Ordering.register(Puppet::Type.type(:nitro_csvserver),
+  nitro_csvserver: proc { self[:backupvserver] },
+  netscaler_csvserver: proc { self[:backupvserver] },
+  nitro_lbvserver: proc { self[:pushvserver] },
+  netscaler_lbvserver: proc { self[:pushvserver] },
 )
 
 # The transport caches the NITRO listings per device; no Resource API get cache

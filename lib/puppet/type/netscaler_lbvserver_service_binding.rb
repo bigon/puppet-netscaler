@@ -31,12 +31,14 @@ Puppet::ResourceApi.register_type(
   },
 )
 
-# Ordering (autorequire)
-type = Puppet::Type.type(:netscaler_lbvserver_service_binding)
-type.autorequire(:netscaler_lbvserver) { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<servicename>.+)\z}, 'name'] }
-type.autorequire(:nitro_lbvserver) { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<servicename>.+)\z}, 'name'] }
-type.autorequire(:netscaler_service) { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<servicename>.+)\z}, 'servicename'] }
-type.autorequire(:nitro_service) { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<servicename>.+)\z}, 'servicename'] }
+# Created after the objects it refers to, removed before them
+require_relative '../../puppet_x/netscaler/ordering'
+PuppetX::Netscaler::Ordering.register(Puppet::Type.type(:netscaler_lbvserver_service_binding),
+  netscaler_lbvserver: proc { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<servicename>.+)\z}, 'name'] },
+  nitro_lbvserver: proc { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<servicename>.+)\z}, 'name'] },
+  netscaler_service: proc { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<servicename>.+)\z}, 'servicename'] },
+  nitro_service: proc { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<servicename>.+)\z}, 'servicename'] },
+)
 
 # The transport caches the NITRO listings per device; no Resource API get cache
 if Puppet::Type.type(:netscaler_lbvserver_service_binding).respond_to?(:rsapi_provider_get_cache)

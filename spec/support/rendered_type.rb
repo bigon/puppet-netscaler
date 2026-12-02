@@ -8,11 +8,19 @@ module RenderedType
   def load_rendered_type(code, type)
     registered = nil
     allow(Puppet::ResourceApi).to receive(:register_type) { |definition| registered = definition }
-    # Nothing is registered: the code after register_type (autorequires, get
+    # Nothing is registered: the code after register_type (ordering, get
     # cache opt-out) must not autoload the type
-    allow(Puppet::Type).to receive(:type).with(type).and_return(Class.new { def self.autorequire(*); end })
+    fake_type = Class.new do
+      def self.autorequire(*); end
+
+      def self.autobefore(*); end
+    end
+    allow(Puppet::Type).to receive(:type).with(type).and_return(fake_type)
+    # Laid out like lib/, for the require_relative of puppet_x
     Dir.mktmpdir do |dir|
-      path = File.join(dir, "#{type}.rb")
+      FileUtils.mkdir_p(File.join(dir, 'puppet', 'type'))
+      File.symlink(File.expand_path('../../lib/puppet_x', __dir__), File.join(dir, 'puppet_x'))
+      path = File.join(dir, 'puppet', 'type', "#{type}.rb")
       File.write(path, code)
       load path
     end

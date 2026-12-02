@@ -43,14 +43,16 @@ Puppet::ResourceApi.register_type(
   },
 )
 
-# Ordering (autorequire)
-type = Puppet::Type.type(:netscaler_csvserver_cspolicy_binding)
-type.autorequire(:netscaler_csvserver) { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<policyname>.+)\z}, 'name'] }
-type.autorequire(:nitro_csvserver) { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<policyname>.+)\z}, 'name'] }
-type.autorequire(:netscaler_cspolicy) { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<policyname>.+)\z}, 'policyname'] }
-type.autorequire(:nitro_cspolicy) { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<policyname>.+)\z}, 'policyname'] }
-type.autorequire(:netscaler_lbvserver) { self[:target_lbvserver] }
-type.autorequire(:nitro_lbvserver) { self[:target_lbvserver] }
+# Created after the objects it refers to, removed before them
+require_relative '../../puppet_x/netscaler/ordering'
+PuppetX::Netscaler::Ordering.register(Puppet::Type.type(:netscaler_csvserver_cspolicy_binding),
+  netscaler_csvserver: proc { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<policyname>.+)\z}, 'name'] },
+  nitro_csvserver: proc { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<policyname>.+)\z}, 'name'] },
+  netscaler_cspolicy: proc { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<policyname>.+)\z}, 'policyname'] },
+  nitro_cspolicy: proc { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<policyname>.+)\z}, 'policyname'] },
+  netscaler_lbvserver: proc { self[:target_lbvserver] },
+  nitro_lbvserver: proc { self[:target_lbvserver] },
+)
 
 # The transport caches the NITRO listings per device; no Resource API get cache
 if Puppet::Type.type(:netscaler_csvserver_cspolicy_binding).respond_to?(:rsapi_provider_get_cache)

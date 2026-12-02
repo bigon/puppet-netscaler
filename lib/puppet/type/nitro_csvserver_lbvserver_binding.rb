@@ -19,12 +19,6 @@ The title is split into `name`, `lbvserver`.
     { pattern: %r{\A(?<name>[^/]+)/(?<lbvserver>[^/]+)\z}, desc: 'Composite title' },
     { pattern: %r{\A(?<name>.*)\z}, desc: 'Only the name' },
   ],
-  autorequire: {
-    nitro_csvserver: '$name',
-    netscaler_csvserver: '$name',
-    nitro_lbvserver: '$lbvserver',
-    netscaler_lbvserver: '$lbvserver',
-  },
   attributes: {
     ensure: {
       type: 'Enum[present, absent]',
@@ -46,6 +40,15 @@ The title is split into `name`, `lbvserver`.
       desc: "The virtual server name (created with the add lb vserver command) to which content will be switched.",
     },
   },
+)
+
+# Created after the objects it refers to, removed before them
+require_relative '../../puppet_x/netscaler/ordering'
+PuppetX::Netscaler::Ordering.register(Puppet::Type.type(:nitro_csvserver_lbvserver_binding),
+  nitro_csvserver: proc { self[:name] },
+  netscaler_csvserver: proc { self[:name] },
+  nitro_lbvserver: proc { self[:lbvserver] },
+  netscaler_lbvserver: proc { self[:lbvserver] },
 )
 
 # The transport caches the NITRO listings per device; no Resource API get cache

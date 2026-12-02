@@ -15,10 +15,6 @@ Configuration for certificate key resource. Attributes map 1:1 onto the NITRO `s
 The title is the NITRO `certkey`.
   EOS
   features: ['remote_resource', 'simple_get_filter', 'canonicalize'],
-  autorequire: {
-    nitro_sslcertkey: '$linkcertkeyname',
-    netscaler_sslcertkey: '$linkcertkeyname',
-  },
   attributes: {
     ensure: {
       type: 'Enum[present, absent]',
@@ -88,6 +84,13 @@ The title is the NITRO `certkey`.
       behaviour: :parameter,
     },
   },
+)
+
+# Created after the objects it refers to, removed before them
+require_relative '../../puppet_x/netscaler/ordering'
+PuppetX::Netscaler::Ordering.register(Puppet::Type.type(:nitro_sslcertkey),
+  nitro_sslcertkey: proc { self[:linkcertkeyname] },
+  netscaler_sslcertkey: proc { self[:linkcertkeyname] },
 )
 
 # Redact the secrets in events, also when given as a plain String

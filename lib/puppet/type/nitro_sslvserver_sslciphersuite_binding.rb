@@ -19,13 +19,6 @@ The title is split into `vservername`, `ciphername`.
     { pattern: %r{\A(?<vservername>[^/]+)/(?<ciphername>[^/]+)\z}, desc: 'Composite title' },
     { pattern: %r{\A(?<vservername>.*)\z}, desc: 'Only the vservername' },
   ],
-  autorequire: {
-    nitro_lbvserver: '$vservername',
-    netscaler_lbvserver: '$vservername',
-    nitro_csvserver: '$vservername',
-    netscaler_csvserver: '$vservername',
-    nitro_sslvserver: '$vservername',
-  },
   attributes: {
     ensure: {
       type: 'Enum[present, absent]',
@@ -43,6 +36,16 @@ The title is split into `vservername`, `ciphername`.
       behaviour: :namevar,
     },
   },
+)
+
+# Created after the objects it refers to, removed before them
+require_relative '../../puppet_x/netscaler/ordering'
+PuppetX::Netscaler::Ordering.register(Puppet::Type.type(:nitro_sslvserver_sslciphersuite_binding),
+  nitro_lbvserver: proc { self[:vservername] },
+  netscaler_lbvserver: proc { self[:vservername] },
+  nitro_csvserver: proc { self[:vservername] },
+  netscaler_csvserver: proc { self[:vservername] },
+  nitro_sslvserver: proc { self[:vservername] },
 )
 
 # The transport caches the NITRO listings per device; no Resource API get cache

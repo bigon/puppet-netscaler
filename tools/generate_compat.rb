@@ -55,14 +55,17 @@ module CompatGenerator
     RUBY
   end
 
-  # Autorequire the netscaler_* and nitro_* types of each referenced entity,
-  # named either by an attribute or by a part of the title
+  # Order after the netscaler_* and nitro_* types of each referenced entity,
+  # named either by an attribute or by a part of the title, or before them
+  # when absent (see PuppetX::Netscaler::Ordering)
   def render_autorequires(type_name)
     compat = PuppetX::Netscaler::COMPAT.fetch(type_name)
     deps = compat.fetch(:autorequire, {})
     return '' if deps.empty?
 
-    lines = ['', '# Ordering (autorequire)', "type = Puppet::Type.type(:#{type_name})"]
+    lines = ['', '# Created after the objects it refers to, removed before them',
+             "require_relative '../../puppet_x/netscaler/ordering'",
+             "PuppetX::Netscaler::Ordering.register(Puppet::Type.type(:#{type_name}),",]
     deps.each do |nitro, sources|
       values = Array(sources).map do |source|
         if source.is_a?(Symbol)
@@ -73,9 +76,10 @@ module CompatGenerator
       end
       value = (values.size == 1) ? values.first : "[#{values.join(', ')}].compact"
       %W[netscaler_#{nitro} nitro_#{nitro}].each do |target|
-        lines << "type.autorequire(:#{target}) { #{value} }"
+        lines << "  #{target}: proc { #{value} },"
       end
     end
+    lines << ')'
     lines.join("\n")
   end
 

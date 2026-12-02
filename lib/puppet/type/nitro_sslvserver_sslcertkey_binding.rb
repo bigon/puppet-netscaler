@@ -19,15 +19,6 @@ The title is split into `vservername`, `certkeyname`.
     { pattern: %r{\A(?<vservername>[^/]+)/(?<certkeyname>[^/]+)\z}, desc: 'Composite title' },
     { pattern: %r{\A(?<vservername>.*)\z}, desc: 'Only the vservername' },
   ],
-  autorequire: {
-    nitro_lbvserver: '$vservername',
-    netscaler_lbvserver: '$vservername',
-    nitro_csvserver: '$vservername',
-    netscaler_csvserver: '$vservername',
-    nitro_sslvserver: '$vservername',
-    nitro_sslcertkey: '$certkeyname',
-    netscaler_sslcertkey: '$certkeyname',
-  },
   attributes: {
     ensure: {
       type: 'Enum[present, absent]',
@@ -65,6 +56,18 @@ The title is split into `vservername`, `certkeyname`.
       desc: "The name of the CertKey. Use this option to bind Certkey(s) which will be used in SNI processing.",
     },
   },
+)
+
+# Created after the objects it refers to, removed before them
+require_relative '../../puppet_x/netscaler/ordering'
+PuppetX::Netscaler::Ordering.register(Puppet::Type.type(:nitro_sslvserver_sslcertkey_binding),
+  nitro_lbvserver: proc { self[:vservername] },
+  netscaler_lbvserver: proc { self[:vservername] },
+  nitro_csvserver: proc { self[:vservername] },
+  netscaler_csvserver: proc { self[:vservername] },
+  nitro_sslvserver: proc { self[:vservername] },
+  nitro_sslcertkey: proc { self[:certkeyname] },
+  netscaler_sslcertkey: proc { self[:certkeyname] },
 )
 
 # The transport caches the NITRO listings per device; no Resource API get cache

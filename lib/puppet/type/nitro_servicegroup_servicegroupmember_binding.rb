@@ -19,12 +19,6 @@ The title is split into `servicegroupname`, `servername`, `port`.
     { pattern: %r{\A(?<servicegroupname>[^/]+)/(?<servername>.+):(?<port>\d+)\z}, desc: 'Composite title' },
     { pattern: %r{\A(?<servicegroupname>.*)\z}, desc: 'Only the servicegroupname' },
   ],
-  autorequire: {
-    nitro_servicegroup: '$servicegroupname',
-    netscaler_servicegroup: '$servicegroupname',
-    nitro_server: '$servername',
-    netscaler_server: '$servername',
-  },
   attributes: {
     ensure: {
       type: 'Enum[present, absent]',
@@ -87,6 +81,15 @@ The title is split into `servicegroupname`, `servername`, `port`.
       desc: "Weight to assign to the servers in the service group. Specifies the capacity of the servers relative to the other servers in the load balancing configuration. The higher the weight, the higher the percentage of requests sent to the service.",
     },
   },
+)
+
+# Created after the objects it refers to, removed before them
+require_relative '../../puppet_x/netscaler/ordering'
+PuppetX::Netscaler::Ordering.register(Puppet::Type.type(:nitro_servicegroup_servicegroupmember_binding),
+  nitro_servicegroup: proc { self[:servicegroupname] },
+  netscaler_servicegroup: proc { self[:servicegroupname] },
+  nitro_server: proc { self[:servername] },
+  netscaler_server: proc { self[:servername] },
 )
 
 # The transport caches the NITRO listings per device; no Resource API get cache

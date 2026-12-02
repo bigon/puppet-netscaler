@@ -369,10 +369,12 @@ Puppet::ResourceApi.register_type(
   },
 )
 
-# Ordering (autorequire)
-type = Puppet::Type.type(:netscaler_lbvserver)
-type.autorequire(:netscaler_lbvserver) { [self[:backup_virtual_server], self[:push_virtual_server_name]].compact }
-type.autorequire(:nitro_lbvserver) { [self[:backup_virtual_server], self[:push_virtual_server_name]].compact }
+# Created after the objects it refers to, removed before them
+require_relative '../../puppet_x/netscaler/ordering'
+PuppetX::Netscaler::Ordering.register(Puppet::Type.type(:netscaler_lbvserver),
+  netscaler_lbvserver: proc { [self[:backup_virtual_server], self[:push_virtual_server_name]].compact },
+  nitro_lbvserver: proc { [self[:backup_virtual_server], self[:push_virtual_server_name]].compact },
+)
 
 # The transport caches the NITRO listings per device; no Resource API get cache
 if Puppet::Type.type(:netscaler_lbvserver).respond_to?(:rsapi_provider_get_cache)

@@ -19,12 +19,6 @@ The title is split into `name`, `monitor_name`.
     { pattern: %r{\A(?<name>[^/]+)/(?<monitor_name>[^/]+)\z}, desc: 'Composite title' },
     { pattern: %r{\A(?<name>.*)\z}, desc: 'Only the name' },
   ],
-  autorequire: {
-    nitro_service: '$name',
-    netscaler_service: '$name',
-    nitro_lbmonitor: '$monitor_name',
-    netscaler_lbmonitor: '$monitor_name',
-  },
   attributes: {
     ensure: {
       type: 'Enum[present, absent]',
@@ -54,6 +48,15 @@ The title is split into `name`, `monitor_name`.
       desc: "Weight to assign to the monitor-service binding. When a monitor is UP, the weight assigned to its binding with the service determines how much the monitor contributes toward keeping the health of the service above the value configured for the Monitor Threshold parameter.",
     },
   },
+)
+
+# Created after the objects it refers to, removed before them
+require_relative '../../puppet_x/netscaler/ordering'
+PuppetX::Netscaler::Ordering.register(Puppet::Type.type(:nitro_service_lbmonitor_binding),
+  nitro_service: proc { self[:name] },
+  netscaler_service: proc { self[:name] },
+  nitro_lbmonitor: proc { self[:monitor_name] },
+  netscaler_lbmonitor: proc { self[:monitor_name] },
 )
 
 # The transport caches the NITRO listings per device; no Resource API get cache

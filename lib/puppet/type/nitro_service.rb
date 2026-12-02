@@ -15,12 +15,6 @@ Configuration for service resource. Attributes map 1:1 onto the NITRO `service` 
 The title is the NITRO `name`.
   EOS
   features: ['remote_resource', 'simple_get_filter', 'canonicalize'],
-  autorequire: {
-    nitro_server: '$servername',
-    netscaler_server: '$servername',
-    nitro_lbmonitor: '$monitor_name_svc',
-    netscaler_lbmonitor: '$monitor_name_svc',
-  },
   attributes: {
     ensure: {
       type: 'Enum[present, absent]',
@@ -244,6 +238,15 @@ The title is the NITRO `name`.
       desc: "Weight to assign to the monitor-service binding. When a monitor is UP, the weight assigned to its binding with the service determines how much the monitor contributes toward keeping the health of the service above the value configured for the Monitor Threshold parameter.",
     },
   },
+)
+
+# Created after the objects it refers to, removed before them
+require_relative '../../puppet_x/netscaler/ordering'
+PuppetX::Netscaler::Ordering.register(Puppet::Type.type(:nitro_service),
+  nitro_server: proc { self[:servername] },
+  netscaler_server: proc { self[:servername] },
+  nitro_lbmonitor: proc { self[:monitor_name_svc] },
+  netscaler_lbmonitor: proc { self[:monitor_name_svc] },
 )
 
 # The transport caches the NITRO listings per device; no Resource API get cache

@@ -78,11 +78,8 @@ describe 'a load balancer with the nitro_* types' do
         expect(nitro.get('lbvserver/puppetacc_vs_web').first['lbmethod']).to eq('ROUNDROBIN')
         expect(nitro.get('servicegroup_servicegroupmember_binding/puppetacc_sg_web').map { |m| m['weight'].to_i }).to eq([20, 20])
 
-        # Bindings first: see the single run example below
-        converge(device, manifest(bindings: 'absent'))
-        expect(nitro.get('servicegroup_servicegroupmember_binding/puppetacc_sg_web')).to be_nil
-        expect(nitro.get('servicegroup_lbmonitor_binding/puppetacc_sg_web')).to be_nil
-        expect(nitro.get('lbvserver_servicegroup_binding/puppetacc_vs_web')).to be_nil
+        # In one run: the bindings go before the entities they bind (NITRO
+        # refuses to delete a bound monitor)
         converge(device, manifest(entities: 'absent'))
         expect(nitro.get('lbvserver/puppetacc_vs_web')).to be_nil
         expect(nitro.get('servicegroup/puppetacc_sg_web')).to be_nil
@@ -90,13 +87,13 @@ describe 'a load balancer with the nitro_* types' do
         expect(nitro.leftovers('server')).to be_empty
       end
 
-      # Known limitation: Puppet does not reverse autorequires for
-      # ensure => absent, so the monitor is deleted before its binding. Fails
-      # loudly when that changes, either way.
-      it 'cannot remove it in a single run' do
+      it 'removes the bindings alone, keeping the entities' do
         apply_on_device(device, manifest, expected: 'changed')
-        output = apply_on_device(device, manifest(entities: 'absent'), expected: 'failed')
-        expect(output).to match(%r{nitro_lbmonitor\[puppetacc_http-health\]: Deleting: Failed.*errorcode 2131}), output
+        converge(device, manifest(bindings: 'absent'))
+        expect(nitro.get('servicegroup_servicegroupmember_binding/puppetacc_sg_web')).to be_nil
+        expect(nitro.get('servicegroup_lbmonitor_binding/puppetacc_sg_web')).to be_nil
+        expect(nitro.get('lbvserver_servicegroup_binding/puppetacc_vs_web')).to be_nil
+        expect(nitro.get('lbmonitor/puppetacc_http-health')).not_to be_nil
       end
     end
   end

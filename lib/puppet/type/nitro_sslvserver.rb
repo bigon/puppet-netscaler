@@ -15,12 +15,6 @@ Configuration for SSL virtual server resource. Attributes map 1:1 onto the NITRO
 This entity cannot be created or deleted; it exists together with its parent and only its settings are managed.
   EOS
   features: ['remote_resource', 'simple_get_filter', 'canonicalize'],
-  autorequire: {
-    nitro_lbvserver: '$name',
-    netscaler_lbvserver: '$name',
-    nitro_csvserver: '$name',
-    netscaler_csvserver: '$name',
-  },
   attributes: {
     name: {
       type: "String[1]",
@@ -196,6 +190,15 @@ This entity cannot be created or deleted; it exists together with its parent and
       desc: "State of TLS 1.3 0-RTT early data support for the SSL Virtual Server. This setting only has an effect if resumption is enabled, as early data cannot be sent along with an initial handshake.\nEarly application data has significantly different security properties - in particular there is no guarantee that the data cannot be replayed.",
     },
   },
+)
+
+# Created after the objects it refers to, removed before them
+require_relative '../../puppet_x/netscaler/ordering'
+PuppetX::Netscaler::Ordering.register(Puppet::Type.type(:nitro_sslvserver),
+  nitro_lbvserver: proc { self[:name] },
+  netscaler_lbvserver: proc { self[:name] },
+  nitro_csvserver: proc { self[:name] },
+  netscaler_csvserver: proc { self[:name] },
 )
 
 # The transport caches the NITRO listings per device; no Resource API get cache

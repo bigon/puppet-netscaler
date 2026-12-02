@@ -15,10 +15,6 @@ Configuration for content-switching policy resource. Attributes map 1:1 onto the
 The title is the NITRO `policyname`.
   EOS
   features: ['remote_resource', 'simple_get_filter', 'canonicalize'],
-  autorequire: {
-    nitro_csaction: '$action',
-    netscaler_csaction: '$action',
-  },
   attributes: {
     ensure: {
       type: 'Enum[present, absent]',
@@ -43,6 +39,13 @@ The title is the NITRO `policyname`.
       desc: "Expression, or name of a named expression, against which traffic is evaluated.\nThe following requirements apply only to the Citrix ADC CLI:\n*  If the expression includes one or more spaces, enclose the entire expression in double quotation marks.\n*  If the expression itself includes double quotation marks, escape the quotations by using the  character.\n*  Alternatively, you can use single quotation marks to enclose the rule, in which case you do not have to escape the double quotation marks.",
     },
   },
+)
+
+# Created after the objects it refers to, removed before them
+require_relative '../../puppet_x/netscaler/ordering'
+PuppetX::Netscaler::Ordering.register(Puppet::Type.type(:nitro_cspolicy),
+  nitro_csaction: proc { self[:action] },
+  netscaler_csaction: proc { self[:action] },
 )
 
 # The transport caches the NITRO listings per device; no Resource API get cache

@@ -35,12 +35,14 @@ Puppet::ResourceApi.register_type(
   },
 )
 
-# Ordering (autorequire)
-type = Puppet::Type.type(:netscaler_service_lbmonitor_binding)
-type.autorequire(:netscaler_service) { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<monitor_name>.+)\z}, 'name'] }
-type.autorequire(:nitro_service) { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<monitor_name>.+)\z}, 'name'] }
-type.autorequire(:netscaler_lbmonitor) { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<monitor_name>.+)\z}, 'monitor_name'] }
-type.autorequire(:nitro_lbmonitor) { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<monitor_name>.+)\z}, 'monitor_name'] }
+# Created after the objects it refers to, removed before them
+require_relative '../../puppet_x/netscaler/ordering'
+PuppetX::Netscaler::Ordering.register(Puppet::Type.type(:netscaler_service_lbmonitor_binding),
+  netscaler_service: proc { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<monitor_name>.+)\z}, 'name'] },
+  nitro_service: proc { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<monitor_name>.+)\z}, 'name'] },
+  netscaler_lbmonitor: proc { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<monitor_name>.+)\z}, 'monitor_name'] },
+  nitro_lbmonitor: proc { self[:name].to_s[%r{\A(?<name>[^/]+)/(?<monitor_name>.+)\z}, 'monitor_name'] },
+)
 
 # The transport caches the NITRO listings per device; no Resource API get cache
 if Puppet::Type.type(:netscaler_service_lbmonitor_binding).respond_to?(:rsapi_provider_get_cache)

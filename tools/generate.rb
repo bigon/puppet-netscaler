@@ -369,11 +369,6 @@ module NitroGenerator
       lines << "    { pattern: %r{\\A(?<#{nvs.first}>.*)\\z}, desc: 'Only the #{nvs.first}' },"
       lines << '  ],'
     end
-    unless spec['autorequire'].empty?
-      lines << '  autorequire: {'
-      spec['autorequire'].each { |target_type, refs| lines << "    #{target_type}: #{(refs.size == 1) ? quote(refs.first) : "[#{refs.map { |r| quote(r) }.join(', ')}]"}," }
-      lines << '  },'
-    end
     lines << '  attributes: {'
     unless spec['kind'] == 'settings'
       lines << '    ensure: {'
@@ -393,6 +388,7 @@ module NitroGenerator
     end
     lines << '  },'
     lines << ')'
+    lines.concat(render_ordering(type, spec['autorequire']))
     lines.concat(render_sensitive(type, spec['attributes']))
     lines.concat(render_get_cache(type))
     "#{lines.join("\n")}\n"
@@ -403,6 +399,22 @@ module NitroGenerator
   # state cached for the previous one, and writes do not invalidate it. The
   # transport already keeps one listing per type and device, so the types
   # opt out of it and behave like on Resource API 1.9 (OpenVox 8).
+  # Created after the objects it refers to, removed before them (an
+  # autorequire, or an autobefore when absent; see PuppetX::Netscaler::Ordering).
+  # references: { target type => ['$<attribute>', ...] } (spec['autorequire'])
+  def render_ordering(type, references)
+    return [] if references.empty?
+
+    lines = ['', '# Created after the objects it refers to, removed before them',
+             "require_relative '../../puppet_x/netscaler/ordering'",
+             "PuppetX::Netscaler::Ordering.register(Puppet::Type.type(:#{type}),",]
+    references.each do |target, refs|
+      names = refs.map { |ref| "self[:#{ref.delete_prefix('$')}]" }
+      lines << "  #{target}: proc { #{(names.size == 1) ? names.first : "[#{names.join(', ')}]"} },"
+    end
+    lines << ')'
+  end
+
   def render_get_cache(type)
     [
       '',

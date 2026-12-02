@@ -80,10 +80,12 @@ Puppet::ResourceApi.register_type(
   },
 )
 
-# Ordering (autorequire)
-type = Puppet::Type.type(:netscaler_sslcertkey)
-type.autorequire(:netscaler_sslcertkey) { self[:linkcert_keyname] }
-type.autorequire(:nitro_sslcertkey) { self[:linkcert_keyname] }
+# Created after the objects it refers to, removed before them
+require_relative '../../puppet_x/netscaler/ordering'
+PuppetX::Netscaler::Ordering.register(Puppet::Type.type(:netscaler_sslcertkey),
+  netscaler_sslcertkey: proc { self[:linkcert_keyname] },
+  nitro_sslcertkey: proc { self[:linkcert_keyname] },
+)
 
 # Redact the secrets in events, also when given as a plain String
 Puppet::Type.type(:netscaler_sslcertkey).class_eval do

@@ -19,12 +19,6 @@ The title is split into `name`, `servicename`.
     { pattern: %r{\A(?<name>[^/]+)/(?<servicename>[^/]+)\z}, desc: 'Composite title' },
     { pattern: %r{\A(?<name>.*)\z}, desc: 'Only the name' },
   ],
-  autorequire: {
-    nitro_lbvserver: '$name',
-    netscaler_lbvserver: '$name',
-    nitro_service: '$servicename',
-    netscaler_service: '$servicename',
-  },
   attributes: {
     ensure: {
       type: 'Enum[present, absent]',
@@ -54,6 +48,15 @@ The title is split into `name`, `servicename`.
       desc: "Weight to assign to the specified service.",
     },
   },
+)
+
+# Created after the objects it refers to, removed before them
+require_relative '../../puppet_x/netscaler/ordering'
+PuppetX::Netscaler::Ordering.register(Puppet::Type.type(:nitro_lbvserver_service_binding),
+  nitro_lbvserver: proc { self[:name] },
+  netscaler_lbvserver: proc { self[:name] },
+  nitro_service: proc { self[:servicename] },
+  netscaler_service: proc { self[:servicename] },
 )
 
 # The transport caches the NITRO listings per device; no Resource API get cache

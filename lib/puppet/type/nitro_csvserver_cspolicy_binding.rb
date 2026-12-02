@@ -19,14 +19,6 @@ The title is split into `name`, `policyname`.
     { pattern: %r{\A(?<name>[^/]+)/(?<policyname>[^/]+)\z}, desc: 'Composite title' },
     { pattern: %r{\A(?<name>.*)\z}, desc: 'Only the name' },
   ],
-  autorequire: {
-    nitro_csvserver: '$name',
-    netscaler_csvserver: '$name',
-    nitro_cspolicy: '$policyname',
-    netscaler_cspolicy: '$policyname',
-    nitro_lbvserver: '$targetlbvserver',
-    netscaler_lbvserver: '$targetlbvserver',
-  },
   attributes: {
     ensure: {
       type: 'Enum[present, absent]',
@@ -72,6 +64,17 @@ The title is split into `name`, `policyname`.
       desc: "target vserver name.",
     },
   },
+)
+
+# Created after the objects it refers to, removed before them
+require_relative '../../puppet_x/netscaler/ordering'
+PuppetX::Netscaler::Ordering.register(Puppet::Type.type(:nitro_csvserver_cspolicy_binding),
+  nitro_csvserver: proc { self[:name] },
+  netscaler_csvserver: proc { self[:name] },
+  nitro_cspolicy: proc { self[:policyname] },
+  netscaler_cspolicy: proc { self[:policyname] },
+  nitro_lbvserver: proc { self[:targetlbvserver] },
+  netscaler_lbvserver: proc { self[:targetlbvserver] },
 )
 
 # The transport caches the NITRO listings per device; no Resource API get cache

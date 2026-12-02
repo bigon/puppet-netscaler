@@ -15,10 +15,6 @@ Configuration for Load Balancing Virtual Server resource. Attributes map 1:1 ont
 The title is the NITRO `name`.
   EOS
   features: ['remote_resource', 'simple_get_filter', 'canonicalize'],
-  autorequire: {
-    nitro_lbvserver: ['$backupvserver', '$pushvserver'],
-    netscaler_lbvserver: ['$backupvserver', '$pushvserver'],
-  },
   attributes: {
     ensure: {
       type: 'Enum[present, absent]',
@@ -464,6 +460,13 @@ The title is the NITRO `name`.
       desc: "Weight to assign to the specified service.",
     },
   },
+)
+
+# Created after the objects it refers to, removed before them
+require_relative '../../puppet_x/netscaler/ordering'
+PuppetX::Netscaler::Ordering.register(Puppet::Type.type(:nitro_lbvserver),
+  nitro_lbvserver: proc { [self[:backupvserver], self[:pushvserver]] },
+  netscaler_lbvserver: proc { [self[:backupvserver], self[:pushvserver]] },
 )
 
 # The transport caches the NITRO listings per device; no Resource API get cache

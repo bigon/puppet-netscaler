@@ -187,7 +187,12 @@ the run. So are the counters the appliance reports as unavailable
   push vservers, a service or service group the monitor named in
   `monitor_name_svc`, a certificate the one it links to. The compat types
   keep the autorequires of puppetlabs-netscaler and add those of their
-  `nitro_*` type.
+  `nitro_*` type. Removal goes the other way: a resource with
+  `ensure => absent` is removed before what it refers to (a binding before
+  its monitor, a content switching vserver before its default lbvserver), as
+  NITRO refuses to delete an object still referred to, so a whole load
+  balancer can be removed in one run. An explicit relationship in the
+  manifest wins over this automatic ordering.
 * **Prefetch**: with `prefetch: true` (the default), each NITRO type is listed
   once per run (`GET /config/<type>`, or `?bulkbindings=yes` for bindings),
   and every lookup, including "does not exist yet", is answered from that
@@ -482,11 +487,9 @@ that server or set `NETSCALER_BREAK_LOCK=yes`.
 resources fail, so the tests read the run status from the device's
 `last_run_report.yaml`.
 
-Removing a whole load balancer in one run fails, and examples assert that
-it does: Puppet does not reverse autorequires for `ensure => absent`, so
-a monitor or an lbvserver is deleted before the binding or csvserver referring
-to it, and NITRO refuses (errorcode 2131 or 1409). The other examples remove
-the referring resources first.
+The load balancer examples remove everything in one run, which needs the
+removal order described under Ordering (NITRO refuses to delete a monitor that
+is still bound, errorcode 2131, or an lbvserver a csvserver still uses, 1409).
 
 ## Limitations
 
