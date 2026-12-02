@@ -58,7 +58,8 @@ The title is the NITRO `servicegroupname`.
     },
     cacheable: {
       type: "Optional[Enum['YES', 'NO']]",
-      desc: "Use the transparent cache redirection virtual server to forward the request to the cache server.\nNote: Do not set this parameter if you set the Cache Type.",
+      desc: 'Use the transparent cache redirection virtual server to forward the request to the cache server.
+Note: Do not set this parameter if you set the Cache Type.',
     },
     cachetype: {
       type: "Optional[Enum['TRANSPARENT', 'REVERSE', 'FORWARD']]",
@@ -122,7 +123,9 @@ The title is the NITRO `servicegroupname`.
     },
     healthmonitor: {
       type: "Optional[Enum['YES', 'NO']]",
-      desc: "Monitor the health of this service.  Available settings function as follows:\nYES - Send probes to check the health of the service.\nNO - Do not send probes to check the health of the service. With the NO option, the appliance shows the service as UP at all times.",
+      desc: 'Monitor the health of this service.  Available settings function as follows:
+YES - Send probes to check the health of the service.
+NO - Do not send probes to check the health of the service. With the NO option, the appliance shows the service as UP at all times.',
     },
     httpprofilename: {
       type: "Optional[String[1, 127]]",
@@ -138,7 +141,8 @@ The title is the NITRO `servicegroupname`.
     },
     maxreq: {
       type: "Optional[Integer[0, 65535]]",
-      desc: "Maximum number of requests that can be sent on a persistent connection to the service group.\nNote: Connection requests beyond this value are rejected.",
+      desc: 'Maximum number of requests that can be sent on a persistent connection to the service group.
+Note: Connection requests beyond this value are rejected.',
     },
     mcpprofilename: {
       type: "Optional[String]",
@@ -239,7 +243,8 @@ The title is the NITRO `servicegroupname`.
     },
     useproxyport: {
       type: "Optional[Enum['YES', 'NO']]",
-      desc: "Use the proxy port as the source port when initiating connections with the server. With the NO setting, the client-side connection port is used as the source port for the server-side connection.\nNote: This parameter is available only when the Use Source IP (USIP) parameter is set to YES.",
+      desc: 'Use the proxy port as the source port when initiating connections with the server. With the NO setting, the client-side connection port is used as the source port for the server-side connection.
+Note: This parameter is available only when the Use Source IP (USIP) parameter is set to YES.',
     },
     usip: {
       type: "Optional[Enum['YES', 'NO']]",

@@ -34,12 +34,16 @@ Puppet::ResourceApi.register_type(
     },
     domain: {
       type: "Optional[String]",
-      desc: "The domain name. The string value can range to 63 characters.\n\nIgnored: classic policies were removed in NetScaler 13.1, use `rule`.",
+      desc: 'The domain name. The string value can range to 63 characters.
+
+Ignored: classic policies were removed in NetScaler 13.1, use `rule`.',
       behaviour: :parameter,
     },
     url: {
       type: "Optional[String]",
-      desc: "URL string that is matched with the URL of a request. Can contain a wildcard character. Specify the string value in the following format: [[prefix] [*]] [.suffix].\n\nIgnored: classic policies were removed in NetScaler 13.1, use `rule`.",
+      desc: 'URL string that is matched with the URL of a request. Can contain a wildcard character. Specify the string value in the following format: [[prefix] [*]] [.suffix].
+
+Ignored: classic policies were removed in NetScaler 13.1, use `rule`.',
       behaviour: :parameter,
     },
     expression: {

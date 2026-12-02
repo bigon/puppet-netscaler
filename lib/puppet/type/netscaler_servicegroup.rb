@@ -32,7 +32,7 @@ Puppet::ResourceApi.register_type(
       behaviour: :init_only,
     },
     traffic_domain_id: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
       desc: "Integer value that uniquely identifies the traffic domain in which you want to configure the entity.",
       behaviour: :init_only,
     },
@@ -47,7 +47,7 @@ Puppet::ResourceApi.register_type(
       behaviour: :init_only,
     },
     member_port: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
       desc: "The port for the service group members. Only valid when autoscale_mode is POLICY.",
       behaviour: :init_only,
     },
@@ -61,7 +61,9 @@ Puppet::ResourceApi.register_type(
     },
     health_monitoring: {
       type: "Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]",
-      desc: "Monitor the health of this service. Available settings function as follows:\nYES - Send probes to check the health of the service.\nNO - Do not send probes to check the health of the service. With the NO option, the appliance shows the service as UP at all times.",
+      desc: 'Monitor the health of this service. Available settings function as follows:
+YES - Send probes to check the health of the service.
+NO - Do not send probes to check the health of the service. With the NO option, the appliance shows the service as UP at all times.',
     },
     appflow_logging: {
       type: "Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]",
@@ -72,32 +74,41 @@ Puppet::ResourceApi.register_type(
       desc: "Any information about the object.",
     },
     maximum_bandwidth: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "Maximum bandwidth, in Kbps, allocated to the service.\nMax = 4294967287",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: 'Maximum bandwidth, in Kbps, allocated to the service.
+Max = 4294967287',
     },
     monitor_threshold: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "Minimum sum of weights of the monitors that are bound to this service. Used to determine whether to mark a service as UP or DOWN.\nMax = 65535",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: 'Minimum sum of weights of the monitors that are bound to this service. Used to determine whether to mark a service as UP or DOWN.
+Max = 65535',
     },
     max_requests: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "Maximum number of requests that can be sent on a persistent connection to the service.\nNote: Connection requests beyond this value are rejected.\nMax = 65535",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: 'Maximum number of requests that can be sent on a persistent connection to the service.
+Note: Connection requests beyond this value are rejected.
+Max = 65535',
     },
     max_clients: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "Maximum number of simultaneous open connections to the service.\nMax = 4294967294",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: 'Maximum number of simultaneous open connections to the service.
+Max = 4294967294',
     },
     client_idle_timeout: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "Time, in seconds, after which to terminate an idle client connection.\nMax = 31536000",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: 'Time, in seconds, after which to terminate an idle client connection.
+Max = 31536000',
     },
     server_idle_timeout: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "Time, in seconds, after which to terminate an idle server connection.\nMax = 31536000",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: 'Time, in seconds, after which to terminate an idle server connection.
+Max = 31536000',
     },
     sure_connect: {
       type: "Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]",
-      desc: "State of SureConnect for the service.\n\nIgnored: SureConnect was removed from NetScaler firmware.",
+      desc: 'State of SureConnect for the service.
+
+Ignored: SureConnect was removed from NetScaler firmware.',
       behaviour: :parameter,
     },
     surge_protection: {
@@ -106,7 +117,8 @@ Puppet::ResourceApi.register_type(
     },
     use_proxy_port: {
       type: "Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]",
-      desc: "Use the proxy port as the source port when initiating connections with the server. With the NO setting, the client-side connection port is used as the source port for the server-side connection.\nNote: This parameter is available only when the Use Source IP (USIP) parameter is set to YES.",
+      desc: 'Use the proxy port as the source port when initiating connections with the server. With the NO setting, the client-side connection port is used as the source port for the server-side connection.
+Note: This parameter is available only when the Use Source IP (USIP) parameter is set to YES.',
     },
     down_state_flush: {
       type: "Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]",
@@ -126,7 +138,9 @@ Puppet::ResourceApi.register_type(
     },
     http_compression: {
       type: "Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]",
-      desc: "Enable compression for the specified service.\n\nIgnored: not supported by NITRO anymore.",
+      desc: 'Enable compression for the specified service.
+
+Ignored: not supported by NITRO anymore.',
       behaviour: :parameter,
     },
     client_ip: {
@@ -135,7 +149,7 @@ Puppet::ResourceApi.register_type(
     },
     client_ip_header: {
       type: "Optional[String]",
-      desc: "Name for the HTTP header whose value must be set to the IP address of the client. Used with the Client IP parameter. If you set the Client IP parameter, and you do not specify a name for the header, the appliance uses the header name specified for the global Client IP Header parameter (the cipHeader parameter in the set ns param CLI command or the Client IP Header parameter in the Configure HTTP Parameters dialog box at System > Settings > Change HTTP parameters). If the global Client IP Header parameter is not specified, the appliance inserts a header with the name \\\"client-ip.\\\"",
+      desc: 'Name for the HTTP header whose value must be set to the IP address of the client. Used with the Client IP parameter. If you set the Client IP parameter, and you do not specify a name for the header, the appliance uses the header name specified for the global Client IP Header parameter (the cipHeader parameter in the set ns param CLI command or the Client IP Header parameter in the Configure HTTP Parameters dialog box at System > Settings > Change HTTP parameters). If the global Client IP Header parameter is not specified, the appliance inserts a header with the name \"client-ip.\"',
     },
     tcp_profile: {
       type: "Optional[String]",

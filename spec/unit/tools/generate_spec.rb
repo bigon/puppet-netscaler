@@ -208,6 +208,44 @@ describe NitroGenerator do
       expect(registered[:attributes][:domain][:desc]).to eq("Fixture domain, not \#{interpolated} nor \\n escaped.")
     end
 
+    # openvox-strings copies string sources into REFERENCE.md unescaped
+    def entry_value(entry)
+      eval("{\n#{entry}\n}", binding, __FILE__, __LINE__)[:desc] # rubocop:disable Security/Eval
+    end
+
+    it 'writes descriptions whose source is the text itself' do
+      {
+        'Simple text.' => %r{\Adesc: "Simple text\.",\z},
+        'Pattern[/\A\d+\z/]' => %r{\Adesc: 'Pattern\[/\\A\\d\+\\z/\]',\z},
+        "Say \"hi\"\nnext line" => %r{\Adesc: 'Say "hi"\nnext line',\z},
+        "It's\nnext line" => %r{\Adesc: "It's\nnext line",\z},
+        "It's \"q\"\nEOS" => %r{\Adesc: <<-'EOS1',\nIt's "q"\nEOS\nEOS1\z},
+      }.each do |text, source|
+        entry = described_class.string_entry(0, 'desc', text, free_text: true)
+        expect(entry).to match(source)
+        expect(entry).not_to include('\\n', '\\"')
+        expect(entry_value(entry).chomp).to eq(text)
+      end
+    end
+
+    it 'writes values (types, defaults) on one line, exactly' do
+      ['Pattern[/\A\d+\z/]', "Optional[Enum['it\\'s', 'b']]", 'a"b\\c', "a'b\\c", "two\nlines"].each do |text|
+        entry = described_class.string_entry(0, 'desc', text)
+        expect(entry.lines.size).to eq(1)
+        expect(entry_value(entry)).to eq(text)
+        expect(described_class.ruby_string(entry[%r{desc: (.*),\z}, 1])).to eq(text)
+      end
+    end
+
+    it 'keeps control characters other than line feeds escaped' do
+      text = "line1\r\nline2 \"q\""
+      [true, false].each do |free_text|
+        entry = described_class.string_entry(0, 'desc', text, free_text: free_text)
+        expect(entry).to eq("desc: #{text.inspect},")
+        expect(entry_value(entry)).to eq(text)
+      end
+    end
+
     it 'picks a heredoc terminator that no line of the text matches' do
       expect(described_class.heredoc_terminator("Text\nNOEOS\nEOS more")).to eq('EOS')
       expect(described_class.heredoc_terminator("Text\n  EOS\n\fEOS1\r\nmore")).to eq('EOS2')

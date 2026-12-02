@@ -23,7 +23,11 @@ The title is the NITRO `name`.
     },
     name: {
       type: "String[1]",
-      desc: "Name for the virtual server. Must begin with an ASCII alphanumeric or underscore (_) character, and must contain only ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at sign (@), equal sign (=), and hyphen (-) characters. Can be changed after the virtual server is created.\n\nCLI Users: If the name includes one or more spaces, enclose the name in double or single quotation marks (for example, \"my vserver\" or 'my vserver').",
+      desc: <<-'EOS',
+Name for the virtual server. Must begin with an ASCII alphanumeric or underscore (_) character, and must contain only ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at sign (@), equal sign (=), and hyphen (-) characters. Can be changed after the virtual server is created.
+
+CLI Users: If the name includes one or more spaces, enclose the name in double or single quotation marks (for example, "my vserver" or 'my vserver').
+      EOS
       behaviour: :namevar,
     },
     adfsproxyprofile: {
@@ -65,7 +69,9 @@ The title is the NITRO `name`.
     },
     backuplbmethod: {
       type: "Optional[Enum['ROUNDROBIN', 'LEASTCONNECTION', 'LEASTRESPONSETIME', 'SOURCEIPHASH', 'LEASTBANDWIDTH', 'LEASTPACKETS', 'CUSTOMLOAD']]",
-      desc: "Backup load balancing method. Becomes operational if the primary load balancing me\nthod fails or cannot be used.\n                       Valid only if the primary method is based on static proximity.",
+      desc: 'Backup load balancing method. Becomes operational if the primary load balancing me
+thod fails or cannot be used.
+                       Valid only if the primary method is based on static proximity.',
     },
     backuppersistencetimeout: {
       type: "Optional[Integer[2, 1440]]",
@@ -93,7 +99,10 @@ The title is the NITRO `name`.
     },
     connfailover: {
       type: "Optional[Enum['DISABLED', 'STATEFUL', 'STATELESS']]",
-      desc: "Mode in which the connection failover feature must operate for the virtual server. After a failover, established TCP connections and UDP packet flows are kept active and resumed on the secondary appliance. Clients remain connected to the same servers. Available settings function as follows:\n* STATEFUL - The primary appliance shares state information with the secondary appliance, in real time, resulting in some runtime processing overhead.\n* STATELESS - State information is not shared, and the new primary appliance tries to re-create the packet flow on the basis of the information contained in the packets it receives.\n* DISABLED - Connection failover does not occur.",
+      desc: 'Mode in which the connection failover feature must operate for the virtual server. After a failover, established TCP connections and UDP packet flows are kept active and resumed on the secondary appliance. Clients remain connected to the same servers. Available settings function as follows:
+* STATEFUL - The primary appliance shares state information with the secondary appliance, in real time, resulting in some runtime processing overhead.
+* STATELESS - State information is not shared, and the new primary appliance tries to re-create the packet flow on the basis of the information contained in the packets it receives.
+* DISABLED - Connection failover does not occur.',
     },
     cookiename: {
       type: "Optional[String]",
@@ -153,11 +162,18 @@ The title is the NITRO `name`.
     },
     icmpvsrresponse: {
       type: "Optional[Enum['PASSIVE', 'ACTIVE']]",
-      desc: "How the Citrix ADC responds to ping requests received for an IP address that is common to one or more virtual servers. Available settings function as follows:\n* If set to PASSIVE on all the virtual servers that share the IP address, the appliance always responds to the ping requests.\n* If set to ACTIVE on all the virtual servers that share the IP address, the appliance responds to the ping requests if at least one of the virtual servers is UP. Otherwise, the appliance does not respond.\n* If set to ACTIVE on some virtual servers and PASSIVE on the others, the appliance responds if at least one virtual server with the ACTIVE setting is UP. Otherwise, the appliance does not respond.\nNote: This parameter is available at the virtual server level. A similar parameter, ICMP Response, is available at the IP address level, for IPv4 addresses of type VIP. To set that parameter, use the add ip command in the CLI or the Create IP dialog box in the GUI.",
+      desc: 'How the Citrix ADC responds to ping requests received for an IP address that is common to one or more virtual servers. Available settings function as follows:
+* If set to PASSIVE on all the virtual servers that share the IP address, the appliance always responds to the ping requests.
+* If set to ACTIVE on all the virtual servers that share the IP address, the appliance responds to the ping requests if at least one of the virtual servers is UP. Otherwise, the appliance does not respond.
+* If set to ACTIVE on some virtual servers and PASSIVE on the others, the appliance responds if at least one virtual server with the ACTIVE setting is UP. Otherwise, the appliance does not respond.
+Note: This parameter is available at the virtual server level. A similar parameter, ICMP Response, is available at the IP address level, for IPv4 addresses of type VIP. To set that parameter, use the add ip command in the CLI or the Create IP dialog box in the GUI.',
     },
     insertvserveripport: {
       type: "Optional[Enum['OFF', 'VIPADDR', 'V6TOV4MAPPING']]",
-      desc: "Insert an HTTP header, whose value is the IP address and port number of the virtual server, before forwarding a request to the server. The format of the header is <vipHeader>: <virtual server IP address>_<port number >, where vipHeader is the name that you specify for the header. If the virtual server has an IPv6 address, the address in the header is enclosed in brackets ([ and ]) to separate it from the port number. If you have mapped an IPv4 address to a virtual server's IPv6 address, the value of this parameter determines which IP address is inserted in the header, as follows:\n* VIPADDR - Insert the IP address of the virtual server in the HTTP header regardless of whether the virtual server has an IPv4 address or an IPv6 address. A mapped IPv4 address, if configured, is ignored.\n* V6TOV4MAPPING - Insert the IPv4 address that is mapped to the virtual server's IPv6 address. If a mapped IPv4 address is not configured, insert the IPv6 address.\n* OFF - Disable header insertion.",
+      desc: "Insert an HTTP header, whose value is the IP address and port number of the virtual server, before forwarding a request to the server. The format of the header is <vipHeader>: <virtual server IP address>_<port number >, where vipHeader is the name that you specify for the header. If the virtual server has an IPv6 address, the address in the header is enclosed in brackets ([ and ]) to separate it from the port number. If you have mapped an IPv4 address to a virtual server's IPv6 address, the value of this parameter determines which IP address is inserted in the header, as follows:
+* VIPADDR - Insert the IP address of the virtual server in the HTTP header regardless of whether the virtual server has an IPv4 address or an IPv6 address. A mapped IPv4 address, if configured, is ignored.
+* V6TOV4MAPPING - Insert the IPv4 address that is mapped to the virtual server's IPv6 address. If a mapped IPv4 address is not configured, insert the IPv6 address.
+* OFF - Disable header insertion.",
     },
     ipmask: {
       type: "Optional[String]",
@@ -165,7 +181,9 @@ The title is the NITRO `name`.
     },
     ippattern: {
       type: "Optional[String]",
-      desc: "IP address pattern, in dotted decimal notation, for identifying packets to be accepted by the virtual server. The IP Mask parameter specifies which part of the destination IP address is matched against the pattern.  Mutually exclusive with the IP Address parameter.\nFor example, if the IP pattern assigned to the virtual server is 198.51.100.0 and the IP mask is 255.255.240.0 (a forward mask), the first 20 bits in the destination IP addresses are matched with the first 20 bits in the pattern. The virtual server accepts requests with IP addresses that range from 198.51.96.1 to 198.51.111.254.  You can also use a pattern such as 0.0.2.2 and a mask such as 0.0.255.255 (a reverse mask).\nIf a destination IP address matches more than one IP pattern, the pattern with the longest match is selected, and the associated virtual server processes the request. For example, if virtual servers vs1 and vs2 have the same IP pattern, 0.0.100.128, but different IP masks of 0.0.255.255 and 0.0.224.255, a destination IP address of 198.51.100.128 has the longest match with the IP pattern of vs1. If a destination IP address matches two or more virtual servers to the same extent, the request is processed by the virtual server whose port number matches the port number in the request.",
+      desc: 'IP address pattern, in dotted decimal notation, for identifying packets to be accepted by the virtual server. The IP Mask parameter specifies which part of the destination IP address is matched against the pattern.  Mutually exclusive with the IP Address parameter.
+For example, if the IP pattern assigned to the virtual server is 198.51.100.0 and the IP mask is 255.255.240.0 (a forward mask), the first 20 bits in the destination IP addresses are matched with the first 20 bits in the pattern. The virtual server accepts requests with IP addresses that range from 198.51.96.1 to 198.51.111.254.  You can also use a pattern such as 0.0.2.2 and a mask such as 0.0.255.255 (a reverse mask).
+If a destination IP address matches more than one IP pattern, the pattern with the longest match is selected, and the associated virtual server processes the request. For example, if virtual servers vs1 and vs2 have the same IP pattern, 0.0.100.128, but different IP masks of 0.0.255.255 and 0.0.224.255, a destination IP address of 198.51.100.128 has the longest match with the IP pattern of vs1. If a destination IP address matches two or more virtual servers to the same extent, the request is processed by the virtual server whose port number matches the port number in the request.',
     },
     ipset: {
       type: "Optional[String[1]]",
@@ -181,7 +199,25 @@ The title is the NITRO `name`.
     },
     lbmethod: {
       type: "Optional[Enum['ROUNDROBIN', 'LEASTCONNECTION', 'LEASTRESPONSETIME', 'URLHASH', 'DOMAINHASH', 'DESTINATIONIPHASH', 'SOURCEIPHASH', 'SRCIPDESTIPHASH', 'LEASTBANDWIDTH', 'LEASTPACKETS', 'TOKEN', 'SRCIPSRCPORTHASH', 'LRTM', 'CALLIDHASH', 'CUSTOMLOAD', 'LEASTREQUEST', 'AUDITLOGHASH', 'STATICPROXIMITY', 'USER_TOKEN', 'LEASTLLMTOKENLATENCY']]",
-      desc: "Load balancing method.  The available settings function as follows:\n* ROUNDROBIN - Distribute requests in rotation, regardless of the load. Weights can be assigned to services to enforce weighted round robin distribution.\n* LEASTCONNECTION (default) - Select the service with the fewest connections.\n* LEASTRESPONSETIME - Select the service with the lowest average response time.\n* LEASTBANDWIDTH - Select the service currently handling the least traffic.\n* LEASTPACKETS - Select the service currently serving the lowest number of packets per second.\n* CUSTOMLOAD - Base service selection on the SNMP metrics obtained by custom load monitors.\n* LRTM - Select the service with the lowest response time. Response times are learned through monitoring probes. This method also takes the number of active connections into account.\nAlso available are a number of hashing methods, in which the appliance extracts a predetermined portion of the request, creates a hash of the portion, and then checks whether any previous requests had the same hash value. If it finds a match, it forwards the request to the service that served those previous requests. Following are the hashing methods:\n* URLHASH - Create a hash of the request URL (or part of the URL).\n* DOMAINHASH - Create a hash of the domain name in the request (or part of the domain name). The domain name is taken from either the URL or the Host header. If the domain name appears in both locations, the URL is preferred. If the request does not contain a domain name, the load balancing method defaults to LEASTCONNECTION.\n* DESTINATIONIPHASH - Create a hash of the destination IP address in the IP header.\n* SOURCEIPHASH - Create a hash of the source IP address in the IP header.\n* TOKEN - Extract a token from the request, create a hash of the token, and then select the service to which any previous requests with the same token hash value were sent.\n* SRCIPDESTIPHASH - Create a hash of the string obtained by concatenating the source IP address and destination IP address in the IP header.\n* SRCIPSRCPORTHASH - Create a hash of the source IP address and source port in the IP header.\n* CALLIDHASH - Create a hash of the SIP Call-ID header.\n* USER_TOKEN - Same as TOKEN LB method but token needs to be provided from an extension.\n* LEASTLLMTOKENLATENCY - Select the service with the least LLM token latency.",
+      desc: 'Load balancing method.  The available settings function as follows:
+* ROUNDROBIN - Distribute requests in rotation, regardless of the load. Weights can be assigned to services to enforce weighted round robin distribution.
+* LEASTCONNECTION (default) - Select the service with the fewest connections.
+* LEASTRESPONSETIME - Select the service with the lowest average response time.
+* LEASTBANDWIDTH - Select the service currently handling the least traffic.
+* LEASTPACKETS - Select the service currently serving the lowest number of packets per second.
+* CUSTOMLOAD - Base service selection on the SNMP metrics obtained by custom load monitors.
+* LRTM - Select the service with the lowest response time. Response times are learned through monitoring probes. This method also takes the number of active connections into account.
+Also available are a number of hashing methods, in which the appliance extracts a predetermined portion of the request, creates a hash of the portion, and then checks whether any previous requests had the same hash value. If it finds a match, it forwards the request to the service that served those previous requests. Following are the hashing methods:
+* URLHASH - Create a hash of the request URL (or part of the URL).
+* DOMAINHASH - Create a hash of the domain name in the request (or part of the domain name). The domain name is taken from either the URL or the Host header. If the domain name appears in both locations, the URL is preferred. If the request does not contain a domain name, the load balancing method defaults to LEASTCONNECTION.
+* DESTINATIONIPHASH - Create a hash of the destination IP address in the IP header.
+* SOURCEIPHASH - Create a hash of the source IP address in the IP header.
+* TOKEN - Extract a token from the request, create a hash of the token, and then select the service to which any previous requests with the same token hash value were sent.
+* SRCIPDESTIPHASH - Create a hash of the string obtained by concatenating the source IP address and destination IP address in the IP header.
+* SRCIPSRCPORTHASH - Create a hash of the source IP address and source port in the IP header.
+* CALLIDHASH - Create a hash of the SIP Call-ID header.
+* USER_TOKEN - Same as TOKEN LB method but token needs to be provided from an extension.
+* LEASTLLMTOKENLATENCY - Select the service with the least LLM token latency.',
     },
     lbprofilename: {
       type: "Optional[String]",
@@ -197,7 +233,12 @@ The title is the NITRO `name`.
     },
     m: {
       type: "Optional[Enum['IP', 'MAC', 'IPTUNNEL', 'TOS']]",
-      desc: "Redirection mode for load balancing. Available settings function as follows:\n* IP - Before forwarding a request to a server, change the destination IP address to the server's IP address.\n* MAC - Before forwarding a request to a server, change the destination MAC address to the server's MAC address.  The destination IP address is not changed. MAC-based redirection mode is used mostly in firewall load balancing deployments.\n* IPTUNNEL - Perform IP-in-IP encapsulation for client IP packets. In the outer IP headers, set the destination IP address to the IP address of the server and the source IP address to the subnet IP (SNIP). The client IP packets are not modified. Applicable to both IPv4 and IPv6 packets.\n* TOS - Encode the virtual server's TOS ID in the TOS field of the IP header.\nYou can use either the IPTUNNEL or the TOS option to implement Direct Server Return (DSR).",
+      desc: "Redirection mode for load balancing. Available settings function as follows:
+* IP - Before forwarding a request to a server, change the destination IP address to the server's IP address.
+* MAC - Before forwarding a request to a server, change the destination MAC address to the server's MAC address.  The destination IP address is not changed. MAC-based redirection mode is used mostly in firewall load balancing deployments.
+* IPTUNNEL - Perform IP-in-IP encapsulation for client IP packets. In the outer IP headers, set the destination IP address to the IP address of the server and the source IP address to the subnet IP (SNIP). The client IP packets are not modified. Applicable to both IPv4 and IPv6 packets.
+* TOS - Encode the virtual server's TOS ID in the TOS field of the IP header.
+You can use either the IPTUNNEL or the TOS option to implement Direct Server Return (DSR).",
     },
     macmoderetainvlan: {
       type: "Optional[Enum['ENABLED', 'DISABLED']]",
@@ -269,7 +310,10 @@ The title is the NITRO `name`.
     },
     persistavpno: {
       type: "Optional[Array[Integer[1]]]",
-      desc: "Persist AVP number for Diameter Persistency.\n            In case this AVP is not defined in Base RFC 3588 and it is nested inside a Grouped AVP,\n            define a sequence of AVP numbers (max 3) in order of parent to child. So say persist AVP number X\n            is nested inside AVP Y which is nested in Z, then define the list as  Z Y X",
+      desc: 'Persist AVP number for Diameter Persistency.
+            In case this AVP is not defined in Base RFC 3588 and it is nested inside a Grouped AVP,
+            define a sequence of AVP numbers (max 3) in order of parent to child. So say persist AVP number X
+            is nested inside AVP Y which is nested in Z, then define the list as  Z Y X',
     },
     persistencebackup: {
       type: "Optional[Enum['SOURCEIP', 'NONE']]",
@@ -277,7 +321,19 @@ The title is the NITRO `name`.
     },
     persistencetype: {
       type: "Optional[Enum['SOURCEIP', 'COOKIEINSERT', 'SSLSESSION', 'RULE', 'URLPASSIVE', 'CUSTOMSERVERID', 'DESTIP', 'SRCIPDESTIP', 'CALLID', 'RTSPSID', 'DIAMETER', 'FIXSESSION', 'USERSESSION', 'NONE']]",
-      desc: "Type of persistence for the virtual server. Available settings function as follows:\n* SOURCEIP - Connections from the same client IP address belong to the same persistence session.\n* COOKIEINSERT - Connections that have the same HTTP Cookie, inserted by a Set-Cookie directive from a server, belong to the same persistence session.\n* SSLSESSION - Connections that have the same SSL Session ID belong to the same persistence session.\n* CUSTOMSERVERID - Connections with the same server ID form part of the same session. For this persistence type, set the Server ID (CustomServerID) parameter for each service and configure the Rule parameter to identify the server ID in a request.\n* RULE - All connections that match a user defined rule belong to the same persistence session.\n* URLPASSIVE - Requests that have the same server ID in the URL query belong to the same persistence session. The server ID is the hexadecimal representation of the IP address and port of the service to which the request must be forwarded. This persistence type requires a rule to identify the server ID in the request.\n* DESTIP - Connections to the same destination IP address belong to the same persistence session.\n* SRCIPDESTIP - Connections that have the same source IP address and destination IP address belong to the same persistence session.\n* CALLID - Connections that have the same CALL-ID SIP header belong to the same persistence session.\n* RTSPSID - Connections that have the same RTSP Session ID belong to the same persistence session.\n* FIXSESSION - Connections that have the same SenderCompID and TargetCompID values belong to the same persistence session.\n* USERSESSION - Persistence session is created based on the persistence parameter value provided from an extension.",
+      desc: 'Type of persistence for the virtual server. Available settings function as follows:
+* SOURCEIP - Connections from the same client IP address belong to the same persistence session.
+* COOKIEINSERT - Connections that have the same HTTP Cookie, inserted by a Set-Cookie directive from a server, belong to the same persistence session.
+* SSLSESSION - Connections that have the same SSL Session ID belong to the same persistence session.
+* CUSTOMSERVERID - Connections with the same server ID form part of the same session. For this persistence type, set the Server ID (CustomServerID) parameter for each service and configure the Rule parameter to identify the server ID in a request.
+* RULE - All connections that match a user defined rule belong to the same persistence session.
+* URLPASSIVE - Requests that have the same server ID in the URL query belong to the same persistence session. The server ID is the hexadecimal representation of the IP address and port of the service to which the request must be forwarded. This persistence type requires a rule to identify the server ID in the request.
+* DESTIP - Connections to the same destination IP address belong to the same persistence session.
+* SRCIPDESTIP - Connections that have the same source IP address and destination IP address belong to the same persistence session.
+* CALLID - Connections that have the same CALL-ID SIP header belong to the same persistence session.
+* RTSPSID - Connections that have the same RTSP Session ID belong to the same persistence session.
+* FIXSESSION - Connections that have the same SenderCompID and TargetCompID values belong to the same persistence session.
+* USERSESSION - Persistence session is created based on the persistence parameter value provided from an extension.',
     },
     persistmask: {
       type: "Optional[String[1]]",
@@ -330,7 +386,11 @@ The title is the NITRO `name`.
     },
     range: {
       type: "Optional[Integer[1, 254]]",
-      desc: "Number of IP addresses that the appliance must generate and assign to the virtual server. The virtual server then functions as a network virtual server, accepting traffic on any of the generated IP addresses. The IP addresses are generated automatically, as follows:\n* For a range of n, the last octet of the address specified by the IP Address parameter increments n-1 times.\n* If the last octet exceeds 255, it rolls over to 0 and the third octet increments by 1.\nNote: The Range parameter assigns multiple IP addresses to one virtual server. To generate an array of virtual servers, each of which owns only one IP address, use brackets in the IP Address and Name parameters to specify the range. For example:\nadd lb vserver my_vserver[1-3] HTTP 192.0.2.[1-3] 80",
+      desc: 'Number of IP addresses that the appliance must generate and assign to the virtual server. The virtual server then functions as a network virtual server, accepting traffic on any of the generated IP addresses. The IP addresses are generated automatically, as follows:
+* For a range of n, the last octet of the address specified by the IP Address parameter increments n-1 times.
+* If the last octet exceeds 255, it rolls over to 0 and the third octet increments by 1.
+Note: The Range parameter assigns multiple IP addresses to one virtual server. To generate an array of virtual servers, each of which owns only one IP address, use brackets in the IP Address and Name parameters to specify the range. For example:
+add lb vserver my_vserver[1-3] HTTP 192.0.2.[1-3] 80',
       behaviour: :init_only,
     },
     recursionavailable: {
@@ -347,11 +407,16 @@ The title is the NITRO `name`.
     },
     redirurl: {
       type: "Optional[String[1]]",
-      desc: "URL to which to redirect traffic if the virtual server becomes unavailable.\nWARNING! Make sure that the domain in the URL does not match the domain specified for a content switching policy. If it does, requests are continuously redirected to the unavailable virtual server.",
+      desc: 'URL to which to redirect traffic if the virtual server becomes unavailable.
+WARNING! Make sure that the domain in the URL does not match the domain specified for a content switching policy. If it does, requests are continuously redirected to the unavailable virtual server.',
     },
     resrule: {
       type: "Optional[String]",
-      desc: "Expression specifying which part of a server's response to use for creating rule based persistence sessions (persistence type RULE). Can be either an expression or the name of a named expression.\nExample:\nHTTP.RES.HEADER(\"setcookie\").VALUE(0).TYPECAST_NVLIST_T('=',';').VALUE(\"server1\").",
+      desc: <<-'EOS',
+Expression specifying which part of a server's response to use for creating rule based persistence sessions (persistence type RULE). Can be either an expression or the name of a named expression.
+Example:
+HTTP.RES.HEADER("setcookie").VALUE(0).TYPECAST_NVLIST_T('=',';').VALUE("server1").
+      EOS
     },
     retainconnectionsoncluster: {
       type: "Optional[Enum['YES', 'NO']]",
@@ -359,7 +424,10 @@ The title is the NITRO `name`.
     },
     rhistate: {
       type: "Optional[Enum['PASSIVE', 'ACTIVE']]",
-      desc: "Route Health Injection (RHI) functionality of the NetSaler appliance for advertising the route of the VIP address associated with the virtual server. When Vserver RHI Level (RHI) parameter is set to VSVR_CNTRLD, the following are different RHI behaviors for the VIP address on the basis of RHIstate (RHI STATE) settings on the virtual servers associated with the VIP address:\n* If you set RHI STATE to PASSIVE on all virtual servers, the Citrix ADC always advertises the route for the VIP address.\n* If you set RHI STATE to ACTIVE on all virtual servers, the Citrix ADC advertises the route for the VIP address if at least one of the associated virtual servers is in UP state.\n* If you set RHI STATE to ACTIVE on some and PASSIVE on others, the Citrix ADC advertises the route for the VIP address if at least one of the associated virtual servers, whose RHI STATE set to ACTIVE, is in UP state.",
+      desc: 'Route Health Injection (RHI) functionality of the NetSaler appliance for advertising the route of the VIP address associated with the virtual server. When Vserver RHI Level (RHI) parameter is set to VSVR_CNTRLD, the following are different RHI behaviors for the VIP address on the basis of RHIstate (RHI STATE) settings on the virtual servers associated with the VIP address:
+* If you set RHI STATE to PASSIVE on all virtual servers, the Citrix ADC always advertises the route for the VIP address.
+* If you set RHI STATE to ACTIVE on all virtual servers, the Citrix ADC advertises the route for the VIP address if at least one of the associated virtual servers is in UP state.
+* If you set RHI STATE to ACTIVE on some and PASSIVE on others, the Citrix ADC advertises the route for the VIP address if at least one of the associated virtual servers, whose RHI STATE set to ACTIVE, is in UP state.',
     },
     rtspnat: {
       type: "Optional[Enum['ON', 'OFF']]",
@@ -367,7 +435,11 @@ The title is the NITRO `name`.
     },
     rule: {
       type: "Optional[String]",
-      desc: "Expression, or name of a named expression, against which traffic is evaluated.\nThe following requirements apply only to the Citrix ADC CLI:\n* If the expression includes one or more spaces, enclose the entire expression in double quotation marks.\n* If the expression itself includes double quotation marks, escape the quotations by using the \\ character.\n* Alternatively, you can use single quotation marks to enclose the rule, in which case you do not have to escape the double quotation marks.",
+      desc: 'Expression, or name of a named expression, against which traffic is evaluated.
+The following requirements apply only to the Citrix ADC CLI:
+* If the expression includes one or more spaces, enclose the entire expression in double quotation marks.
+* If the expression itself includes double quotation marks, escape the quotations by using the \ character.
+* Alternatively, you can use single quotation marks to enclose the rule, in which case you do not have to escape the double quotation marks.',
     },
     servicename: {
       type: "Optional[String[1]]",
@@ -392,7 +464,13 @@ The title is the NITRO `name`.
     },
     somethod: {
       type: "Optional[Enum['CONNECTION', 'DYNAMICCONNECTION', 'BANDWIDTH', 'HEALTH', 'LLMQUOTA', 'NONE']]",
-      desc: "Type of threshold that, when exceeded, triggers spillover. Available settings function as follows:\n* CONNECTION - Spillover occurs when the number of client connections exceeds the threshold.\n* DYNAMICCONNECTION - Spillover occurs when the number of client connections at the virtual server exceeds the sum of the maximum client (Max Clients) settings for bound services. Do not specify a spillover threshold for this setting, because the threshold is implied by the Max Clients settings of bound services.\n* BANDWIDTH - Spillover occurs when the bandwidth consumed by the virtual server's incoming and outgoing traffic exceeds the threshold.\n* HEALTH - Spillover occurs when the percentage of weights of the services that are UP drops below the threshold. For example, if services svc1, svc2, and svc3 are bound to a virtual server, with weights 1, 2, and 3, and the spillover threshold is 50%, spillover occurs if svc1 and svc3 or svc2 and svc3 transition to DOWN.\n* LLMQUOTA - Spillover occurs when the LLM token quota of all the services bound the vserver is exhausted. Do not specify a spillover threshold for this setting, because the threshold is implied by the max tokens settings on the bound services.\n* NONE - Spillover does not occur.",
+      desc: "Type of threshold that, when exceeded, triggers spillover. Available settings function as follows:
+* CONNECTION - Spillover occurs when the number of client connections exceeds the threshold.
+* DYNAMICCONNECTION - Spillover occurs when the number of client connections at the virtual server exceeds the sum of the maximum client (Max Clients) settings for bound services. Do not specify a spillover threshold for this setting, because the threshold is implied by the Max Clients settings of bound services.
+* BANDWIDTH - Spillover occurs when the bandwidth consumed by the virtual server's incoming and outgoing traffic exceeds the threshold.
+* HEALTH - Spillover occurs when the percentage of weights of the services that are UP drops below the threshold. For example, if services svc1, svc2, and svc3 are bound to a virtual server, with weights 1, 2, and 3, and the spillover threshold is 50%, spillover occurs if svc1 and svc3 or svc2 and svc3 transition to DOWN.
+* LLMQUOTA - Spillover occurs when the LLM token quota of all the services bound the vserver is exhausted. Do not specify a spillover threshold for this setting, because the threshold is implied by the max tokens settings on the bound services.
+* NONE - Spillover does not occur.",
     },
     sopersistence: {
       type: "Optional[Enum['ENABLED', 'DISABLED']]",

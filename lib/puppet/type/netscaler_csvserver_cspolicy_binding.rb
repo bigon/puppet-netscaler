@@ -25,8 +25,10 @@ Puppet::ResourceApi.register_type(
       behaviour: :namevar,
     },
     priority: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "The priority of the policy binding.\nMin = 1\nMax = 2147483647",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: 'The priority of the policy binding.
+Min = 1
+Max = 2147483647',
     },
     goto_expression: {
       type: "Optional[String]",

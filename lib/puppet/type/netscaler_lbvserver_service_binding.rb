@@ -25,8 +25,10 @@ Puppet::ResourceApi.register_type(
       behaviour: :namevar,
     },
     weight: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "Weight to assign to the specified service.\nMin = 1\nMax = 100",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: 'Weight to assign to the specified service.
+Min = 1
+Max = 100',
     },
   },
 )

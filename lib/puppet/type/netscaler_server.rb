@@ -31,7 +31,7 @@ Puppet::ResourceApi.register_type(
       desc: "The domain name, IPv4 address, or IPv6 address of the server. When creating an IP address-based server, you can specify the name of the server instead of its IP address, when creating a service.",
     },
     traffic_domain_id: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
       desc: "Integer value that uniquely identifies the traffic domain in which you want to configure the entity.",
       behaviour: :init_only,
     },
@@ -44,7 +44,7 @@ Puppet::ResourceApi.register_type(
       desc: "The state of the server.",
     },
     disable_wait_time: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
       desc: "Specifies a wait time when disabling a server object. The server object continues to handle established connections for the specified amount of time, but rejects new connections",
       behaviour: :parameter,
     },
@@ -62,8 +62,11 @@ Puppet::ResourceApi.register_type(
       desc: "The netmask of the translation ip",
     },
     resolve_retry: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "Time, in seconds, for which the NetScaler appliance must wait, after DNS resolution fails, before sending the next DNS query to resolve the domain name.\nDefault = 5\nMin = 5\nMax = 20939",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: 'Time, in seconds, for which the NetScaler appliance must wait, after DNS resolution fails, before sending the next DNS query to resolve the domain name.
+Default = 5
+Min = 5
+Max = 20939',
     },
     ipv6_domain: {
       type: "Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]",

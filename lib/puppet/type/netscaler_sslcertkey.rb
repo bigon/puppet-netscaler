@@ -36,7 +36,9 @@ Puppet::ResourceApi.register_type(
     },
     password: {
       type: "Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]",
-      desc: "Passphrase that was used to encrypt the private-key.\n\nWrite-only: sent to NITRO but never compared, NITRO does not return it.",
+      desc: 'Passphrase that was used to encrypt the private-key.
+
+Write-only: sent to NITRO but never compared, NITRO does not return it.',
       behaviour: :parameter,
     },
     fipskey: {
@@ -51,7 +53,9 @@ Puppet::ResourceApi.register_type(
     },
     passplain: {
       type: "Optional[Variant[String, Sensitive[String]]]",
-      desc: "Pass phrase used to encrypt the private-key. Required when adding an encrypted private-key in PEM format.\n\nWrite-only: sent to NITRO but never compared, NITRO does not return it.",
+      desc: 'Pass phrase used to encrypt the private-key. Required when adding an encrypted private-key in PEM format.
+
+Write-only: sent to NITRO but never compared, NITRO does not return it.',
       behaviour: :parameter,
     },
     notify_when_expires: {
@@ -59,12 +63,14 @@ Puppet::ResourceApi.register_type(
       desc: "Issue an alert when the certificate is about to expire.",
     },
     notificationperiod: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
       desc: "Time, in number of days, before certificate expiration, at which to generate an alert that the certificate is about to expire.",
     },
     bundle: {
       type: "Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]",
-      desc: "Parse the certificate chain as a single file after linking the server certificate to its issuer's certificate within the file.\n\nWrite-only: sent to NITRO but never compared, NITRO does not return it.",
+      desc: "Parse the certificate chain as a single file after linking the server certificate to its issuer's certificate within the file.
+
+Write-only: sent to NITRO but never compared, NITRO does not return it.",
       behaviour: :parameter,
     },
     linkcert_keyname: {
@@ -74,7 +80,9 @@ Puppet::ResourceApi.register_type(
     },
     nodomaincheck: {
       type: "Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]",
-      desc: "Override the check for matching domain names during a certificate update operation.\n\nWrite-only: sent to NITRO but never compared, NITRO does not return it.",
+      desc: 'Override the check for matching domain names during a certificate update operation.
+
+Write-only: sent to NITRO but never compared, NITRO does not return it.',
       behaviour: :parameter,
     },
   },

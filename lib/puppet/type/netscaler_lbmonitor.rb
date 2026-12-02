@@ -26,56 +26,83 @@ Puppet::ResourceApi.register_type(
     },
     type: {
       type: "Optional[String]",
-      desc: "Type of monitor that you want to create.\nPossible values: PING, TCP, HTTP, TCP-ECV, HTTP-ECV, UDP-ECV, DNS, FTP, LDNS-PING, LDNS-TCP, LDNS-DNS, RADIUS, USER, HTTP-INLINE, SIP-UDP, LOAD, FTP-EXTENDED, SMTP, SNMP, NNTP, MYSQL, MYSQL-ECV, MSSQL-ECV, ORACLE-ECV, LDAP, POP3, CITRIX-XML-SERVICE, CITRIX-WEB-INTERFACE, DNS-TCP, RTSP, ARP, CITRIX-AG, CITRIX-AAC-LOGINPAGE, CITRIX-AAC-LAS, CITRIX-XD-DDC, ND6, CITRIX-WI-EXTENDED, DIAMETER, RADIUS_ACCOUNTING, STOREFRONT, APPC, CITRIX-XNC-ECV, CITRIX-XDM",
+      desc: 'Type of monitor that you want to create.
+Possible values: PING, TCP, HTTP, TCP-ECV, HTTP-ECV, UDP-ECV, DNS, FTP, LDNS-PING, LDNS-TCP, LDNS-DNS, RADIUS, USER, HTTP-INLINE, SIP-UDP, LOAD, FTP-EXTENDED, SMTP, SNMP, NNTP, MYSQL, MYSQL-ECV, MSSQL-ECV, ORACLE-ECV, LDAP, POP3, CITRIX-XML-SERVICE, CITRIX-WEB-INTERFACE, DNS-TCP, RTSP, ARP, CITRIX-AG, CITRIX-AAC-LOGINPAGE, CITRIX-AAC-LAS, CITRIX-XD-DDC, ND6, CITRIX-WI-EXTENDED, DIAMETER, RADIUS_ACCOUNTING, STOREFRONT, APPC, CITRIX-XNC-ECV, CITRIX-XDM',
       behaviour: :init_only,
     },
     interval: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "Time interval between two successive probes. Must be greater than the value of Response Time-out.\nDefault value: 5\nMinimum value: 1\nMaximum value: 20940000",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: 'Time interval between two successive probes. Must be greater than the value of Response Time-out.
+Default value: 5
+Minimum value: 1
+Maximum value: 20940000',
     },
     destination_ip: {
       type: "Optional[String]",
       desc: "IP address of the service to which to send probes. If the parameter is set to 0, the IP address of the server to which the monitor is bound is considered the destination IP address.",
     },
     response_timeout: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "Amount of time for which the appliance must wait before it marks a probe as FAILED. Must be less than the value specified for the Interval parameter.\nNote: For UDP-ECV monitors for which a receive string is not configured, response timeout does not apply. For UDP-ECV monitors with no receive string, probe failure is indicated by an ICMP port unreachable error received from the service.\nDefault value: 2\nMinimum value: 1\nMaximum value: 20939000",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: 'Amount of time for which the appliance must wait before it marks a probe as FAILED. Must be less than the value specified for the Interval parameter.
+Note: For UDP-ECV monitors for which a receive string is not configured, response timeout does not apply. For UDP-ECV monitors with no receive string, probe failure is indicated by an ICMP port unreachable error received from the service.
+Default value: 2
+Minimum value: 1
+Maximum value: 20939000',
     },
     destination_port: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
       desc: "TCP or UDP port to which to send the probe. If the parameter is set to 0, the port number of the service to which the monitor is bound is considered the destination port. For a monitor of type USER, however, the destination port is the port number that is included in the HTTP request sent to the dispatcher. Does not apply to monitors of type PING.",
     },
     down_time: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "Time duration for which to wait before probing a service that has been marked as DOWN. Expressed in milliseconds, seconds, or minutes.\nDefault value: 30\nMinimum value: 1\nMaximum value: 20939000",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: 'Time duration for which to wait before probing a service that has been marked as DOWN. Expressed in milliseconds, seconds, or minutes.
+Default value: 30
+Minimum value: 1
+Maximum value: 20939000',
     },
     deviation: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "Time value added to the learned average response time in dynamic response time monitoring (DRTM). When a deviation is specified, the appliance learns the average response time of bound services and adds the deviation to the average. The final value is then continually adjusted to accommodate response time variations over time. Specified in milliseconds, seconds, or minutes.\nMaximum value: 20939000",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: 'Time value added to the learned average response time in dynamic response time monitoring (DRTM). When a deviation is specified, the appliance learns the average response time of bound services and adds the deviation to the average. The final value is then continually adjusted to accommodate response time variations over time. Specified in milliseconds, seconds, or minutes.
+Maximum value: 20939000',
     },
     retries: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "Maximum number of probes to send to establish the state of a service for which a monitoring probe failed.\nDefault value: 3\nMinimum value: 1\nMaximum value: 127",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: 'Maximum number of probes to send to establish the state of a service for which a monitoring probe failed.
+Default value: 3
+Minimum value: 1
+Maximum value: 127',
     },
     resp_timeout_threshold: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "Response time threshold, specified as a percentage of the Response Time-out parameter. If the response to a monitor probe has not arrived when the threshold is reached, the appliance generates an SNMP trap called monRespTimeoutAboveThresh. After the response time returns to a value below the threshold, the appliance generates a monRespTimeoutBelowThresh SNMP trap. For the traps to be generated, the \"MONITOR-RTO-THRESHOLD\" alarm must also be enabled.\nMaximum value: 100",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: 'Response time threshold, specified as a percentage of the Response Time-out parameter. If the response to a monitor probe has not arrived when the threshold is reached, the appliance generates an SNMP trap called monRespTimeoutAboveThresh. After the response time returns to a value below the threshold, the appliance generates a monRespTimeoutBelowThresh SNMP trap. For the traps to be generated, the "MONITOR-RTO-THRESHOLD" alarm must also be enabled.
+Maximum value: 100',
     },
     snmp_alert_retries: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "Number of consecutive probe failures after which the appliance generates an SNMP trap called monProbeFailed.\nMaximum value: 32",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: 'Number of consecutive probe failures after which the appliance generates an SNMP trap called monProbeFailed.
+Maximum value: 32',
     },
     action: {
       type: "Optional[String]",
-      desc: "Action to perform when the response to an inline monitor (a monitor of type HTTP-INLINE) indicates that the service is down. A service monitored by an inline monitor is considered DOWN if the response code is not one of the codes that have been specified for the Response Code parameter.\nAvailable settings function as follows:\n* NONE - Do not take any action. However, the show service command and the show lb monitor command indicate the total number of responses that were checked and the number of consecutive error responses received after the last successful probe.\n* LOG - Log the event in NSLOG or SYSLOG.\n* DOWN - Mark the service as being down, and then do not direct any traffic to the service until the configured down time has expired. Persistent connections to the service are terminated as soon as the service is marked as DOWN. Also, log the event in NSLOG or SYSLOG.\nPossible values: NONE, LOG, DOWN\nDefault value: SM_DOWN",
+      desc: 'Action to perform when the response to an inline monitor (a monitor of type HTTP-INLINE) indicates that the service is down. A service monitored by an inline monitor is considered DOWN if the response code is not one of the codes that have been specified for the Response Code parameter.
+Available settings function as follows:
+* NONE - Do not take any action. However, the show service command and the show lb monitor command indicate the total number of responses that were checked and the number of consecutive error responses received after the last successful probe.
+* LOG - Log the event in NSLOG or SYSLOG.
+* DOWN - Mark the service as being down, and then do not direct any traffic to the service until the configured down time has expired. Persistent connections to the service are terminated as soon as the service is marked as DOWN. Also, log the event in NSLOG or SYSLOG.
+Possible values: NONE, LOG, DOWN
+Default value: SM_DOWN',
     },
     success_retries: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "Number of consecutive successful probes required to transition a service's state from DOWN to UP.\nDefault value: 1\nMinimum value: 1\nMaximum value: 32",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: "Number of consecutive successful probes required to transition a service's state from DOWN to UP.
+Default value: 1
+Minimum value: 1
+Maximum value: 32",
     },
     failure_retries: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "Number of retries that must fail, out of the number specified for the Retries parameter, for a service to be marked as DOWN. For example, if the Retries parameter is set to 10 and the Failure Retries parameter is set to 6, out of the ten probes sent, at least six probes must fail if the service is to be marked as DOWN. The default value of 0 means that all the retries must fail if the service is to be marked as DOWN.\nMaximum value: 32",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: 'Number of retries that must fail, out of the number specified for the Retries parameter, for a service to be marked as DOWN. For example, if the Retries parameter is set to 10 and the Failure Retries parameter is set to 6, out of the ten probes sent, at least six probes must fail if the service is to be marked as DOWN. The default value of 0 means that all the retries must fail if the service is to be marked as DOWN.
+Maximum value: 32',
     },
     net_profile: {
       type: "Optional[String]",
@@ -83,11 +110,14 @@ Puppet::ResourceApi.register_type(
     },
     tos: {
       type: "Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]",
-      desc: "Probe the service by encoding the destination IP address in the IP TOS (6) bits.\nPossible values: YES, NO",
+      desc: 'Probe the service by encoding the destination IP address in the IP TOS (6) bits.
+Possible values: YES, NO',
     },
     tos_id: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "The TOS ID of the specified destination IP. Applicable only when the TOS parameter is set.\nMinimum value: 1\nMaximum value: 63",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: 'The TOS ID of the specified destination IP. Applicable only when the TOS parameter is set.
+Minimum value: 1
+Maximum value: 63',
     },
     state: {
       type: "Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]",
@@ -95,27 +125,36 @@ Puppet::ResourceApi.register_type(
     },
     reverse: {
       type: "Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]",
-      desc: "Mark a service as DOWN, instead of UP, when probe criteria are satisfied, and as UP instead of DOWN when probe criteria are not satisfied.\nPossible values: YES, NO\nDefault value: NO",
+      desc: 'Mark a service as DOWN, instead of UP, when probe criteria are satisfied, and as UP instead of DOWN when probe criteria are not satisfied.
+Possible values: YES, NO
+Default value: NO',
     },
     transparent: {
       type: "Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]",
-      desc: "The monitor is bound to a transparent device such as a firewall or router. The state of a transparent device depends on the responsiveness of the services behind it. If a transparent device is being monitored, a destination IP address must be specified. The probe is sent to the specified IP address by using the MAC address of the transparent device.\nPossible values: YES, NO\nDefault value: NO",
+      desc: 'The monitor is bound to a transparent device such as a firewall or router. The state of a transparent device depends on the responsiveness of the services behind it. If a transparent device is being monitored, a destination IP address must be specified. The probe is sent to the specified IP address by using the MAC address of the transparent device.
+Possible values: YES, NO
+Default value: NO',
     },
     lrtm: {
       type: "Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]",
-      desc: "Calculate the least response times for bound services. If this parameter is not enabled, the appliance does not learn the response times of the bound services. Also used for LRTM load balancing.\nPossible values: ENABLED, DISABLED",
+      desc: 'Calculate the least response times for bound services. If this parameter is not enabled, the appliance does not learn the response times of the bound services. Also used for LRTM load balancing.
+Possible values: ENABLED, DISABLED',
     },
     secure: {
       type: "Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]",
-      desc: "Use a secure SSL connection when monitoring a service. Applicable only to TCP based monitors. The secure option cannot be used with a CITRIX-AG monitor, because a CITRIX-AG monitor uses a secure connection by default.\nPossible values: YES, NO\nDefault value: NO",
+      desc: 'Use a secure SSL connection when monitoring a service. Applicable only to TCP based monitors. The secure option cannot be used with a CITRIX-AG monitor, because a CITRIX-AG monitor uses a secure connection by default.
+Possible values: YES, NO
+Default value: NO',
     },
     ip_tunnel: {
       type: "Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]",
-      desc: "Send the monitoring probe to the service through an IP tunnel. A destination IP address must be specified.\nPossible values: YES, NO\nDefault value: NO",
+      desc: 'Send the monitoring probe to the service through an IP tunnel. A destination IP address must be specified.
+Possible values: YES, NO
+Default value: NO',
     },
     http_request: {
       type: "Optional[String]",
-      desc: "HTTP request to send to the server (for example, \"HEAD /file.html\").",
+      desc: 'HTTP request to send to the server (for example, "HEAD /file.html").',
     },
     response_codes: {
       type: "Optional[Variant[String, Integer, Array[Variant[String, Integer]]]]",
@@ -139,7 +178,8 @@ Puppet::ResourceApi.register_type(
     },
     query_type: {
       type: "Optional[String]",
-      desc: "Type of DNS record for which to send monitoring queries. Set to Address for querying A records, AAAA for querying AAAA records, and Zone for querying the SOA record.\nPossible values: Address, Zone, AAAA",
+      desc: 'Type of DNS record for which to send monitoring queries. Set to Address for querying A records, AAAA for querying AAAA records, and Zone for querying the SOA record.
+Possible values: Address, Zone, AAAA',
     },
     ip_address: {
       type: "Optional[Variant[String, Integer, Array[Variant[String, Integer]]]]",
@@ -154,7 +194,7 @@ Puppet::ResourceApi.register_type(
       desc: "IP address of the dispatcher to which to send the probe.",
     },
     dispatcher_port: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
       desc: "Port number on which the dispatcher listens for the monitoring probe.",
     },
     file_name: {
@@ -179,7 +219,9 @@ Puppet::ResourceApi.register_type(
     },
     validate_credentials: {
       type: "Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]",
-      desc: "Validate the credentials of the Xen Desktop DDC server user. Applicable to monitors of type CITRIX-XD-DDC.\nPossible values: YES, NO\nDefault value: NO",
+      desc: 'Validate the credentials of the Xen Desktop DDC server user. Applicable to monitors of type CITRIX-XD-DDC.
+Possible values: YES, NO
+Default value: NO',
     },
     user_name: {
       type: "Optional[String]",
@@ -187,7 +229,9 @@ Puppet::ResourceApi.register_type(
     },
     password: {
       type: "Optional[Variant[String, Sensitive[String]]]",
-      desc: "Password that is required for logging on to the RADIUS, NNTP, FTP, FTP-EXTENDED, MYSQL, MSSQL, POP3, CITRIX-AG, CITRIX-XD-DDC, CITRIX-WI-EXTENDED, CITRIX-XNC-ECV or CITRIX-XDM server. Used in conjunction with the user name specified for the User Name parameter.\n\nWrite-only: sent to NITRO but never compared, NITRO does not return it.",
+      desc: 'Password that is required for logging on to the RADIUS, NNTP, FTP, FTP-EXTENDED, MYSQL, MSSQL, POP3, CITRIX-AG, CITRIX-XD-DDC, CITRIX-WI-EXTENDED, CITRIX-XNC-ECV or CITRIX-XDM server. Used in conjunction with the user name specified for the User Name parameter.
+
+Write-only: sent to NITRO but never compared, NITRO does not return it.',
       behaviour: :parameter,
     },
     group_name: {
@@ -196,7 +240,9 @@ Puppet::ResourceApi.register_type(
     },
     radius_key: {
       type: "Optional[Variant[String, Sensitive[String]]]",
-      desc: "Authentication key (shared secret text string) for RADIUS clients and servers to exchange. Applicable to monitors of type RADIUS and RADIUS_ACCOUNTING.\n\nWrite-only: sent to NITRO but never compared, NITRO does not return it.",
+      desc: 'Authentication key (shared secret text string) for RADIUS clients and servers to exchange. Applicable to monitors of type RADIUS and RADIUS_ACCOUNTING.
+
+Write-only: sent to NITRO but never compared, NITRO does not return it.',
       behaviour: :parameter,
     },
     nas_id: {
@@ -208,8 +254,10 @@ Puppet::ResourceApi.register_type(
       desc: "Network Access Server (NAS) IP address to use as the source IP address when monitoring a RADIUS server. Applicable to monitors of type RADIUS and RADIUS_ACCOUNTING.",
     },
     account_type: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "Account Type to be used in Account Request Packet. Applicable to monitors of type RADIUS_ACCOUNTING.\nDefault value: 1\nMaximum value: 15",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: 'Account Type to be used in Account Request Packet. Applicable to monitors of type RADIUS_ACCOUNTING.
+Default value: 1
+Maximum value: 15',
     },
     framed_ip: {
       type: "Optional[String]",
@@ -232,7 +280,7 @@ Puppet::ResourceApi.register_type(
       desc: "Origin-Host value for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers.",
     },
     vendor_id: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
       desc: "Vendor-Id value for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers.",
     },
     origin_realm: {
@@ -240,7 +288,7 @@ Puppet::ResourceApi.register_type(
       desc: "Origin-Realm value for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers.",
     },
     firmware_revision: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
       desc: "Firmware-Revision value for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers.",
     },
     product_name: {
@@ -249,7 +297,8 @@ Puppet::ResourceApi.register_type(
     },
     inband_security_id: {
       type: "Optional[String]",
-      desc: "Inband-Security-Id for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers.\nPossible values: NO_INBAND_SECURITY, TLS",
+      desc: 'Inband-Security-Id for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers.
+Possible values: NO_INBAND_SECURITY, TLS',
     },
     host_ip: {
       type: "Optional[String]",
@@ -257,19 +306,24 @@ Puppet::ResourceApi.register_type(
     },
     authentication_application_ids: {
       type: "Optional[Variant[String, Integer, Array[Variant[String, Integer]]]]",
-      desc: "List of Auth-Application-Id attribute value pairs (AVPs) for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers. A maximum of eight of these AVPs are supported in a monitoring CER message.\nMaximum value: 4294967295",
+      desc: 'List of Auth-Application-Id attribute value pairs (AVPs) for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers. A maximum of eight of these AVPs are supported in a monitoring CER message.
+Maximum value: 4294967295',
     },
     account_application_ids: {
       type: "Optional[Variant[String, Integer, Array[Variant[String, Integer]]]]",
-      desc: "List of Acct-Application-Id attribute value pairs (AVPs) for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers. A maximum of eight of these AVPs are supported in a monitoring message.\nMaximum value: 4294967295",
+      desc: 'List of Acct-Application-Id attribute value pairs (AVPs) for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers. A maximum of eight of these AVPs are supported in a monitoring message.
+Maximum value: 4294967295',
     },
     supported_vendor_ids: {
       type: "Optional[Variant[String, Integer, Array[Variant[String, Integer]]]]",
-      desc: "List of Supported-Vendor-Id attribute value pairs (AVPs) for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers. A maximum eight of these AVPs are supported in a monitoring message.\nMinimum value: 1\nMaximum value: 4294967295",
+      desc: 'List of Supported-Vendor-Id attribute value pairs (AVPs) for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers. A maximum eight of these AVPs are supported in a monitoring message.
+Minimum value: 1
+Maximum value: 4294967295',
     },
     vendor_specific_vendor_id: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "Vendor-Id to use in the Vendor-Specific-Application-Id grouped attribute-value pair (AVP) in the monitoring CER message. To specify Auth-Application-Id or Acct-Application-Id in Vendor-Specific-Application-Id, use vendorSpecificAuthApplicationIds or vendorSpecificAcctApplicationIds, respectively. Only one Vendor-Id is supported for all the Vendor-Specific-Application-Id AVPs in a CER monitoring message.\nMinimum value: 1",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: 'Vendor-Id to use in the Vendor-Specific-Application-Id grouped attribute-value pair (AVP) in the monitoring CER message. To specify Auth-Application-Id or Acct-Application-Id in Vendor-Specific-Application-Id, use vendorSpecificAuthApplicationIds or vendorSpecificAcctApplicationIds, respectively. Only one Vendor-Id is supported for all the Vendor-Specific-Application-Id AVPs in a CER monitoring message.
+Minimum value: 1',
     },
     script_arguments: {
       type: "Optional[String]",
@@ -277,7 +331,8 @@ Puppet::ResourceApi.register_type(
     },
     sip_method: {
       type: "Optional[String]",
-      desc: "SIP method to use for the query. Applicable only to monitors of type SIP-UDP.\nPossible values: OPTIONS, INVITE, REGISTER",
+      desc: 'SIP method to use for the query. Applicable only to monitors of type SIP-UDP.
+Possible values: OPTIONS, INVITE, REGISTER',
     },
     sip_uri: {
       type: "Optional[String]",
@@ -288,8 +343,10 @@ Puppet::ResourceApi.register_type(
       desc: "SIP user to be registered. Applicable only if the monitor is of type SIP-UDP and the SIP Method parameter is set to REGISTER.",
     },
     max_forwards: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "Maximum number of hops that the SIP request used for monitoring can traverse to reach the server. Applicable only to monitors of type SIP-UDP.\nDefault value: 1\nMaximum value: 255",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: 'Maximum number of hops that the SIP request used for monitoring can traverse to reach the server. Applicable only to monitors of type SIP-UDP.
+Default value: 1
+Maximum value: 255',
     },
     snmp_community: {
       type: "Optional[Variant[String, Sensitive[String]]]",
@@ -317,7 +374,8 @@ Puppet::ResourceApi.register_type(
     },
     snmp_version: {
       type: "Optional[String]",
-      desc: "SNMP version to be used for SNMP monitors.\nPossible values: V1, V2",
+      desc: 'SNMP version to be used for SNMP monitors.
+Possible values: V1, V2',
     },
     metric_table: {
       type: "Optional[String]",
@@ -333,11 +391,13 @@ Puppet::ResourceApi.register_type(
     },
     rtsp_request: {
       type: "Optional[String]",
-      desc: "RTSP request to send to the server (for example, \"OPTIONS *\").",
+      desc: 'RTSP request to send to the server (for example, "OPTIONS *").',
     },
     secondary_password: {
       type: "Optional[Variant[String, Sensitive[String]]]",
-      desc: "Secondary password that users might have to provide to log on to the Access Gateway server. Applicable to CITRIX-AG monitors.\n\nWrite-only: sent to NITRO but never compared, NITRO does not return it.",
+      desc: 'Secondary password that users might have to provide to log on to the Access Gateway server. Applicable to CITRIX-AG monitors.
+
+Write-only: sent to NITRO but never compared, NITRO does not return it.',
       behaviour: :parameter,
     },
     logon_point_name: {
@@ -354,11 +414,16 @@ Puppet::ResourceApi.register_type(
     },
     expression: {
       type: "Optional[String]",
-      desc: "Default syntax expression that evaluates the database server\\'s response to a MYSQL-ECV or MSSQL-ECV monitoring query. Must produce a Boolean result. The result determines the state of the server. If the expression returns TRUE, the probe succeeds.\nFor example, if you want the appliance to evaluate the error message to determine the state of the server, use the rule MYSQL.RES.ROW(10) .TEXT_ELEM(2).EQ(\"MySQL\").",
+      desc: <<-'EOS',
+Default syntax expression that evaluates the database server's response to a MYSQL-ECV or MSSQL-ECV monitoring query. Must produce a Boolean result. The result determines the state of the server. If the expression returns TRUE, the probe succeeds.
+For example, if you want the appliance to evaluate the error message to determine the state of the server, use the rule MYSQL.RES.ROW(10) .TEXT_ELEM(2).EQ("MySQL").
+      EOS
     },
     protocol_version: {
       type: "Optional[String]",
-      desc: "Version of MSSQL server that is to be monitored.\nPossible values: 70, 2000, 2000SP1, 2005, 2008, 2008R2, 2012\nDefault value: TDS_PROT_70",
+      desc: 'Version of MSSQL server that is to be monitored.
+Possible values: 70, 2000, 2000SP1, 2005, 2008, 2008R2, 2012
+Default value: TDS_PROT_70',
     },
     kcd_account: {
       type: "Optional[String]",
@@ -366,7 +431,8 @@ Puppet::ResourceApi.register_type(
     },
     store_db: {
       type: "Optional[String]",
-      desc: "Store the database list populated with the responses to monitor probes. Used in database specific load balancing if MSSQL-ECV/MYSQL-ECV monitor is configured.\nPossible values: ENABLED, DISABLED",
+      desc: 'Store the database list populated with the responses to monitor probes. Used in database specific load balancing if MSSQL-ECV/MYSQL-ECV monitor is configured.
+Possible values: ENABLED, DISABLED',
     },
     store_name: {
       type: "Optional[String]",
@@ -374,7 +440,9 @@ Puppet::ResourceApi.register_type(
     },
     storefront_account_service: {
       type: "Optional[String]",
-      desc: "Enable/Disable probing for Account Service. Applicable only to Store Front monitors. For multi-tenancy configuration users my skip account service\nPossible values: YES, NO\nDefault value: YES",
+      desc: 'Enable/Disable probing for Account Service. Applicable only to Store Front monitors. For multi-tenancy configuration users my skip account service
+Possible values: YES, NO
+Default value: YES',
     },
     check_backend_services: {
       type: "Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]",

@@ -23,7 +23,12 @@ The title is the NITRO `certkey`.
     },
     name: {
       type: "String[1]",
-      desc: "Name for the certificate and private-key pair. Must begin with an ASCII alphanumeric or underscore (_) character, and must contain only ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at (@), equals (=), and hyphen (-) characters. Cannot be changed after the certificate-key pair is created.\n\nThe following requirement applies only to the Citrix ADC CLI:\nIf the name includes one or more spaces, enclose the name in double or single quotation marks (for example, \"my cert\" or 'my cert'). (NITRO: `certkey`)",
+      desc: <<-'EOS',
+Name for the certificate and private-key pair. Must begin with an ASCII alphanumeric or underscore (_) character, and must contain only ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at (@), equals (=), and hyphen (-) characters. Cannot be changed after the certificate-key pair is created.
+
+The following requirement applies only to the Citrix ADC CLI:
+If the name includes one or more spaces, enclose the name in double or single quotation marks (for example, "my cert" or 'my cert'). (NITRO: `certkey`)
+      EOS
       behaviour: :namevar,
     },
     bundle: {
@@ -54,7 +59,10 @@ The title is the NITRO `certkey`.
     },
     inform: {
       type: "Optional[Enum['DER', 'PEM', 'PFX']]",
-      desc: "Input format of the certificate and the private-key files. The three formats supported by the appliance are:\nPEM - Privacy Enhanced Mail\nDER - Distinguished Encoding Rule\nPFX - Personal Information Exchange",
+      desc: 'Input format of the certificate and the private-key files. The three formats supported by the appliance are:
+PEM - Privacy Enhanced Mail
+DER - Distinguished Encoding Rule
+PFX - Personal Information Exchange',
     },
     key: {
       type: "Optional[String[1]]",

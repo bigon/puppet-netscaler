@@ -21,7 +21,7 @@ module CompatGenerator
     pad = ' ' * (indent + 2)
     case obj
     when Hash
-      inner = obj.map { |k, v| "#{pad}#{k}: #{literal(v, indent + 2)}," }
+      inner = obj.map { |k, v| v.is_a?(String) ? NitroGenerator.string_entry(indent + 2, k, v, free_text: k == :desc) : "#{pad}#{k}: #{literal(v, indent + 2)}," }
       "{\n#{inner.join("\n")}\n#{' ' * indent}}"
     when Array
       "[#{obj.map { |v| literal(v, indent) }.join(', ')}]"

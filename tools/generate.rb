@@ -93,6 +93,35 @@ module NitroGenerator
     terminator
   end
 
+  # A `key: value,` hash entry holding a string, written so that its source
+  # is the text itself where possible: openvox-strings copies string sources
+  # into REFERENCE.md without unescaping them, so a "\n" or "\\" written by
+  # inspect showed there literally. Plain double quotes when nothing needs
+  # escaping, else single quotes (backslashes literal), else, for free text
+  # (descriptions) only, double quotes with real line breaks or a
+  # non-interpolating heredoc, whose value ends with a newline. Anything else
+  # keeps the escaped double quotes: values (types, defaults) never take a
+  # newline nor a heredoc (generate:diff reads types back from one line), and
+  # control characters other than line feeds (a CR would be read back as
+  # part of a line break) stay escaped.
+  def string_entry(indent, key, text, free_text: false)
+    pad = ' ' * indent
+    escaped = "#{pad}#{key}: #{text.inspect},"
+    return escaped if text.inspect[1..-2] == text || text.match?(%r{[\x00-\x09\x0b-\x1f\x7f]})
+    return escaped if text.include?("\n") && !free_text
+    return "#{pad}#{key}: '#{text}'," unless text.include?("'") || text.include?('\\\\') || text.end_with?('\\')
+    return escaped unless free_text
+    return "#{pad}#{key}: \"#{text}\"," unless text.match?(/["\\]|#[{$@]/)
+
+    terminator = heredoc_terminator(text)
+    "#{pad}#{key}: <<-'#{terminator}',\n#{text.chomp}\n#{pad}#{terminator}"
+  end
+
+  # The value of a one-line string literal written by string_entry
+  def ruby_string(literal)
+    literal.start_with?("'") ? literal[1..-2].gsub(%r{\\([\\'])}, '\1') : literal.undump
+  end
+
   # The NITRO release goes into comments of the generated files: refuse what
   # would break out of them
   def nitro_version(oas, resource)
@@ -381,8 +410,8 @@ module NitroGenerator
       desc = a['desc'].empty? ? "NITRO attribute `#{a['api']}`." : a['desc']
       desc += " (NITRO: `#{a['api']}`)" if name != a['api']
       lines << "    #{name}: {"
-      lines << "      type: #{a['type'].inspect},"
-      lines << "      desc: #{desc.inspect},"
+      lines << string_entry(6, 'type', a['type'])
+      lines << string_entry(6, 'desc', desc, free_text: true)
       lines << "      behaviour: :#{a['behaviour']}," if a['behaviour']
       lines << '    },'
     end
@@ -490,7 +519,7 @@ module NitroGenerator
     version = netscaler.const_defined?(:NITRO_VERSION) ? netscaler.const_get(:NITRO_VERSION) : nil
     specs = netscaler.const_get(:SPECS).to_h do |resource, spec|
       type_file = File.join(root, "lib/puppet/type/nitro_#{resource}.rb")
-      types = File.exist?(type_file) ? File.read(type_file).scan(%r{^    (\w+): \{\n      type: ("(?:[^"\\]|\\.)*"),}).to_h { |n, t| [n, t.undump] } : {}
+      types = File.exist?(type_file) ? File.read(type_file).scan(%r{^    (\w+): \{\n      type: ("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'),}).to_h { |n, t| [n, ruby_string(t)] } : {}
       attributes = spec['attributes'].to_h { |name, a| [name, a.merge('type' => types[name])] }
       [resource, spec.merge('attributes' => attributes)]
     end

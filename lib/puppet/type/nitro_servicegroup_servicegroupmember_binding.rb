@@ -36,7 +36,7 @@ The title is split into `servicegroupname`, `servername`, `port`.
       behaviour: :namevar,
     },
     port: {
-      type: "Pattern[/\\A\\d+\\z/]",
+      type: 'Pattern[/\A\d+\z/]',
       desc: "Server port number. A string of digits, as in the title: quote the value.",
       behaviour: :namevar,
     },

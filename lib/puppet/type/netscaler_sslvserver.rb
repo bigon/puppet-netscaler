@@ -26,7 +26,8 @@ Puppet::ResourceApi.register_type(
     },
     crlcheck: {
       type: "Optional[String]",
-      desc: "The state of the CRL check parameter. (Mandatory/Optional).\nPossible values = Mandatory, Optional",
+      desc: 'The state of the CRL check parameter. (Mandatory/Optional).
+Possible values = Mandatory, Optional',
       behaviour: :init_only,
     },
     ca: {
@@ -46,7 +47,8 @@ Puppet::ResourceApi.register_type(
     },
     ocspcheck: {
       type: "Optional[String]",
-      desc: "The state of the OCSP check parameter. (Mandatory/Optional).\nPossible values = Mandatory, Optional",
+      desc: 'The state of the OCSP check parameter. (Mandatory/Optional).
+Possible values = Mandatory, Optional',
       behaviour: :init_only,
     },
   },

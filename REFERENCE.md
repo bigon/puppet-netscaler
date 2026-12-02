@@ -160,8 +160,9 @@ The following parameters are available in the `netscaler_cspolicy` type.
 
 Data type: `Optional[String]`
 
-The domain name. The string value can range to 63 characters.\n\nIgnored: classic policies were removed in NetScaler
-13.1, use `rule`.
+The domain name. The string value can range to 63 characters.
+
+Ignored: classic policies were removed in NetScaler 13.1, use `rule`.
 
 ##### <a name="-netscaler_cspolicy--name"></a>`name`
 
@@ -176,7 +177,9 @@ Name of the object.
 Data type: `Optional[String]`
 
 URL string that is matched with the URL of a request. Can contain a wildcard character. Specify the string value in the
-following format: [[prefix] [*]] [.suffix].\n\nIgnored: classic policies were removed in NetScaler 13.1, use `rule`.
+following format: [[prefix] [*]] [.suffix].
+
+Ignored: classic policies were removed in NetScaler 13.1, use `rule`.
 
 ### <a name="netscaler_csvserver"></a>`netscaler_csvserver`
 
@@ -238,14 +241,17 @@ The option to specify whether a virtual server used for content switching will r
 
 Data type: `Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]`
 
-The URL lookup case option on the content switching vserver.\nIf case sensitivity of a content switching virtual server is set to 'ON', the URLs /a/1.html and /A/1.HTML are treated differently and may have different targets (set by content switching policies).\nIf case sensitivity is set to 'OFF', the URLs /a/1.html and /A/1.HTML are treated the same, and will be switched to the same target.
+The URL lookup case option on the content switching vserver.
+If case sensitivity of a content switching virtual server is set to 'ON', the URLs /a/1.html and /A/1.HTML are treated differently and may have different targets (set by content switching policies).
+If case sensitivity is set to 'OFF', the URLs /a/1.html and /A/1.HTML are treated the same, and will be switched to the same target.
 
 ##### `client_timeout`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Client timeout in seconds.\nMaximum value: 31536000
+Client timeout in seconds.
+Maximum value: 31536000
 
 ##### `comment`
 
@@ -325,14 +331,16 @@ Use L2 Parameters to identify a connection
 
 Data type: `Optional[String]`
 
-Use this parameter to specify the listen policy for CS Vserver.\nThe string can be either an existing expression name (configured using add policy expression command) or else it can be an in-line expression with a maximum of 1499 characters.
+Use this parameter to specify the listen policy for CS Vserver.
+The string can be either an existing expression name (configured using add policy expression command) or else it can be an in-line expression with a maximum of 1499 characters.
 
 ##### `listen_priority`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Use this parameter to specify the priority for listen policy of CS Vserver.\nMaximum value: 100
+Use this parameter to specify the priority for listen policy of CS Vserver.
+Maximum value: 100
 
 ##### `mssql_server_version`
 
@@ -342,21 +350,21 @@ The version of the MSSQL server. Valid options: 70, 2000, 2000SP1, 2005, 2008, 2
 
 ##### `mysql_character_set`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
 The character set returned by the mysql vserver.
 
 ##### `mysql_protocol_version`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
 The protocol version returned by the mysql vserver.
 
 ##### `mysql_server_capabilities`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
 The server capabilities returned by the mysql vserver.
@@ -381,16 +389,21 @@ Oracle server version. Valid options: 10G, 11G.
 
 ##### `port`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-A port number for the virtual server.\nMinimum value: 1
+A port number for the virtual server.
+Minimum value: 1
 
 ##### `precedence`
 
 Data type: `Optional[String]`
 
-The precedence on the content switching virtual server between rule-based and URL-based policies. The default precedence is set to RULE.\nIf the precedence is configured as RULE, the incoming request is applied against the content switching policies created with the -rule argument. If none of the rules match, then the URL in the request is applied against the content switching policies created with the -url option.\nFor example, this precedence can be used if certain client attributes (such as a specific type of browser) need to be served different content and all other clients can be served from the content distributed among the servers.\nIf the precedence is configured as URL, the incoming request URL is applied against the content switching policies created with the -url option. If none of the policies match, then the request is applied against the content switching policies created with the -rule option.\nAlso, this precedence can be used if some content (such as images) is the same for all clients, but other content (such as text) is different for different clients. In this case, the images will be served to all clients, but the text will be served to specific clients based on specific attributes, such as Accept-Language. Valid options: RULE, URL.
+The precedence on the content switching virtual server between rule-based and URL-based policies. The default precedence is set to RULE.
+If the precedence is configured as RULE, the incoming request is applied against the content switching policies created with the -rule argument. If none of the rules match, then the URL in the request is applied against the content switching policies created with the -url option.
+For example, this precedence can be used if certain client attributes (such as a specific type of browser) need to be served different content and all other clients can be served from the content distributed among the servers.
+If the precedence is configured as URL, the incoming request URL is applied against the content switching policies created with the -url option. If none of the policies match, then the request is applied against the content switching policies created with the -rule option.
+Also, this precedence can be used if some content (such as images) is the same for all clients, but other content (such as text) is different for different clients. In this case, the images will be served to all clients, but the text will be served to specific clients based on specific attributes, such as Accept-Language. Valid options: RULE, URL.
 
 ##### `push`
 
@@ -402,7 +415,8 @@ Process traffic on bound Push vserver.
 
 Data type: `Optional[String]`
 
-Use this parameter to specify the expression to extract the label in response from server.\nThe string can be either a named expression (configured using add policy expression command) or else it can be an in-line expression with a maximum of 63 characters.
+Use this parameter to specify the expression to extract the label in response from server.
+The string can be either a named expression (configured using add policy expression command) or else it can be an in-line expression with a maximum of 63 characters.
 
 ##### `push_multiple_clients`
 
@@ -418,10 +432,12 @@ The lb vserver of type PUSH/SSL_PUSH to which server pushes the updates received
 
 ##### `range`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-An IP address range.\nMinimum value: 1\nMaximum value: 254
+An IP address range.
+Minimum value: 1
+Maximum value: 254
 
 ##### `redirect_port_rewrite`
 
@@ -457,7 +473,8 @@ The service type of the virtual server. Valid options: HTTP, SSL, TCP, FTP, RTSP
 
 Data type: `Optional[String]`
 
-Action to be performed if spillover is to take effect, but no backup chain to spillover is usable or exists.\nValid options: DROP, ACCEPT, REDIRECT
+Action to be performed if spillover is to take effect, but no backup chain to spillover is usable or exists.
+Valid options: DROP, ACCEPT, REDIRECT
 
 ##### `spillover_method`
 
@@ -473,17 +490,21 @@ The state of the spillover persistence.
 
 ##### `spillover_persistence_timeout`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-The spillover persistency entry timeout.\nMinimum value: 2\nMaximum value: 1440
+The spillover persistency entry timeout.
+Minimum value: 2
+Maximum value: 1440
 
 ##### `spillover_threshold`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-If the spillover method is set to CONNECTION or DYNAMICCONNECTION, this value is treated as the maximum number of connections a virtual server will handle before spillover takes place. If the spillover method is set to BANDWIDTH, this value is treated as the amount of incoming and outgoing traffic (in Kbps) a vserver will handle before spillover takes place.\nMinimum value: 1\nMaximum value: 4294967287
+If the spillover method is set to CONNECTION or DYNAMICCONNECTION, this value is treated as the maximum number of connections a virtual server will handle before spillover takes place. If the spillover method is set to BANDWIDTH, this value is treated as the amount of incoming and outgoing traffic (in Kbps) a vserver will handle before spillover takes place.
+Minimum value: 1
+Maximum value: 4294967287
 
 ##### `state`
 
@@ -505,22 +526,28 @@ The name of the TCP profile.
 
 ##### `traffic_domain`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Integer value that uniquely identifies the traffic domain in which you want to configure the entity. If you do not specify an ID, the entity becomes part of the default traffic domain, which has an ID of 0.\nMinimum value = 0\nMaximum value = 4094
+Integer value that uniquely identifies the traffic domain in which you want to configure the entity. If you do not specify an ID, the entity becomes part of the default traffic domain, which has an ID of 0.
+Minimum value = 0
+Maximum value = 4094
 
 ##### `vip_header_name`
 
 Data type: `Optional[String]`
 
-Name of virtual server IP and port header, for use with the VServer IP Port Insertion parameter.\nMinimum length = 1
+Name of virtual server IP and port header, for use with the VServer IP Port Insertion parameter.
+Minimum length = 1
 
 ##### `virtual_server_ip_port_insertion`
 
 Data type: `Optional[String]`
 
-The virtual IP and port header insertion option for the vserver.\nVIPADDR - Header contains the vserver's IP address and port number without any translation.\nOFF - The virtual IP and port header insertion option is disabled.\nV6TOV4MAPPING - Header contains the mapped IPv4 address that corresponds to the IPv6 address of the vserver and the port number. An IPv6 address can be mapped to a user-specified IPv4 address using the set ns ip6 command.
+The virtual IP and port header insertion option for the vserver.
+VIPADDR - Header contains the vserver's IP address and port number without any translation.
+OFF - The virtual IP and port header insertion option is disabled.
+V6TOV4MAPPING - Header contains the mapped IPv4 address that corresponds to the IPv6 address of the vserver and the port number. An IPv6 address can be mapped to a user-specified IPv4 address using the set ns ip6 command.
 
 #### Parameters
 
@@ -541,8 +568,9 @@ Name of the object.
 
 Data type: `Optional[String]`
 
-Remove the rewrite and responder policy bindings of the virtual server that the catalog does not declare.\n\nIgnored: it
-did not work in puppetlabs-netscaler, and this module has no rewrite or responder policy bindings.
+Remove the rewrite and responder policy bindings of the virtual server that the catalog does not declare.
+
+Ignored: it did not work in puppetlabs-netscaler, and this module has no rewrite or responder policy bindings.
 
 ### <a name="netscaler_csvserver_cspolicy_binding"></a>`netscaler_csvserver_cspolicy_binding`
 
@@ -574,10 +602,12 @@ Label of policy to invoke if the bound policy evaluates to true.
 
 ##### `priority`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-The priority of the policy binding.\nMin = 1\nMax = 2147483647
+The priority of the policy binding.
+Min = 1
+Max = 2147483647
 
 ##### `target_lbvserver`
 
@@ -611,7 +641,8 @@ The following properties are available in the `netscaler_lbmonitor` type.
 
 Data type: `Optional[Variant[String, Integer, Array[Variant[String, Integer]]]]`
 
-List of Acct-Application-Id attribute value pairs (AVPs) for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers. A maximum of eight of these AVPs are supported in a monitoring message.\nMaximum value: 4294967295
+List of Acct-Application-Id attribute value pairs (AVPs) for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers. A maximum of eight of these AVPs are supported in a monitoring message.
+Maximum value: 4294967295
 
 ##### `account_session_id`
 
@@ -621,16 +652,24 @@ Account Session ID to be used in Account Request Packet. Applicable to monitors 
 
 ##### `account_type`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Account Type to be used in Account Request Packet. Applicable to monitors of type RADIUS_ACCOUNTING.\nDefault value: 1\nMaximum value: 15
+Account Type to be used in Account Request Packet. Applicable to monitors of type RADIUS_ACCOUNTING.
+Default value: 1
+Maximum value: 15
 
 ##### `action`
 
 Data type: `Optional[String]`
 
-Action to perform when the response to an inline monitor (a monitor of type HTTP-INLINE) indicates that the service is down. A service monitored by an inline monitor is considered DOWN if the response code is not one of the codes that have been specified for the Response Code parameter.\nAvailable settings function as follows:\n* NONE - Do not take any action. However, the show service command and the show lb monitor command indicate the total number of responses that were checked and the number of consecutive error responses received after the last successful probe.\n* LOG - Log the event in NSLOG or SYSLOG.\n* DOWN - Mark the service as being down, and then do not direct any traffic to the service until the configured down time has expired. Persistent connections to the service are terminated as soon as the service is marked as DOWN. Also, log the event in NSLOG or SYSLOG.\nPossible values: NONE, LOG, DOWN\nDefault value: SM_DOWN
+Action to perform when the response to an inline monitor (a monitor of type HTTP-INLINE) indicates that the service is down. A service monitored by an inline monitor is considered DOWN if the response code is not one of the codes that have been specified for the Response Code parameter.
+Available settings function as follows:
+* NONE - Do not take any action. However, the show service command and the show lb monitor command indicate the total number of responses that were checked and the number of consecutive error responses received after the last successful probe.
+* LOG - Log the event in NSLOG or SYSLOG.
+* DOWN - Mark the service as being down, and then do not direct any traffic to the service until the configured down time has expired. Persistent connections to the service are terminated as soon as the service is marked as DOWN. Also, log the event in NSLOG or SYSLOG.
+Possible values: NONE, LOG, DOWN
+Default value: SM_DOWN
 
 ##### `application_name`
 
@@ -648,7 +687,8 @@ Attribute to evaluate when the LDAP server responds to the query. Success or fai
 
 Data type: `Optional[Variant[String, Integer, Array[Variant[String, Integer]]]]`
 
-List of Auth-Application-Id attribute value pairs (AVPs) for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers. A maximum of eight of these AVPs are supported in a monitoring CER message.\nMaximum value: 4294967295
+List of Auth-Application-Id attribute value pairs (AVPs) for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers. A maximum of eight of these AVPs are supported in a monitoring CER message.
+Maximum value: 4294967295
 
 ##### `base_dn`
 
@@ -700,17 +740,18 @@ IP address of the service to which to send probes. If the parameter is set to 0,
 
 ##### `destination_port`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
 TCP or UDP port to which to send the probe. If the parameter is set to 0, the port number of the service to which the monitor is bound is considered the destination port. For a monitor of type USER, however, the destination port is the port number that is included in the HTTP request sent to the dispatcher. Does not apply to monitors of type PING.
 
 ##### `deviation`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Time value added to the learned average response time in dynamic response time monitoring (DRTM). When a deviation is specified, the appliance learns the average response time of bound services and adds the deviation to the average. The final value is then continually adjusted to accommodate response time variations over time. Specified in milliseconds, seconds, or minutes.\nMaximum value: 20939000
+Time value added to the learned average response time in dynamic response time monitoring (DRTM). When a deviation is specified, the appliance learns the average response time of bound services and adds the deviation to the average. The final value is then continually adjusted to accommodate response time variations over time. Specified in milliseconds, seconds, or minutes.
+Maximum value: 20939000
 
 ##### `dispatcher_ip`
 
@@ -720,7 +761,7 @@ IP address of the dispatcher to which to send the probe.
 
 ##### `dispatcher_port`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
 Port number on which the dispatcher listens for the monitoring probe.
@@ -733,10 +774,13 @@ Domain in which the XenDesktop Desktop Delivery Controller (DDC) servers or Web 
 
 ##### `down_time`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Time duration for which to wait before probing a service that has been marked as DOWN. Expressed in milliseconds, seconds, or minutes.\nDefault value: 30\nMinimum value: 1\nMaximum value: 20939000
+Time duration for which to wait before probing a service that has been marked as DOWN. Expressed in milliseconds, seconds, or minutes.
+Default value: 30
+Minimum value: 1
+Maximum value: 20939000
 
 ##### `ensure`
 
@@ -750,14 +794,16 @@ Default value: `present`
 
 Data type: `Optional[String]`
 
-Default syntax expression that evaluates the database server\\'s response to a MYSQL-ECV or MSSQL-ECV monitoring query. Must produce a Boolean result. The result determines the state of the server. If the expression returns TRUE, the probe succeeds.\nFor example, if you want the appliance to evaluate the error message to determine the state of the server, use the rule MYSQL.RES.ROW(10) .TEXT_ELEM(2).EQ(\"MySQL\").
+Default syntax expression that evaluates the database server's response to a MYSQL-ECV or MSSQL-ECV monitoring query. Must produce a Boolean result. The result determines the state of the server. If the expression returns TRUE, the probe succeeds.
+For example, if you want the appliance to evaluate the error message to determine the state of the server, use the rule MYSQL.RES.ROW(10) .TEXT_ELEM(2).EQ("MySQL").
 
 ##### `failure_retries`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Number of retries that must fail, out of the number specified for the Retries parameter, for a service to be marked as DOWN. For example, if the Retries parameter is set to 10 and the Failure Retries parameter is set to 6, out of the ten probes sent, at least six probes must fail if the service is to be marked as DOWN. The default value of 0 means that all the retries must fail if the service is to be marked as DOWN.\nMaximum value: 32
+Number of retries that must fail, out of the number specified for the Retries parameter, for a service to be marked as DOWN. For example, if the Retries parameter is set to 10 and the Failure Retries parameter is set to 6, out of the ten probes sent, at least six probes must fail if the service is to be marked as DOWN. The default value of 0 means that all the retries must fail if the service is to be marked as DOWN.
+Maximum value: 32
 
 ##### `file_name`
 
@@ -773,7 +819,7 @@ Filter criteria for the LDAP query. Optional.
 
 ##### `firmware_revision`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
 Firmware-Revision value for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers.
@@ -800,20 +846,24 @@ Host-IP-Address value for the Capabilities-Exchange-Request (CER) message to use
 
 Data type: `Optional[String]`
 
-HTTP request to send to the server (for example, \"HEAD /file.html\").
+HTTP request to send to the server (for example, "HEAD /file.html").
 
 ##### `inband_security_id`
 
 Data type: `Optional[String]`
 
-Inband-Security-Id for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers.\nPossible values: NO_INBAND_SECURITY, TLS
+Inband-Security-Id for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers.
+Possible values: NO_INBAND_SECURITY, TLS
 
 ##### `interval`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Time interval between two successive probes. Must be greater than the value of Response Time-out.\nDefault value: 5\nMinimum value: 1\nMaximum value: 20940000
+Time interval between two successive probes. Must be greater than the value of Response Time-out.
+Default value: 5
+Minimum value: 1
+Maximum value: 20940000
 
 ##### `ip_address`
 
@@ -825,7 +875,9 @@ Set of IP addresses expected in the monitoring response from the DNS server, if 
 
 Data type: `Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]`
 
-Send the monitoring probe to the service through an IP tunnel. A destination IP address must be specified.\nPossible values: YES, NO\nDefault value: NO
+Send the monitoring probe to the service through an IP tunnel. A destination IP address must be specified.
+Possible values: YES, NO
+Default value: NO
 
 ##### `kcd_account`
 
@@ -849,14 +901,17 @@ Name of the logon point that is configured for the Citrix Access Gateway Advance
 
 Data type: `Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]`
 
-Calculate the least response times for bound services. If this parameter is not enabled, the appliance does not learn the response times of the bound services. Also used for LRTM load balancing.\nPossible values: ENABLED, DISABLED
+Calculate the least response times for bound services. If this parameter is not enabled, the appliance does not learn the response times of the bound services. Also used for LRTM load balancing.
+Possible values: ENABLED, DISABLED
 
 ##### `max_forwards`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Maximum number of hops that the SIP request used for monitoring can traverse to reach the server. Applicable only to monitors of type SIP-UDP.\nDefault value: 1\nMaximum value: 255
+Maximum number of hops that the SIP request used for monitoring can traverse to reach the server. Applicable only to monitors of type SIP-UDP.
+Default value: 1
+Maximum value: 255
 
 ##### `metric_table`
 
@@ -904,7 +959,9 @@ Product-Name value for the Capabilities-Exchange-Request (CER) message to use fo
 
 Data type: `Optional[String]`
 
-Version of MSSQL server that is to be monitored.\nPossible values: 70, 2000, 2000SP1, 2005, 2008, 2008R2, 2012\nDefault value: TDS_PROT_70
+Version of MSSQL server that is to be monitored.
+Possible values: 70, 2000, 2000SP1, 2005, 2008, 2008R2, 2012
+Default value: TDS_PROT_70
 
 ##### `query`
 
@@ -916,7 +973,8 @@ Domain name to resolve as part of monitoring the DNS service (for example, examp
 
 Data type: `Optional[String]`
 
-Type of DNS record for which to send monitoring queries. Set to Address for querying A records, AAAA for querying AAAA records, and Zone for querying the SOA record.\nPossible values: Address, Zone, AAAA
+Type of DNS record for which to send monitoring queries. Set to Address for querying A records, AAAA for querying AAAA records, and Zone for querying the SOA record.
+Possible values: Address, Zone, AAAA
 
 ##### `receive_string`
 
@@ -926,10 +984,11 @@ String expected from the server for the service to be marked as UP. Applicable t
 
 ##### `resp_timeout_threshold`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Response time threshold, specified as a percentage of the Response Time-out parameter. If the response to a monitor probe has not arrived when the threshold is reached, the appliance generates an SNMP trap called monRespTimeoutAboveThresh. After the response time returns to a value below the threshold, the appliance generates a monRespTimeoutBelowThresh SNMP trap. For the traps to be generated, the \"MONITOR-RTO-THRESHOLD\" alarm must also be enabled.\nMaximum value: 100
+Response time threshold, specified as a percentage of the Response Time-out parameter. If the response to a monitor probe has not arrived when the threshold is reached, the appliance generates an SNMP trap called monRespTimeoutAboveThresh. After the response time returns to a value below the threshold, the appliance generates a monRespTimeoutBelowThresh SNMP trap. For the traps to be generated, the "MONITOR-RTO-THRESHOLD" alarm must also be enabled.
+Maximum value: 100
 
 ##### `response_codes`
 
@@ -939,29 +998,38 @@ Response codes for which to mark the service as UP. For any other response code,
 
 ##### `response_timeout`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Amount of time for which the appliance must wait before it marks a probe as FAILED. Must be less than the value specified for the Interval parameter.\nNote: For UDP-ECV monitors for which a receive string is not configured, response timeout does not apply. For UDP-ECV monitors with no receive string, probe failure is indicated by an ICMP port unreachable error received from the service.\nDefault value: 2\nMinimum value: 1\nMaximum value: 20939000
+Amount of time for which the appliance must wait before it marks a probe as FAILED. Must be less than the value specified for the Interval parameter.
+Note: For UDP-ECV monitors for which a receive string is not configured, response timeout does not apply. For UDP-ECV monitors with no receive string, probe failure is indicated by an ICMP port unreachable error received from the service.
+Default value: 2
+Minimum value: 1
+Maximum value: 20939000
 
 ##### `retries`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Maximum number of probes to send to establish the state of a service for which a monitoring probe failed.\nDefault value: 3\nMinimum value: 1\nMaximum value: 127
+Maximum number of probes to send to establish the state of a service for which a monitoring probe failed.
+Default value: 3
+Minimum value: 1
+Maximum value: 127
 
 ##### `reverse`
 
 Data type: `Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]`
 
-Mark a service as DOWN, instead of UP, when probe criteria are satisfied, and as UP instead of DOWN when probe criteria are not satisfied.\nPossible values: YES, NO\nDefault value: NO
+Mark a service as DOWN, instead of UP, when probe criteria are satisfied, and as UP instead of DOWN when probe criteria are not satisfied.
+Possible values: YES, NO
+Default value: NO
 
 ##### `rtsp_request`
 
 Data type: `Optional[String]`
 
-RTSP request to send to the server (for example, \"OPTIONS *\").
+RTSP request to send to the server (for example, "OPTIONS *").
 
 ##### `script_arguments`
 
@@ -979,7 +1047,9 @@ Path and name of the script to execute. The script must be available on the NetS
 
 Data type: `Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]`
 
-Use a secure SSL connection when monitoring a service. Applicable only to TCP based monitors. The secure option cannot be used with a CITRIX-AG monitor, because a CITRIX-AG monitor uses a secure connection by default.\nPossible values: YES, NO\nDefault value: NO
+Use a secure SSL connection when monitoring a service. Applicable only to TCP based monitors. The secure option cannot be used with a CITRIX-AG monitor, because a CITRIX-AG monitor uses a secure connection by default.
+Possible values: YES, NO
+Default value: NO
 
 ##### `send_string`
 
@@ -997,7 +1067,8 @@ Name of the service identifier that is used to connect to the Oracle database du
 
 Data type: `Optional[String]`
 
-SIP method to use for the query. Applicable only to monitors of type SIP-UDP.\nPossible values: OPTIONS, INVITE, REGISTER
+SIP method to use for the query. Applicable only to monitors of type SIP-UDP.
+Possible values: OPTIONS, INVITE, REGISTER
 
 ##### `sip_reg_uri`
 
@@ -1019,10 +1090,11 @@ URL of the logon page. For monitors of type CITRIX-WEB-INTERFACE, to monitor a d
 
 ##### `snmp_alert_retries`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Number of consecutive probe failures after which the appliance generates an SNMP trap called monProbeFailed.\nMaximum value: 32
+Number of consecutive probe failures after which the appliance generates an SNMP trap called monProbeFailed.
+Maximum value: 32
 
 ##### `snmp_community`
 
@@ -1046,7 +1118,8 @@ Threshold for SNMP monitors.
 
 Data type: `Optional[String]`
 
-SNMP version to be used for SNMP monitors.\nPossible values: V1, V2
+SNMP version to be used for SNMP monitors.
+Possible values: V1, V2
 
 ##### `sql_query`
 
@@ -1064,7 +1137,8 @@ State of the monitor. The DISABLED setting disables not only the monitor being c
 
 Data type: `Optional[String]`
 
-Store the database list populated with the responses to monitor probes. Used in database specific load balancing if MSSQL-ECV/MYSQL-ECV monitor is configured.\nPossible values: ENABLED, DISABLED
+Store the database list populated with the responses to monitor probes. Used in database specific load balancing if MSSQL-ECV/MYSQL-ECV monitor is configured.
+Possible values: ENABLED, DISABLED
 
 ##### `store_name`
 
@@ -1076,45 +1150,58 @@ Store Name. For monitors of type STOREFRONT, STORENAME is an optional argument d
 
 Data type: `Optional[String]`
 
-Enable/Disable probing for Account Service. Applicable only to Store Front monitors. For multi-tenancy configuration users my skip account service\nPossible values: YES, NO\nDefault value: YES
+Enable/Disable probing for Account Service. Applicable only to Store Front monitors. For multi-tenancy configuration users my skip account service
+Possible values: YES, NO
+Default value: YES
 
 ##### `success_retries`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Number of consecutive successful probes required to transition a service's state from DOWN to UP.\nDefault value: 1\nMinimum value: 1\nMaximum value: 32
+Number of consecutive successful probes required to transition a service's state from DOWN to UP.
+Default value: 1
+Minimum value: 1
+Maximum value: 32
 
 ##### `supported_vendor_ids`
 
 Data type: `Optional[Variant[String, Integer, Array[Variant[String, Integer]]]]`
 
-List of Supported-Vendor-Id attribute value pairs (AVPs) for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers. A maximum eight of these AVPs are supported in a monitoring message.\nMinimum value: 1\nMaximum value: 4294967295
+List of Supported-Vendor-Id attribute value pairs (AVPs) for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers. A maximum eight of these AVPs are supported in a monitoring message.
+Minimum value: 1
+Maximum value: 4294967295
 
 ##### `tos`
 
 Data type: `Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]`
 
-Probe the service by encoding the destination IP address in the IP TOS (6) bits.\nPossible values: YES, NO
+Probe the service by encoding the destination IP address in the IP TOS (6) bits.
+Possible values: YES, NO
 
 ##### `tos_id`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-The TOS ID of the specified destination IP. Applicable only when the TOS parameter is set.\nMinimum value: 1\nMaximum value: 63
+The TOS ID of the specified destination IP. Applicable only when the TOS parameter is set.
+Minimum value: 1
+Maximum value: 63
 
 ##### `transparent`
 
 Data type: `Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]`
 
-The monitor is bound to a transparent device such as a firewall or router. The state of a transparent device depends on the responsiveness of the services behind it. If a transparent device is being monitored, a destination IP address must be specified. The probe is sent to the specified IP address by using the MAC address of the transparent device.\nPossible values: YES, NO\nDefault value: NO
+The monitor is bound to a transparent device such as a firewall or router. The state of a transparent device depends on the responsiveness of the services behind it. If a transparent device is being monitored, a destination IP address must be specified. The probe is sent to the specified IP address by using the MAC address of the transparent device.
+Possible values: YES, NO
+Default value: NO
 
 ##### `type`
 
 Data type: `Optional[String]`
 
-Type of monitor that you want to create.\nPossible values: PING, TCP, HTTP, TCP-ECV, HTTP-ECV, UDP-ECV, DNS, FTP, LDNS-PING, LDNS-TCP, LDNS-DNS, RADIUS, USER, HTTP-INLINE, SIP-UDP, LOAD, FTP-EXTENDED, SMTP, SNMP, NNTP, MYSQL, MYSQL-ECV, MSSQL-ECV, ORACLE-ECV, LDAP, POP3, CITRIX-XML-SERVICE, CITRIX-WEB-INTERFACE, DNS-TCP, RTSP, ARP, CITRIX-AG, CITRIX-AAC-LOGINPAGE, CITRIX-AAC-LAS, CITRIX-XD-DDC, ND6, CITRIX-WI-EXTENDED, DIAMETER, RADIUS_ACCOUNTING, STOREFRONT, APPC, CITRIX-XNC-ECV, CITRIX-XDM
+Type of monitor that you want to create.
+Possible values: PING, TCP, HTTP, TCP-ECV, HTTP-ECV, UDP-ECV, DNS, FTP, LDNS-PING, LDNS-TCP, LDNS-DNS, RADIUS, USER, HTTP-INLINE, SIP-UDP, LOAD, FTP-EXTENDED, SMTP, SNMP, NNTP, MYSQL, MYSQL-ECV, MSSQL-ECV, ORACLE-ECV, LDAP, POP3, CITRIX-XML-SERVICE, CITRIX-WEB-INTERFACE, DNS-TCP, RTSP, ARP, CITRIX-AG, CITRIX-AAC-LOGINPAGE, CITRIX-AAC-LAS, CITRIX-XD-DDC, ND6, CITRIX-WI-EXTENDED, DIAMETER, RADIUS_ACCOUNTING, STOREFRONT, APPC, CITRIX-XNC-ECV, CITRIX-XDM
 
 ##### `user_name`
 
@@ -1126,21 +1213,24 @@ User name with which to probe the RADIUS, NNTP, FTP, FTP-EXTENDED, MYSQL, MSSQL,
 
 Data type: `Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]`
 
-Validate the credentials of the Xen Desktop DDC server user. Applicable to monitors of type CITRIX-XD-DDC.\nPossible values: YES, NO\nDefault value: NO
+Validate the credentials of the Xen Desktop DDC server user. Applicable to monitors of type CITRIX-XD-DDC.
+Possible values: YES, NO
+Default value: NO
 
 ##### `vendor_id`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
 Vendor-Id value for the Capabilities-Exchange-Request (CER) message to use for monitoring Diameter servers.
 
 ##### `vendor_specific_vendor_id`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Vendor-Id to use in the Vendor-Specific-Application-Id grouped attribute-value pair (AVP) in the monitoring CER message. To specify Auth-Application-Id or Acct-Application-Id in Vendor-Specific-Application-Id, use vendorSpecificAuthApplicationIds or vendorSpecificAcctApplicationIds, respectively. Only one Vendor-Id is supported for all the Vendor-Specific-Application-Id AVPs in a CER monitoring message.\nMinimum value: 1
+Vendor-Id to use in the Vendor-Specific-Application-Id grouped attribute-value pair (AVP) in the monitoring CER message. To specify Auth-Application-Id or Acct-Application-Id in Vendor-Specific-Application-Id, use vendorSpecificAuthApplicationIds or vendorSpecificAcctApplicationIds, respectively. Only one Vendor-Id is supported for all the Vendor-Specific-Application-Id AVPs in a CER monitoring message.
+Minimum value: 1
 
 #### Parameters
 
@@ -1165,21 +1255,27 @@ Data type: `Optional[Variant[String, Sensitive[String]]]`
 
 Password that is required for logging on to the RADIUS, NNTP, FTP, FTP-EXTENDED, MYSQL, MSSQL, POP3, CITRIX-AG,
 CITRIX-XD-DDC, CITRIX-WI-EXTENDED, CITRIX-XNC-ECV or CITRIX-XDM server. Used in conjunction with the user name specified
-for the User Name parameter.\n\nWrite-only: sent to NITRO but never compared, NITRO does not return it.
+for the User Name parameter.
+
+Write-only: sent to NITRO but never compared, NITRO does not return it.
 
 ##### <a name="-netscaler_lbmonitor--radius_key"></a>`radius_key`
 
 Data type: `Optional[Variant[String, Sensitive[String]]]`
 
 Authentication key (shared secret text string) for RADIUS clients and servers to exchange. Applicable to monitors of
-type RADIUS and RADIUS_ACCOUNTING.\n\nWrite-only: sent to NITRO but never compared, NITRO does not return it.
+type RADIUS and RADIUS_ACCOUNTING.
+
+Write-only: sent to NITRO but never compared, NITRO does not return it.
 
 ##### <a name="-netscaler_lbmonitor--secondary_password"></a>`secondary_password`
 
 Data type: `Optional[Variant[String, Sensitive[String]]]`
 
 Secondary password that users might have to provide to log on to the Access Gateway server. Applicable to CITRIX-AG
-monitors.\n\nWrite-only: sent to NITRO but never compared, NITRO does not return it.
+monitors.
+
+Write-only: sent to NITRO but never compared, NITRO does not return it.
 
 ### <a name="netscaler_lbvserver"></a>`netscaler_lbvserver`
 
@@ -1227,10 +1323,12 @@ Name of an authentication virtual server with which to authenticate users.
 
 ##### `backup_persistence_timeout`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Time period for which backup persistence is in effect.\nMinimum value: 2\nMaximum value: 1440
+Time period for which backup persistence is in effect.
+Minimum value: 2
+Maximum value: 1440
 
 ##### `backup_virtual_server`
 
@@ -1252,10 +1350,11 @@ Route cacheable requests to a cache redirection virtual server. The load balanci
 
 ##### `client_timeout`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Idle time, in seconds, after which a client connection is terminated.\nMaximum value: 31536000
+Idle time, in seconds, after which a client connection is terminated.
+Maximum value: 31536000
 
 ##### `comment`
 
@@ -1267,7 +1366,10 @@ Any comments that you might want to associate with the virtual server.
 
 Data type: `Optional[String]`
 
-Mode in which the connection failover feature must operate for the virtual server. After a failover, established TCP connections and UDP packet flows are kept active and resumed on the secondary appliance. Clients remain connected to the same servers. Available settings function as follows:\n* STATEFUL - The primary appliance shares state information with the secondary appliance, in real time, resulting in some runtime processing overhead.\n* STATELESS - State information is not shared, and the new primary appliance tries to re-create the packet flow on the basis of the information contained in the packets it receives.\n* DISABLED - Connection failover does not occur.
+Mode in which the connection failover feature must operate for the virtual server. After a failover, established TCP connections and UDP packet flows are kept active and resumed on the secondary appliance. Clients remain connected to the same servers. Available settings function as follows:
+* STATEFUL - The primary appliance shares state information with the secondary appliance, in real time, resulting in some runtime processing overhead.
+* STATELESS - State information is not shared, and the new primary appliance tries to re-create the packet flow on the basis of the information contained in the packets it receives.
+* DISABLED - Connection failover does not occur.
 
 ##### `cookie_name`
 
@@ -1277,17 +1379,20 @@ Use this parameter to specify the cookie name for COOKIE peristence type. It spe
 
 ##### `data_length`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Length of the token to be extracted from the data segment of an incoming packet, for use in the token method of load balancing. The length of the token, specified in bytes, must not be greater than 24 KB. Applicable to virtual servers of type TCP.\nMinimum value: 1\nMaximum value: 100
+Length of the token to be extracted from the data segment of an incoming packet, for use in the token method of load balancing. The length of the token, specified in bytes, must not be greater than 24 KB. Applicable to virtual servers of type TCP.
+Minimum value: 1
+Maximum value: 100
 
 ##### `data_offset`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Offset to be considered when extracting a token from the TCP payload. Applicable to virtual servers, of type TCP, using the token method of load balancing. Must be within the first 24 KB of the TCP payload.\nMaximum value: 25400
+Offset to be considered when extracting a token from the TCP payload. Applicable to virtual servers, of type TCP, using the token method of load balancing. Must be within the first 24 KB of the TCP payload.
+Maximum value: 25400
 
 ##### `database_specific_lb`
 
@@ -1329,10 +1434,12 @@ Default value: `present`
 
 ##### `health_threshold`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Threshold in percent of active services below which vserver state is made down. If this threshold is 0, vserver state will be up even if one bound service is up.\nMinimum value: 0\nMaximum value: 100
+Threshold in percent of active services below which vserver state is made down. If this threshold is 0, vserver state will be up even if one bound service is up.
+Minimum value: 0
+Maximum value: 100
 
 ##### `http_profile_name`
 
@@ -1344,7 +1451,11 @@ Name of the HTTP profile whose settings are to be applied to the virtual server.
 
 Data type: `Optional[String]`
 
-How the NetScaler appliance responds to ping requests received for an IP address that is common to one or more virtual servers. Available settings function as follows:\n* If set to PASSIVE on all the virtual servers that share the IP address, the appliance always responds to the ping requests.\n* If set to ACTIVE on all the virtual servers that share the IP address, the appliance responds to the ping requests if at least one of the virtual servers is UP. Otherwise, the appliance does not respond.\n* If set to ACTIVE on some virtual servers and PASSIVE on the others, the appliance responds if at least one virtual server with the ACTIVE setting is UP. Otherwise, the appliance does not respond.\nNote: This parameter is available at the virtual server level. A similar parameter, ICMP Response, is available at the IP address level, for IPv4 addresses of type VIP. To set that parameter, use the add ip command in the CLI or the Create IP dialog box in the GUI.
+How the NetScaler appliance responds to ping requests received for an IP address that is common to one or more virtual servers. Available settings function as follows:
+* If set to PASSIVE on all the virtual servers that share the IP address, the appliance always responds to the ping requests.
+* If set to ACTIVE on all the virtual servers that share the IP address, the appliance responds to the ping requests if at least one of the virtual servers is UP. Otherwise, the appliance does not respond.
+* If set to ACTIVE on some virtual servers and PASSIVE on the others, the appliance responds if at least one virtual server with the ACTIVE setting is UP. Otherwise, the appliance does not respond.
+Note: This parameter is available at the virtual server level. A similar parameter, ICMP Response, is available at the IP address level, for IPv4 addresses of type VIP. To set that parameter, use the add ip command in the CLI or the Create IP dialog box in the GUI.
 
 ##### `ip_address`
 
@@ -1362,7 +1473,9 @@ IP mask, in dotted decimal notation, for the IP Pattern parameter. Can have lead
 
 Data type: `Optional[String]`
 
-IP address pattern, in dotted decimal notation, for identifying packets to be accepted by the virtual server. The IP Mask parameter specifies which part of the destination IP address is matched against the pattern. Mutually exclusive with the IP Address parameter.\nFor example, if the IP pattern assigned to the virtual server is 198.51.100.0 and the IP mask is 255.255.240.0 (a forward mask), the first 20 bits in the destination IP addresses are matched with the first 20 bits in the pattern. The virtual server accepts requests with IP addresses that range from 198.51.96.1 to 198.51.111.254. You can also use a pattern such as 0.0.2.2 and a mask such as 0.0.255.255 (a reverse mask).\nIf a destination IP address matches more than one IP pattern, the pattern with the longest match is selected, and the associated virtual server processes the request. For example, if virtual servers vs1 and vs2 have the same IP pattern, 0.0.100.128, but different IP masks of 0.0.255.255 and 0.0.224.255, a destination IP address of 198.51.100.128 has the longest match with the IP pattern of vs1. If a destination IP address matches two or more virtual servers to the same extent, the request is processed by the virtual server whose port number matches the port number in the request.
+IP address pattern, in dotted decimal notation, for identifying packets to be accepted by the virtual server. The IP Mask parameter specifies which part of the destination IP address is matched against the pattern. Mutually exclusive with the IP Address parameter.
+For example, if the IP pattern assigned to the virtual server is 198.51.100.0 and the IP mask is 255.255.240.0 (a forward mask), the first 20 bits in the destination IP addresses are matched with the first 20 bits in the pattern. The virtual server accepts requests with IP addresses that range from 198.51.96.1 to 198.51.111.254. You can also use a pattern such as 0.0.2.2 and a mask such as 0.0.255.255 (a reverse mask).
+If a destination IP address matches more than one IP pattern, the pattern with the longest match is selected, and the associated virtual server processes the request. For example, if virtual servers vs1 and vs2 have the same IP pattern, 0.0.100.128, but different IP masks of 0.0.255.255 and 0.0.224.255, a destination IP address of 198.51.100.128 has the longest match with the IP pattern of vs1. If a destination IP address matches two or more virtual servers to the same extent, the request is processed by the virtual server whose port number matches the port number in the request.
 
 ##### `layer2_parameters`
 
@@ -1374,27 +1487,48 @@ Use Layer 2 parameters (channel number, MAC address, and VLAN ID) in addition to
 
 Data type: `Optional[String]`
 
-Load balancing method. The available settings function as follows:\n* ROUNDROBIN - Distribute requests in rotation, regardless of the load. Weights can be assigned to services to enforce weighted round robin distribution.\n* LEASTCONNECTION (default) - Select the service with the fewest connections.\n* LEASTRESPONSETIME - Select the service with the lowest average response time.\n* LEASTBANDWIDTH - Select the service currently handling the least traffic.\n* LEASTPACKETS - Select the service currently serving the lowest number of packets per second.\n* CUSTOMLOAD - Base service selection on the SNMP metrics obtained by custom load monitors.\n* LRTM - Select the service with the lowest response time. Response times are learned through monitoring probes. This method also takes the number of active connections into account.\nAlso available are a number of hashing methods, in which the appliance extracts a predetermined portion of the request, creates a hash of the portion, and then checks whether any previous requests had the same hash value. If it finds a match, it forwards the request to the service that served those previous requests. Following are the hashing methods:\n* URLHASH - Create a hash of the request URL (or part of the URL).\n* DOMAINHASH - Create a hash of the domain name in the request (or part of the domain name). The domain name is taken from either the URL or the Host header. If the domain name appears in both locations, the URL is preferred. If the request does not contain a domain name, the load balancing method defaults to LEASTCONNECTION.\n* DESTINATIONIPHASH - Create a hash of the destination IP address in the IP header.\n* SOURCEIPHASH - Create a hash of the source IP address in the IP header.\n* TOKEN - Extract a token from the request, create a hash of the token, and then select the service to which any previous requests with the same token hash value were sent.\n* SRCIPDESTIPHASH - Create a hash of the string obtained by concatenating the source IP address and destination IP address in the IP header.\n* SRCIPSRCPORTHASH - Create a hash of the source IP address and source port in the IP header.\n* CALLIDHASH - Create a hash of the SIP Call-ID header.
+Load balancing method. The available settings function as follows:
+* ROUNDROBIN - Distribute requests in rotation, regardless of the load. Weights can be assigned to services to enforce weighted round robin distribution.
+* LEASTCONNECTION (default) - Select the service with the fewest connections.
+* LEASTRESPONSETIME - Select the service with the lowest average response time.
+* LEASTBANDWIDTH - Select the service currently handling the least traffic.
+* LEASTPACKETS - Select the service currently serving the lowest number of packets per second.
+* CUSTOMLOAD - Base service selection on the SNMP metrics obtained by custom load monitors.
+* LRTM - Select the service with the lowest response time. Response times are learned through monitoring probes. This method also takes the number of active connections into account.
+Also available are a number of hashing methods, in which the appliance extracts a predetermined portion of the request, creates a hash of the portion, and then checks whether any previous requests had the same hash value. If it finds a match, it forwards the request to the service that served those previous requests. Following are the hashing methods:
+* URLHASH - Create a hash of the request URL (or part of the URL).
+* DOMAINHASH - Create a hash of the domain name in the request (or part of the domain name). The domain name is taken from either the URL or the Host header. If the domain name appears in both locations, the URL is preferred. If the request does not contain a domain name, the load balancing method defaults to LEASTCONNECTION.
+* DESTINATIONIPHASH - Create a hash of the destination IP address in the IP header.
+* SOURCEIPHASH - Create a hash of the source IP address in the IP header.
+* TOKEN - Extract a token from the request, create a hash of the token, and then select the service to which any previous requests with the same token hash value were sent.
+* SRCIPDESTIPHASH - Create a hash of the string obtained by concatenating the source IP address and destination IP address in the IP header.
+* SRCIPSRCPORTHASH - Create a hash of the source IP address and source port in the IP header.
+* CALLIDHASH - Create a hash of the SIP Call-ID header.
 
 ##### `lb_method_hash_length`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Number of bytes to consider for the hash value used in the URLHASH and DOMAINHASH load balancing methods.\nMinimum value = 1\nMaximum value = 4096
+Number of bytes to consider for the hash value used in the URLHASH and DOMAINHASH load balancing methods.
+Minimum value = 1
+Maximum value = 4096
 
 ##### `lb_method_ipv6_mask_length`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Number of bits to consider in an IPv6 destination or source IP address, for creating the hash that is required by the DESTINATIONIPHASH and SOURCEIPHASH load balancing methods.\nMinimum value = 1\nMaximum value = 128
+Number of bits to consider in an IPv6 destination or source IP address, for creating the hash that is required by the DESTINATIONIPHASH and SOURCEIPHASH load balancing methods.
+Minimum value = 1
+Maximum value = 128
 
 ##### `lb_method_netmask`
 
 Data type: `Optional[String]`
 
-IPv4 subnet mask to apply to the destination IP address or source IP address when the load balancing method is DESTINATIONIPHASH or SOURCEIPHASH.\nMinimum length = 1
+IPv4 subnet mask to apply to the destination IP address or source IP address when the load balancing method is DESTINATIONIPHASH or SOURCEIPHASH.
+Minimum length = 1
 
 ##### `listen_policy`
 
@@ -1404,10 +1538,11 @@ Default syntax expression identifying traffic accepted by the virtual server. Ca
 
 ##### `listen_priority`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Integer specifying the priority of the listen policy. A higher number specifies a lower priority. If a request matches the listen policies of more than one virtual server the virtual server whose listen policy has the highest priority (the lowest priority number) accepts the request.\nMaximum value: 101
+Integer specifying the priority of the listen policy. A higher number specifies a lower priority. If a request matches the listen policies of more than one virtual server the virtual server whose listen policy has the highest priority (the lowest priority number) accepts the request.
+Maximum value: 101
 
 ##### `macmode_retain_vlan`
 
@@ -1417,17 +1552,19 @@ This option is used to retain vlan information of incoming packet when macmode i
 
 ##### `max_autoscale_members`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Maximum number of members expected to be present when vserver is used in Autoscale.\nMaximum value: 5000
+Maximum number of members expected to be present when vserver is used in Autoscale.
+Maximum value: 5000
 
 ##### `min_autoscale_members`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Minimum number of members expected to be present when vserver is used in Autoscale.\nMaximum value: 5000
+Minimum number of members expected to be present when vserver is used in Autoscale.
+Maximum value: 5000
 
 ##### `mssql_server_version`
 
@@ -1437,21 +1574,21 @@ For a load balancing virtual server of type MSSQL, the Microsoft SQL Server vers
 
 ##### `mysql_character_set`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
 Character set that the virtual server advertises to clients.
 
 ##### `mysql_protocol_version`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
 MySQL protocol version that the virtual server advertises to clients.
 
 ##### `mysql_server_capabilities`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
 Server capabilities that the virtual server advertises to clients.
@@ -1470,14 +1607,15 @@ Name of the network profile to associate with the virtual server. If you set thi
 
 ##### `new_service_request_increment_interval`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Interval, in seconds, between successive increments in the load on a new service or a service whose state has just changed from DOWN to UP. A value of 0 (zero) specifies manual slow start.\nMaximum value: 3600
+Interval, in seconds, between successive increments in the load on a new service or a service whose state has just changed from DOWN to UP. A value of 0 (zero) specifies manual slow start.
+Maximum value: 3600
 
 ##### `new_service_request_rate`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
 Number of requests, or percentage of the load on existing services, by which to increase the load on a new service at each interval in slow-start mode. A non-zero value indicates that slow-start is applicable. A zero value indicates that the global RR startup parameter is applied. Changing the value to zero will cause services currently in slow start to take the full traffic as determined by the LB method. Subsequently, any new services added will use the global RR factor.
@@ -1486,7 +1624,8 @@ Number of requests, or percentage of the load on existing services, by which to 
 
 Data type: `Optional[String]`
 
-Units in which to increment load at each interval in slow-start mode.\nPossible values = PER_SECOND, PERCENT
+Units in which to increment load at each interval in slow-start mode.
+Possible values = PER_SECOND, PERCENT
 
 ##### `oracle_server_version`
 
@@ -1498,7 +1637,11 @@ Oracle server version. Valid options: 10G, 11G.
 
 Data type: `Optional[Variant[String, Integer, Array[Variant[String, Integer]]]]`
 
-Persist AVP number for Diameter Persistency.\nIn case this AVP is not defined in Base RFC 3588 and it is nested inside a Grouped AVP,\ndefine a sequence of AVP numbers (max 3) in order of parent to child. So say persist AVP number X\nis nested inside AVP Y which is nested in Z, then define the list as Z Y X\nMinimum value: 1
+Persist AVP number for Diameter Persistency.
+In case this AVP is not defined in Base RFC 3588 and it is nested inside a Grouped AVP,
+define a sequence of AVP numbers (max 3) in order of parent to child. So say persist AVP number X
+is nested inside AVP Y which is nested in Z, then define the list as Z Y X
+Minimum value: 1
 
 ##### `persistence_backup`
 
@@ -1514,27 +1657,40 @@ Persistence mask for IP based persistence types, for IPv4 virtual servers.
 
 ##### `persistence_ipv6_mask_length`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Persistence mask for IP based persistence types, for IPv6 virtual servers.\nMinimum value: 1\nMaximum value: 128
+Persistence mask for IP based persistence types, for IPv6 virtual servers.
+Minimum value: 1
+Maximum value: 128
 
 ##### `persistence_timeout`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Time period for which a persistence session is in effect.\nMaximum value: 1440
+Time period for which a persistence session is in effect.
+Maximum value: 1440
 
 ##### `persistence_type`
 
 Data type: `Optional[String]`
 
-Type of persistence for the virtual server. Available settings function as follows:\n* SOURCEIP - Connections from the same client IP address belong to the same persistence session.\n* COOKIEINSERT - Connections that have the same HTTP Cookie, inserted by a Set-Cookie directive from a server, belong to the same persistence session.\n* SSLSESSION - Connections that have the same SSL Session ID belong to the same persistence session.\n* CUSTOMSERVERID - Connections with the same server ID form part of the same session. For this persistence type, set the Server ID (CustomServerID) parameter for each service and configure the Rule parameter to identify the server ID in a request.\n* RULE - All connections that match a user defined rule belong to the same persistence session.\n* URLPASSIVE - Requests that have the same server ID in the URL query belong to the same persistence session. The server ID is the hexadecimal representation of the IP address and port of the service to which the request must be forwarded. This persistence type requires a rule to identify the server ID in the request.\n* DESTIP - Connections to the same destination IP address belong to the same persistence session.\n* SRCIPDESTIP - Connections that have the same source IP address and destination IP address belong to the same persistence session.\n* CALLID - Connections that have the same CALL-ID SIP header belong to the same persistence session.\n* RTSPSID - Connections that have the same RTSP Session ID belong to the same persistence session.
+Type of persistence for the virtual server. Available settings function as follows:
+* SOURCEIP - Connections from the same client IP address belong to the same persistence session.
+* COOKIEINSERT - Connections that have the same HTTP Cookie, inserted by a Set-Cookie directive from a server, belong to the same persistence session.
+* SSLSESSION - Connections that have the same SSL Session ID belong to the same persistence session.
+* CUSTOMSERVERID - Connections with the same server ID form part of the same session. For this persistence type, set the Server ID (CustomServerID) parameter for each service and configure the Rule parameter to identify the server ID in a request.
+* RULE - All connections that match a user defined rule belong to the same persistence session.
+* URLPASSIVE - Requests that have the same server ID in the URL query belong to the same persistence session. The server ID is the hexadecimal representation of the IP address and port of the service to which the request must be forwarded. This persistence type requires a rule to identify the server ID in the request.
+* DESTIP - Connections to the same destination IP address belong to the same persistence session.
+* SRCIPDESTIP - Connections that have the same source IP address and destination IP address belong to the same persistence session.
+* CALLID - Connections that have the same CALL-ID SIP header belong to the same persistence session.
+* RTSPSID - Connections that have the same RTSP Session ID belong to the same persistence session.
 
 ##### `port`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
 Port number for the virtual server.
@@ -1571,10 +1727,16 @@ Name of the load balancing virtual server, of type PUSH or SSL_PUSH, to which th
 
 ##### `range`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Number of IP addresses that the appliance must generate and assign to the virtual server. The virtual server then functions as a network virtual server, accepting traffic on any of the generated IP addresses. The IP addresses are generated automatically, as follows:\n* For a range of n, the last octet of the address specified by the IP Address parameter increments n-1 times.\n* If the last octet exceeds 255, it rolls over to 0 and the third octet increments by 1.\nNote: The Range parameter assigns multiple IP addresses to one virtual server. To generate an array of virtual servers, each of which owns only one IP address, use brackets in the IP Address and Name parameters to specify the range. For example:\nadd lb vserver my_vserver[1-3] HTTP 192.0.2.[1-3] 80\nMinimum value: 1\nMaximum value: 254
+Number of IP addresses that the appliance must generate and assign to the virtual server. The virtual server then functions as a network virtual server, accepting traffic on any of the generated IP addresses. The IP addresses are generated automatically, as follows:
+* For a range of n, the last octet of the address specified by the IP Address parameter increments n-1 times.
+* If the last octet exceeds 255, it rolls over to 0 and the third octet increments by 1.
+Note: The Range parameter assigns multiple IP addresses to one virtual server. To generate an array of virtual servers, each of which owns only one IP address, use brackets in the IP Address and Name parameters to specify the range. For example:
+add lb vserver my_vserver[1-3] HTTP 192.0.2.[1-3] 80
+Minimum value: 1
+Maximum value: 254
 
 ##### `recursion_available`
 
@@ -1592,25 +1754,36 @@ Rewrite the port and change the protocol to ensure successful HTTP redirects fro
 
 Data type: `Optional[String]`
 
-URL to which to redirect traffic if the virtual server becomes unavailable.\nWARNING! Make sure that the domain in the URL does not match the domain specified for a content switching policy. If it does, requests are continuously redirected to the unavailable virtual server.
+URL to which to redirect traffic if the virtual server becomes unavailable.
+WARNING! Make sure that the domain in the URL does not match the domain specified for a content switching policy. If it does, requests are continuously redirected to the unavailable virtual server.
 
 ##### `redirection_mode`
 
 Data type: `Optional[String]`
 
-Redirection mode for load balancing. Available settings function as follows:\n* IP - Before forwarding a request to a server, change the destination IP address to the server's IP address.\n* MAC - Before forwarding a request to a server, change the destination MAC address to the server's MAC address. The destination IP address is not changed. MAC-based redirection mode is used mostly in firewall load balancing deployments.\n* IPTUNNEL - Perform IP-in-IP encapsulation for client IP packets. In the outer IP headers, set the destination IP address to the IP address of the server and the source IP address to the subnet IP (SNIP). The client IP packets are not modified. Applicable to both IPv4 and IPv6 packets.\n* TOS - Encode the virtual server's TOS ID in the TOS field of the IP header.\nYou can use either the IPTUNNEL or the TOS option to implement Direct Server Return (DSR).
+Redirection mode for load balancing. Available settings function as follows:
+* IP - Before forwarding a request to a server, change the destination IP address to the server's IP address.
+* MAC - Before forwarding a request to a server, change the destination MAC address to the server's MAC address. The destination IP address is not changed. MAC-based redirection mode is used mostly in firewall load balancing deployments.
+* IPTUNNEL - Perform IP-in-IP encapsulation for client IP packets. In the outer IP headers, set the destination IP address to the IP address of the server and the source IP address to the subnet IP (SNIP). The client IP packets are not modified. Applicable to both IPv4 and IPv6 packets.
+* TOS - Encode the virtual server's TOS ID in the TOS field of the IP header.
+You can use either the IPTUNNEL or the TOS option to implement Direct Server Return (DSR).
 
 ##### `response_rule`
 
 Data type: `Optional[String]`
 
-Default syntax expression specifying which part of a server's response to use for creating rule based persistence sessions (persistence type RULE). Can be either an expression or the name of a named expression.\nExample:\nHTTP.RES.HEADER(\\\"setcookie\\\").VALUE(0).TYPECAST_NVLIST_T('=',';').VALUE(\\\"server1\\\").
+Default syntax expression specifying which part of a server's response to use for creating rule based persistence sessions (persistence type RULE). Can be either an expression or the name of a named expression.
+Example:
+HTTP.RES.HEADER(\"setcookie\").VALUE(0).TYPECAST_NVLIST_T('=',';').VALUE(\"server1\").
 
 ##### `rhi_state`
 
 Data type: `Optional[String]`
 
-Route Health Injection (RHI) functionality of the NetSaler appliance for advertising the route of the VIP address associated with the virtual server. When Vserver RHI Level (RHI) parameter is set to VSVR_CNTRLD, the following are different RHI behaviors for the VIP address on the basis of RHIstate (RHI STATE) settings on the virtual servers associated with the VIP address:\n* If you set RHI STATE to PASSIVE on all virtual servers, the NetScaler ADC always advertises the route for the VIP address.\n* If you set RHI STATE to ACTIVE on all virtual servers, the NetScaler ADC advertises the route for the VIP address if at least one of the associated virtual servers is in UP state.\n* If you set RHI STATE to ACTIVE on some and PASSIVE on others, the NetScaler ADC advertises the route for the VIP address if at least one of the associated virtual servers, whose RHI STATE set to ACTIVE, is in UP state.
+Route Health Injection (RHI) functionality of the NetSaler appliance for advertising the route of the VIP address associated with the virtual server. When Vserver RHI Level (RHI) parameter is set to VSVR_CNTRLD, the following are different RHI behaviors for the VIP address on the basis of RHIstate (RHI STATE) settings on the virtual servers associated with the VIP address:
+* If you set RHI STATE to PASSIVE on all virtual servers, the NetScaler ADC always advertises the route for the VIP address.
+* If you set RHI STATE to ACTIVE on all virtual servers, the NetScaler ADC advertises the route for the VIP address if at least one of the associated virtual servers is in UP state.
+* If you set RHI STATE to ACTIVE on some and PASSIVE on others, the NetScaler ADC advertises the route for the VIP address if at least one of the associated virtual servers, whose RHI STATE set to ACTIVE, is in UP state.
 
 ##### `rtsp_natting`
 
@@ -1622,7 +1795,13 @@ Use network address translation (NAT) for RTSP data connections.
 
 Data type: `Optional[String]`
 
-Expression, or name of a named expression, against which traffic is evaluated. Written in the classic or default syntax.\nNote:\nMaximum length of a string literal in the expression is 255 characters. A longer string can be split into smaller strings of up to 255 characters each, and the smaller strings concatenated with the + operator. For example, you can create a 500-character string as follows: '\\\"<string of 255 characters>\\\" \\+ \\\"<string of 245 characters>\\\"'\nThe following requirements apply only to the NetScaler CLI:\n* If the expression includes one or more spaces, enclose the entire expression in double quotation marks.\n* If the expression itself includes double quotation marks, escape the quotations by using the \\ character.\n* Alternatively, you can use single quotation marks to enclose the rule, in which case you do not have to escape the double quotation marks.
+Expression, or name of a named expression, against which traffic is evaluated. Written in the classic or default syntax.
+Note:
+Maximum length of a string literal in the expression is 255 characters. A longer string can be split into smaller strings of up to 255 characters each, and the smaller strings concatenated with the + operator. For example, you can create a 500-character string as follows: '\"<string of 255 characters>\" \+ \"<string of 245 characters>\"'
+The following requirements apply only to the NetScaler CLI:
+* If the expression includes one or more spaces, enclose the entire expression in double quotation marks.
+* If the expression itself includes double quotation marks, escape the quotations by using the \ character.
+* Alternatively, you can use single quotation marks to enclose the rule, in which case you do not have to escape the double quotation marks.
 
 ##### `service_type`
 
@@ -1652,7 +1831,12 @@ Action to be performed if spillover is to take effect, but no backup chain to sp
 
 Data type: `Optional[String]`
 
-Type of threshold that, when exceeded, triggers spillover. Available settings function as follows:\n* CONNECTION - Spillover occurs when the number of client connections exceeds the threshold.\n* DYNAMICCONNECTION - Spillover occurs when the number of client connections at the virtual server exceeds the sum of the maximum client (Max Clients) settings for bound services. Do not specify a spillover threshold for this setting, because the threshold is implied by the Max Clients settings of bound services.\n* BANDWIDTH - Spillover occurs when the bandwidth consumed by the virtual server's incoming and outgoing traffic exceeds the threshold.\n* HEALTH - Spillover occurs when the percentage of weights of the services that are UP drops below the threshold. For example, if services svc1, svc2, and svc3 are bound to a virtual server, with weights 1, 2, and 3, and the spillover threshold is 50%, spillover occurs if svc1 and svc3 or svc2 and svc3 transition to DOWN.\n* NONE - Spillover does not occur.
+Type of threshold that, when exceeded, triggers spillover. Available settings function as follows:
+* CONNECTION - Spillover occurs when the number of client connections exceeds the threshold.
+* DYNAMICCONNECTION - Spillover occurs when the number of client connections at the virtual server exceeds the sum of the maximum client (Max Clients) settings for bound services. Do not specify a spillover threshold for this setting, because the threshold is implied by the Max Clients settings of bound services.
+* BANDWIDTH - Spillover occurs when the bandwidth consumed by the virtual server's incoming and outgoing traffic exceeds the threshold.
+* HEALTH - Spillover occurs when the percentage of weights of the services that are UP drops below the threshold. For example, if services svc1, svc2, and svc3 are bound to a virtual server, with weights 1, 2, and 3, and the spillover threshold is 50%, spillover occurs if svc1 and svc3 or svc2 and svc3 transition to DOWN.
+* NONE - Spillover does not occur.
 
 ##### `spillover_persistence`
 
@@ -1662,17 +1846,21 @@ If spillover occurs, maintain source IP address based persistence for both prima
 
 ##### `spillover_persistence_timeout`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Timeout for spillover persistence, in minutes.\nMinimum value: 2\nMaximum value: 1440
+Timeout for spillover persistence, in minutes.
+Minimum value: 2
+Maximum value: 1440
 
 ##### `spillover_threshold`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Threshold at which spillover occurs. Specify an integer for the CONNECTION spillover method, a bandwidth value in kilobits per second for the BANDWIDTH method (do not enter the units), or a percentage for the HEALTH method (do not enter the percentage symbol).\nMinimum value: 1\nMaximum value: 4294967287
+Threshold at which spillover occurs. Specify an integer for the CONNECTION spillover method, a bandwidth value in kilobits per second for the BANDWIDTH method (do not enter the units), or a percentage for the HEALTH method (do not enter the percentage symbol).
+Minimum value: 1
+Maximum value: 4294967287
 
 ##### `state`
 
@@ -1688,17 +1876,21 @@ Name of the TCP profile whose settings are to be applied to the virtual server.
 
 ##### `tos_id`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-TOS ID of the virtual server. Applicable only when the load balancing redirection mode is set to TOS.\nMinimum value: 1\nMaximum value: 63
+TOS ID of the virtual server. Applicable only when the load balancing redirection mode is set to TOS.
+Minimum value: 1
+Maximum value: 63
 
 ##### `traffic_domain`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Integer value that uniquely identifies the traffic domain in which you want to configure the entity. If you do not specify an ID, the entity becomes part of the default traffic domain, which has an ID of 0.\nMinimum value: 0\nMaximum value: 4094
+Integer value that uniquely identifies the traffic domain in which you want to configure the entity. If you do not specify an ID, the entity becomes part of the default traffic domain, which has an ID of 0.
+Minimum value: 0
+Maximum value: 4094
 
 ##### `vip_header_name`
 
@@ -1710,7 +1902,10 @@ Name for the inserted header. The default name is vip-header.
 
 Data type: `Optional[String]`
 
-Insert an HTTP header, whose value is the IP address and port number of the virtual server, before forwarding a request to the server. The format of the header is <vipHeader>: <virtual server IP address>_<port number >, where vipHeader is the name that you specify for the header. If the virtual server has an IPv6 address, the address in the header is enclosed in brackets ([ and ]) to separate it from the port number. If you have mapped an IPv4 address to a virtual server's IPv6 address, the value of this parameter determines which IP address is inserted in the header, as follows:\n* VIPADDR - Insert the IP address of the virtual server in the HTTP header regardless of whether the virtual server has an IPv4 address or an IPv6 address. A mapped IPv4 address, if configured, is ignored.\n* V6TOV4MAPPING - Insert the IPv4 address that is mapped to the virtual server's IPv6 address. If a mapped IPv4 address is not configured, insert the IPv6 address.\n* OFF - Disable header insertion.
+Insert an HTTP header, whose value is the IP address and port number of the virtual server, before forwarding a request to the server. The format of the header is <vipHeader>: <virtual server IP address>_<port number >, where vipHeader is the name that you specify for the header. If the virtual server has an IPv6 address, the address in the header is enclosed in brackets ([ and ]) to separate it from the port number. If you have mapped an IPv4 address to a virtual server's IPv6 address, the value of this parameter determines which IP address is inserted in the header, as follows:
+* VIPADDR - Insert the IP address of the virtual server in the HTTP header regardless of whether the virtual server has an IPv4 address or an IPv6 address. A mapped IPv4 address, if configured, is ignored.
+* V6TOV4MAPPING - Insert the IPv4 address that is mapped to the virtual server's IPv6 address. If a mapped IPv4 address is not configured, insert the IPv6 address.
+* OFF - Disable header insertion.
 
 #### Parameters
 
@@ -1732,13 +1927,17 @@ Name of the object.
 
 Data type: `Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]`
 
-Use priority queuing on the virtual server.\n\nIgnored: priority queuing was removed from NetScaler firmware.
+Use priority queuing on the virtual server.
+
+Ignored: priority queuing was removed from NetScaler firmware.
 
 ##### <a name="-netscaler_lbvserver--sure_connect"></a>`sure_connect`
 
 Data type: `Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]`
 
-Use SureConnect on the virtual server.\n\nIgnored: SureConnect was removed from NetScaler firmware.
+Use SureConnect on the virtual server.
+
+Ignored: SureConnect was removed from NetScaler firmware.
 
 ### <a name="netscaler_lbvserver_service_binding"></a>`netscaler_lbvserver_service_binding`
 
@@ -1758,10 +1957,12 @@ Default value: `present`
 
 ##### `weight`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Weight to assign to the specified service.\nMin = 1\nMax = 100
+Weight to assign to the specified service.
+Min = 1
+Max = 100
 
 #### Parameters
 
@@ -1845,10 +2046,13 @@ Support IPv6 addressing mode. If you configure a server with the IPv6 addressing
 
 ##### `resolve_retry`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Time, in seconds, for which the NetScaler appliance must wait, after DNS resolution fails, before sending the next DNS query to resolve the domain name.\nDefault = 5\nMin = 5\nMax = 20939
+Time, in seconds, for which the NetScaler appliance must wait, after DNS resolution fails, before sending the next DNS query to resolve the domain name.
+Default = 5
+Min = 5
+Max = 20939
 
 ##### `state`
 
@@ -1858,7 +2062,7 @@ The state of the server.
 
 ##### `traffic_domain_id`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
 Integer value that uniquely identifies the traffic domain in which you want to configure the entity.
@@ -1885,7 +2089,7 @@ The following parameters are available in the `netscaler_server` type.
 
 ##### <a name="-netscaler_server--disable_wait_time"></a>`disable_wait_time`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
 Specifies a wait time when disabling a server object. The server object continues to handle established connections for
@@ -1942,17 +2146,18 @@ Use the transparent cache redirection virtual server to forward requests to the 
 
 ##### `clear_text_port`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
 Port to which clear text data must be sent after the appliance decrypts incoming SSL traffic. Applicable to transparent SSL services.
 
 ##### `client_idle_timeout`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Time, in seconds, after which to terminate an idle client connection.\nMax = 31536000
+Time, in seconds, after which to terminate an idle client connection.
+Max = 31536000
 
 ##### `client_ip`
 
@@ -1964,7 +2169,7 @@ Before forwarding a request to the service, insert an HTTP header with the clien
 
 Data type: `Optional[String]`
 
-Name for the HTTP header whose value must be set to the IP address of the client. Used with the Client IP parameter. If you set the Client IP parameter, and you do not specify a name for the header, the appliance uses the header name specified for the global Client IP Header parameter (the cipHeader parameter in the set ns param CLI command or the Client IP Header parameter in the Configure HTTP Parameters dialog box at System > Settings > Change HTTP parameters). If the global Client IP Header parameter is not specified, the appliance inserts a header with the name \\\"client-ip.\\\"
+Name for the HTTP header whose value must be set to the IP address of the client. Used with the Client IP parameter. If you set the Client IP parameter, and you do not specify a name for the header, the appliance uses the header name specified for the global Client IP Header parameter (the cipHeader parameter in the set ns param CLI command or the Client IP Header parameter in the Configure HTTP Parameters dialog box at System > Settings > Change HTTP parameters). If the global Client IP Header parameter is not specified, the appliance inserts a header with the name \"client-ip.\"
 
 ##### `client_keepalive`
 
@@ -1994,44 +2199,52 @@ Default value: `present`
 
 ##### `hash_id`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-A numerical identifier that can be used by hash based load balancing methods. Must be unique for each service.\nMinimum value: 1
+A numerical identifier that can be used by hash based load balancing methods. Must be unique for each service.
+Minimum value: 1
 
 ##### `health_monitoring`
 
 Data type: `Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]`
 
-Monitor the health of this service. Available settings function as follows:\nYES - Send probes to check the health of the service.\nNO - Do not send probes to check the health of the service. With the NO option, the appliance shows the service as UP at all times.
+Monitor the health of this service. Available settings function as follows:
+YES - Send probes to check the health of the service.
+NO - Do not send probes to check the health of the service. With the NO option, the appliance shows the service as UP at all times.
 
 ##### `max_bandwidth`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Maximum bandwidth, in Kbps, allocated to the service.\nMax = 4294967287
+Maximum bandwidth, in Kbps, allocated to the service.
+Max = 4294967287
 
 ##### `max_clients`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Maximum number of simultaneous open connections to the service.\nMax = 4294967294
+Maximum number of simultaneous open connections to the service.
+Max = 4294967294
 
 ##### `max_requests`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Maximum number of requests that can be sent on a persistent connection to the service.\nNote: Connection requests beyond this value are rejected.\nMax = 65535
+Maximum number of requests that can be sent on a persistent connection to the service.
+Note: Connection requests beyond this value are rejected.
+Max = 65535
 
 ##### `monitor_threshold`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Minimum sum of weights of the monitors that are bound to this service. Used to determine whether to mark a service as UP or DOWN.\nMax = 65535
+Minimum sum of weights of the monitors that are bound to this service. Used to determine whether to mark a service as UP or DOWN.
+Max = 65535
 
 ##### `net_profile_name`
 
@@ -2041,7 +2254,7 @@ Network profile to use for the service.
 
 ##### `port`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
 Port number of the service. Required.
@@ -2060,10 +2273,11 @@ Unique identifier for the service. Used when the persistency type for the virtua
 
 ##### `server_idle_timeout`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Time, in seconds, after which to terminate an idle server connection.\nMax = 31536000
+Time, in seconds, after which to terminate an idle server connection.
+Max = 31536000
 
 ##### `server_name`
 
@@ -2091,7 +2305,7 @@ Enable TCP buffering for the service.
 
 ##### `traffic_domain_id`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
 Integer value that uniquely identifies the traffic domain in which you want to configure the entity.
@@ -2106,7 +2320,8 @@ Enable compression for the service.
 
 Data type: `Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]`
 
-Use the proxy port as the source port when initiating connections with the server. With the NO setting, the client-side connection port is used as the source port for the server-side connection.\nNote: This parameter is available only when the Use Source IP (USIP) parameter is set to YES.
+Use the proxy port as the source port when initiating connections with the server. With the NO setting, the client-side connection port is used as the source port for the server-side connection.
+Note: This parameter is available only when the Use Source IP (USIP) parameter is set to YES.
 
 ##### `use_source_ip`
 
@@ -2141,7 +2356,9 @@ Name of the object.
 
 Data type: `Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]`
 
-State of SureConnect for the service.\n\nIgnored: SureConnect was removed from NetScaler firmware.
+State of SureConnect for the service.
+
+Ignored: SureConnect was removed from NetScaler firmware.
 
 ### <a name="netscaler_service_lbmonitor_binding"></a>`netscaler_service_lbmonitor_binding`
 
@@ -2167,10 +2384,12 @@ The configured state (enable/disable) of the bound monitor.
 
 ##### `weight`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Weight to assign to the monitor-service binding. When a monitor is UP, the weight assigned to its binding with the service determines how much the monitor contributes toward keeping the health of the service above the value configured for the Monitor Threshold parameter.\nMin = 1\nMax = 100
+Weight to assign to the monitor-service binding. When a monitor is UP, the weight assigned to its binding with the service determines how much the monitor contributes toward keeping the health of the service above the value configured for the Monitor Threshold parameter.
+Min = 1
+Max = 100
 
 #### Parameters
 
@@ -2222,10 +2441,11 @@ Use the transparent cache redirection virtual server to forward requests to the 
 
 ##### `client_idle_timeout`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Time, in seconds, after which to terminate an idle client connection.\nMax = 31536000
+Time, in seconds, after which to terminate an idle client connection.
+Max = 31536000
 
 ##### `client_ip`
 
@@ -2237,7 +2457,7 @@ Before forwarding a request to the service, insert an HTTP header with the clien
 
 Data type: `Optional[String]`
 
-Name for the HTTP header whose value must be set to the IP address of the client. Used with the Client IP parameter. If you set the Client IP parameter, and you do not specify a name for the header, the appliance uses the header name specified for the global Client IP Header parameter (the cipHeader parameter in the set ns param CLI command or the Client IP Header parameter in the Configure HTTP Parameters dialog box at System > Settings > Change HTTP parameters). If the global Client IP Header parameter is not specified, the appliance inserts a header with the name \\\"client-ip.\\\"
+Name for the HTTP header whose value must be set to the IP address of the client. Used with the Client IP parameter. If you set the Client IP parameter, and you do not specify a name for the header, the appliance uses the header name specified for the global Client IP Header parameter (the cipHeader parameter in the set ns param CLI command or the Client IP Header parameter in the Configure HTTP Parameters dialog box at System > Settings > Change HTTP parameters). If the global Client IP Header parameter is not specified, the appliance inserts a header with the name \"client-ip.\"
 
 ##### `client_keepalive`
 
@@ -2269,7 +2489,9 @@ Default value: `present`
 
 Data type: `Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]`
 
-Monitor the health of this service. Available settings function as follows:\nYES - Send probes to check the health of the service.\nNO - Do not send probes to check the health of the service. With the NO option, the appliance shows the service as UP at all times.
+Monitor the health of this service. Available settings function as follows:
+YES - Send probes to check the health of the service.
+NO - Do not send probes to check the health of the service. With the NO option, the appliance shows the service as UP at all times.
 
 ##### `http_profile`
 
@@ -2279,38 +2501,43 @@ Name of the HTTP profile that contains HTTP configuration settings for the servi
 
 ##### `max_clients`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Maximum number of simultaneous open connections to the service.\nMax = 4294967294
+Maximum number of simultaneous open connections to the service.
+Max = 4294967294
 
 ##### `max_requests`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Maximum number of requests that can be sent on a persistent connection to the service.\nNote: Connection requests beyond this value are rejected.\nMax = 65535
+Maximum number of requests that can be sent on a persistent connection to the service.
+Note: Connection requests beyond this value are rejected.
+Max = 65535
 
 ##### `maximum_bandwidth`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Maximum bandwidth, in Kbps, allocated to the service.\nMax = 4294967287
+Maximum bandwidth, in Kbps, allocated to the service.
+Max = 4294967287
 
 ##### `member_port`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
 The port for the service group members. Only valid when autoscale_mode is POLICY.
 
 ##### `monitor_threshold`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Minimum sum of weights of the monitors that are bound to this service. Used to determine whether to mark a service as UP or DOWN.\nMax = 65535
+Minimum sum of weights of the monitors that are bound to this service. Used to determine whether to mark a service as UP or DOWN.
+Max = 65535
 
 ##### `net_profile`
 
@@ -2326,10 +2553,11 @@ Protocol in which data is exchanged with the service group. Required.
 
 ##### `server_idle_timeout`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Time, in seconds, after which to terminate an idle server connection.\nMax = 31536000
+Time, in seconds, after which to terminate an idle server connection.
+Max = 31536000
 
 ##### `state`
 
@@ -2357,7 +2585,7 @@ Name of the TCP profile that contains TCP configuration settings for the service
 
 ##### `traffic_domain_id`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
 Integer value that uniquely identifies the traffic domain in which you want to configure the entity.
@@ -2372,7 +2600,8 @@ Use the client's IP address as the source IP address when initiating a connectio
 
 Data type: `Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]`
 
-Use the proxy port as the source port when initiating connections with the server. With the NO setting, the client-side connection port is used as the source port for the server-side connection.\nNote: This parameter is available only when the Use Source IP (USIP) parameter is set to YES.
+Use the proxy port as the source port when initiating connections with the server. With the NO setting, the client-side connection port is used as the source port for the server-side connection.
+Note: This parameter is available only when the Use Source IP (USIP) parameter is set to YES.
 
 #### Parameters
 
@@ -2394,7 +2623,9 @@ before disabling the server.
 
 Data type: `Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]`
 
-Enable compression for the specified service.\n\nIgnored: not supported by NITRO anymore.
+Enable compression for the specified service.
+
+Ignored: not supported by NITRO anymore.
 
 ##### <a name="-netscaler_servicegroup--name"></a>`name`
 
@@ -2408,7 +2639,9 @@ Name of the object.
 
 Data type: `Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]`
 
-State of SureConnect for the service.\n\nIgnored: SureConnect was removed from NetScaler firmware.
+State of SureConnect for the service.
+
+Ignored: SureConnect was removed from NetScaler firmware.
 
 ### <a name="netscaler_servicegroup_lbmonitor_binding"></a>`netscaler_servicegroup_lbmonitor_binding`
 
@@ -2440,10 +2673,12 @@ The configured state (enable/disable) of the bound monitor.
 
 ##### `weight`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Weight to assign to the monitor-servicegroup binding. When a monitor is UP, the weight assigned to its binding with the servicegroup determines how much the monitor contributes toward keeping the health of the servicegroup above the value configured for the Monitor Threshold parameter.\nMin = 1\nMax = 100
+Weight to assign to the monitor-servicegroup binding. When a monitor is UP, the weight assigned to its binding with the servicegroup determines how much the monitor contributes toward keeping the health of the servicegroup above the value configured for the Monitor Threshold parameter.
+Min = 1
+Max = 100
 
 #### Parameters
 
@@ -2483,10 +2718,12 @@ The configured state (enable/disable) of the service group.
 
 ##### `weight`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
-Weight to assign to the servers in the service group. Specifies the capacity of the servers relative to the other servers in the load balancing configuration. The higher the weight, the higher the percentage of requests sent to the service.\nMin = 1\nMax = 100
+Weight to assign to the servers in the service group. Specifies the capacity of the servers relative to the other servers in the load balancing configuration. The higher the weight, the higher the percentage of requests sent to the service.
+Min = 1
+Max = 100
 
 #### Parameters
 
@@ -2550,7 +2787,7 @@ Name of the Certificate Authority certificate-key pair to which to link a certif
 
 ##### `notificationperiod`
 
-Data type: `Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]`
+Data type: `Optional[Variant[Integer, Pattern[/\A\d+\z/]]]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
 Time, in number of days, before certificate expiration, at which to generate an alert that the certificate is about to expire.
@@ -2576,7 +2813,9 @@ The following parameters are available in the `netscaler_sslcertkey` type.
 Data type: `Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]`
 
 Parse the certificate chain as a single file after linking the server certificate to its issuer's certificate within the
-file.\n\nWrite-only: sent to NITRO but never compared, NITRO does not return it.
+file.
+
+Write-only: sent to NITRO but never compared, NITRO does not return it.
 
 ##### <a name="-netscaler_sslcertkey--name"></a>`name`
 
@@ -2590,22 +2829,25 @@ Name of the object.
 
 Data type: `Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]`
 
-Override the check for matching domain names during a certificate update operation.\n\nWrite-only: sent to NITRO but
-never compared, NITRO does not return it.
+Override the check for matching domain names during a certificate update operation.
+
+Write-only: sent to NITRO but never compared, NITRO does not return it.
 
 ##### <a name="-netscaler_sslcertkey--passplain"></a>`passplain`
 
 Data type: `Optional[Variant[String, Sensitive[String]]]`
 
-Pass phrase used to encrypt the private-key. Required when adding an encrypted private-key in PEM format.\n\nWrite-only:
-sent to NITRO but never compared, NITRO does not return it.
+Pass phrase used to encrypt the private-key. Required when adding an encrypted private-key in PEM format.
+
+Write-only: sent to NITRO but never compared, NITRO does not return it.
 
 ##### <a name="-netscaler_sslcertkey--password"></a>`password`
 
 Data type: `Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]`
 
-Passphrase that was used to encrypt the private-key.\n\nWrite-only: sent to NITRO but never compared, NITRO does not
-return it.
+Passphrase that was used to encrypt the private-key.
+
+Write-only: sent to NITRO but never compared, NITRO does not return it.
 
 ### <a name="netscaler_sslvserver"></a>`netscaler_sslvserver`
 
@@ -2625,7 +2867,8 @@ CA certificate.
 
 Data type: `Optional[String]`
 
-The state of the CRL check parameter. (Mandatory/Optional).\nPossible values = Mandatory, Optional
+The state of the CRL check parameter. (Mandatory/Optional).
+Possible values = Mandatory, Optional
 
 ##### `ensure`
 
@@ -2639,7 +2882,8 @@ Default value: `present`
 
 Data type: `Optional[String]`
 
-The state of the OCSP check parameter. (Mandatory/Optional).\nPossible values = Mandatory, Optional
+The state of the OCSP check parameter. (Mandatory/Optional).
+Possible values = Mandatory, Optional
 
 ##### `skipcaname`
 
@@ -2724,9 +2968,10 @@ Data type: `String`
 
 Name for the content switching action. Must begin with an ASCII alphanumeric or underscore (_) character, and must
 contain only ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at sign (@), equal sign (=), and
-hyphen (-) characters. Can be changed after the content switching action is created.\nThe following requirement applies
-only to the Citrix ADC CLI:\nIf the name includes one or more spaces, enclose the name in double or single quotation
-marks (for example, \"my action\" or 'my action').
+hyphen (-) characters. Can be changed after the content switching action is created.
+The following requirement applies only to the Citrix ADC CLI:
+If the name includes one or more spaces, enclose the name in double or single quotation marks (for example, "my action"
+or 'my action').
 
 ### <a name="nitro_cspolicy"></a>`nitro_cspolicy`
 
@@ -2763,7 +3008,11 @@ The log action associated with the content switching policy
 
 Data type: `Optional[String]`
 
-Expression, or name of a named expression, against which traffic is evaluated.\nThe following requirements apply only to the Citrix ADC CLI:\n*  If the expression includes one or more spaces, enclose the entire expression in double quotation marks.\n*  If the expression itself includes double quotation marks, escape the quotations by using the  character.\n*  Alternatively, you can use single quotation marks to enclose the rule, in which case you do not have to escape the double quotation marks.
+Expression, or name of a named expression, against which traffic is evaluated.
+The following requirements apply only to the Citrix ADC CLI:
+*  If the expression includes one or more spaces, enclose the entire expression in double quotation marks.
+*  If the expression itself includes double quotation marks, escape the quotations by using the  character.
+*  Alternatively, you can use single quotation marks to enclose the rule, in which case you do not have to escape the double quotation marks.
 
 #### Parameters
 
@@ -2779,9 +3028,10 @@ Data type: `String[1]`
 
 Name for the content switching policy. Must begin with an ASCII alphanumeric or underscore (_) character, and must
 contain only ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at sign (@), equal sign (=), and
-hyphen (-) characters. Cannot be changed after a policy is created.\nThe following requirement applies only to the
-Citrix ADC CLI:\nIf the name includes one or more spaces, enclose the name in double or single quotation marks (for
-example, \"my policy\" or 'my policy'). (NITRO: `policyname`)
+hyphen (-) characters. Cannot be changed after a policy is created.
+The following requirement applies only to the Citrix ADC CLI:
+If the name includes one or more spaces, enclose the name in double or single quotation marks (for example, "my policy"
+or 'my policy'). (NITRO: `policyname`)
 
 ### <a name="nitro_csvserver"></a>`nitro_csvserver`
 
@@ -2858,7 +3108,9 @@ Time period for which backup persistence is in effect.
 
 Data type: `Optional[String[1]]`
 
-Name of the backup virtual server that you are configuring. Must begin with an ASCII alphanumeric or underscore (_) character, and must contain only ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at sign (@), equal sign (=), and hyphen (-) characters. Can be changed after the backup virtual server is created. You can assign a different backup virtual server or rename the existing virtual server.\nThe following requirement applies only to the Citrix ADC CLI:\nIf the name includes one or more spaces, enclose the name in double or single quotation marks.
+Name of the backup virtual server that you are configuring. Must begin with an ASCII alphanumeric or underscore (_) character, and must contain only ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at sign (@), equal sign (=), and hyphen (-) characters. Can be changed after the backup virtual server is created. You can assign a different backup virtual server or rename the existing virtual server.
+The following requirement applies only to the Citrix ADC CLI:
+If the name includes one or more spaces, enclose the name in double or single quotation marks.
 
 ##### `cacheable`
 
@@ -2876,7 +3128,11 @@ Consider case in URLs (for policies that use URLs instead of RULES). For example
 
 Data type: `Optional[Integer[0, 31536000]]`
 
-Idle time, in seconds, after which the client connection is terminated. The default values are:\n180 seconds for HTTP/SSL-based services.\n9000 seconds for other TCP-based services.\n120 seconds for DNS-based services.\n120 seconds for other UDP-based services.
+Idle time, in seconds, after which the client connection is terminated. The default values are:
+180 seconds for HTTP/SSL-based services.
+9000 seconds for other TCP-based services.
+120 seconds for DNS-based services.
+120 seconds for other UDP-based services.
 
 ##### `comment`
 
@@ -2980,7 +3236,10 @@ Can be active or passive
 
 Data type: `Optional[Enum['OFF', 'VIPADDR', 'V6TOV4MAPPING']]`
 
-Insert the virtual server's VIP address and port number in the request header. Available values function as follows:\n        VIPADDR - Header contains the vserver's IP address and port number without any translation.\n        OFF     - The virtual IP and port header insertion option is disabled.\n        V6TOV4MAPPING - Header contains the mapped IPv4 address corresponding to the IPv6 address of the vserver and the port number. An IPv6 address can be mapped to a user-specified IPv4 address using the set ns ip6 command.
+Insert the virtual server's VIP address and port number in the request header. Available values function as follows:
+        VIPADDR - Header contains the vserver's IP address and port number without any translation.
+        OFF     - The virtual IP and port header insertion option is disabled.
+        V6TOV4MAPPING - Header contains the mapped IPv4 address corresponding to the IPv6 address of the vserver and the port number. An IPv6 address can be mapped to a user-specified IPv4 address using the set ns ip6 command.
 
 ##### `ipmask`
 
@@ -2992,7 +3251,9 @@ IP mask, in dotted decimal notation, for the IP Pattern parameter. Can have lead
 
 Data type: `Optional[String]`
 
-IP address pattern, in dotted decimal notation, for identifying packets to be accepted by the virtual server. The IP Mask parameter specifies which part of the destination IP address is matched against the pattern. Mutually exclusive with the IP Address parameter.\nFor example, if the IP pattern assigned to the virtual server is 198.51.100.0 and the IP mask is 255.255.240.0 (a forward mask), the first 20 bits in the destination IP addresses are matched with the first 20 bits in the pattern. The virtual server accepts requests with IP addresses that range from 198.51.96.1 to 198.51.111.254. You can also use a pattern such as 0.0.2.2 and a mask such as 0.0.255.255 (a reverse mask).\nIf a destination IP address matches more than one IP pattern, the pattern with the longest match is selected, and the associated virtual server processes the request. For example, if the virtual servers, vs1 and vs2, have the same IP pattern, 0.0.100.128, but different IP masks of 0.0.255.255 and 0.0.224.255, a destination IP address of 198.51.100.128 has the longest match with the IP pattern of vs1. If a destination IP address matches two or more virtual servers to the same extent, the request is processed by the virtual server whose port number matches the port number in the request.
+IP address pattern, in dotted decimal notation, for identifying packets to be accepted by the virtual server. The IP Mask parameter specifies which part of the destination IP address is matched against the pattern. Mutually exclusive with the IP Address parameter.
+For example, if the IP pattern assigned to the virtual server is 198.51.100.0 and the IP mask is 255.255.240.0 (a forward mask), the first 20 bits in the destination IP addresses are matched with the first 20 bits in the pattern. The virtual server accepts requests with IP addresses that range from 198.51.96.1 to 198.51.111.254. You can also use a pattern such as 0.0.2.2 and a mask such as 0.0.255.255 (a reverse mask).
+If a destination IP address matches more than one IP pattern, the pattern with the longest match is selected, and the associated virtual server processes the request. For example, if the virtual servers, vs1 and vs2, have the same IP pattern, 0.0.100.128, but different IP masks of 0.0.255.255 and 0.0.224.255, a destination IP address of 198.51.100.128 has the longest match with the IP pattern of vs1. If a destination IP address matches two or more virtual servers to the same extent, the request is processed by the virtual server whose port number matches the port number in the request.
 
 ##### `ipset`
 
@@ -3088,7 +3349,10 @@ Data type: `Optional[Integer[0, 65535]]`
 
 Data type: `Optional[Enum['SOURCEIP', 'COOKIEINSERT', 'SSLSESSION', 'NONE']]`
 
-Type of persistence for the virtual server. Available settings function as follows:\n* SOURCEIP - Connections from the same client IP address belong to the same persistence session.\n* COOKIEINSERT - Connections that have the same HTTP Cookie, inserted by a Set-Cookie directive from a server, belong to the same persistence session.\n* SSLSESSION - Connections that have the same SSL Session ID belong to the same persistence session.
+Type of persistence for the virtual server. Available settings function as follows:
+* SOURCEIP - Connections from the same client IP address belong to the same persistence session.
+* COOKIEINSERT - Connections that have the same HTTP Cookie, inserted by a Set-Cookie directive from a server, belong to the same persistence session.
+* SSLSESSION - Connections that have the same SSL Session ID belong to the same persistence session.
 
 ##### `persistmask`
 
@@ -3178,13 +3442,17 @@ State of port rewrite while performing HTTP redirect.
 
 Data type: `Optional[String[1]]`
 
-URL to which traffic is redirected if the virtual server becomes unavailable. The service type of the virtual server should be either HTTP or SSL.\nCaution: Make sure that the domain in the URL does not match the domain specified for a content switching policy. If it does, requests are continuously redirected to the unavailable virtual server.
+URL to which traffic is redirected if the virtual server becomes unavailable. The service type of the virtual server should be either HTTP or SSL.
+Caution: Make sure that the domain in the URL does not match the domain specified for a content switching policy. If it does, requests are continuously redirected to the unavailable virtual server.
 
 ##### `rhistate`
 
 Data type: `Optional[Enum['PASSIVE', 'ACTIVE']]`
 
-A host route is injected according to the setting on the virtual servers\n            * If set to PASSIVE on all the virtual servers that share the IP address, the appliance always injects the hostroute.\n            * If set to ACTIVE on all the virtual servers that share the IP address, the appliance injects even if one virtual server is UP.\n            * If set to ACTIVE on some virtual servers and PASSIVE on the others, the appliance, injects even if one virtual server set to ACTIVE is UP.
+A host route is injected according to the setting on the virtual servers
+            * If set to PASSIVE on all the virtual servers that share the IP address, the appliance always injects the hostroute.
+            * If set to ACTIVE on all the virtual servers that share the IP address, the appliance injects even if one virtual server is UP.
+            * If set to ACTIVE on some virtual servers and PASSIVE on the others, the appliance, injects even if one virtual server set to ACTIVE is UP.
 
 ##### `rtspnat`
 
@@ -3244,7 +3512,13 @@ Initial state of the load balancing virtual server.
 
 Data type: `Optional[Enum['ENABLED', 'DISABLED', 'UPDATEONBACKENDUPDATE']]`
 
-Enable state updates for a specific content switching virtual server. By default, the Content Switching virtual server is always UP, regardless of the state of the Load Balancing virtual servers bound to it. This parameter interacts with the global setting as follows:\nGlobal Level | Vserver Level | Result\nENABLED      ENABLED        ENABLED\nENABLED      DISABLED       ENABLED\nDISABLED     ENABLED        ENABLED\nDISABLED     DISABLED       DISABLED\nIf you want to enable state updates for only some content switching virtual servers, be sure to disable the state update parameter.
+Enable state updates for a specific content switching virtual server. By default, the Content Switching virtual server is always UP, regardless of the state of the Load Balancing virtual servers bound to it. This parameter interacts with the global setting as follows:
+Global Level | Vserver Level | Result
+ENABLED      ENABLED        ENABLED
+ENABLED      DISABLED       ENABLED
+DISABLED     ENABLED        ENABLED
+DISABLED     DISABLED       DISABLED
+If you want to enable state updates for only some content switching virtual servers, be sure to disable the state update parameter.
 
 ##### `targettype`
 
@@ -3314,9 +3588,11 @@ Data type: `String[1]`
 
 Name for the content switching virtual server. Must begin with an ASCII alphanumeric or underscore (_) character, and
 must contain only ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at sign (@), equal sign (=),
-and hyphen (-) characters.\nCannot be changed after the CS virtual server is created.\nThe following requirement applies
-only to the Citrix ADC CLI:\nIf the name includes one or more spaces, enclose the name in double or single quotation
-marks (for example, my server or my server).
+and hyphen (-) characters.
+Cannot be changed after the CS virtual server is created.
+The following requirement applies only to the Citrix ADC CLI:
+If the name includes one or more spaces, enclose the name in double or single quotation marks (for example, my server or
+my server).
 
 ### <a name="nitro_csvserver_cspolicy_binding"></a>`nitro_csvserver_cspolicy_binding`
 
@@ -3472,7 +3748,11 @@ List of Acct-Application-Id attribute value pairs (AVPs) for the Capabilities-Ex
 
 Data type: `Optional[Enum['NONE', 'LOG', 'DOWN']]`
 
-Action to perform when the response to an inline monitor (a monitor of type HTTP-INLINE) indicates that the service is down. A service monitored by an inline monitor is considered DOWN if the response code is not one of the codes that have been specified for the Response Code parameter.\nAvailable settings function as follows:\n* NONE - Do not take any action. However, the show service command and the show lb monitor command indicate the total number of responses that were checked and the number of consecutive error responses received after the last successful probe.\n* LOG - Log the event in NSLOG or SYSLOG.\n* DOWN - Mark the service as being down, and then do not direct any traffic to the service until the configured down time has expired. Persistent connections to the service are terminated as soon as the service is marked as DOWN. Also, log the event in NSLOG or SYSLOG.
+Action to perform when the response to an inline monitor (a monitor of type HTTP-INLINE) indicates that the service is down. A service monitored by an inline monitor is considered DOWN if the response code is not one of the codes that have been specified for the Response Code parameter.
+Available settings function as follows:
+* NONE - Do not take any action. However, the show service command and the show lb monitor command indicate the total number of responses that were checked and the number of consecutive error responses received after the last successful probe.
+* LOG - Log the event in NSLOG or SYSLOG.
+* DOWN - Mark the service as being down, and then do not direct any traffic to the service until the configured down time has expired. Persistent connections to the service are terminated as soon as the service is marked as DOWN. Also, log the event in NSLOG or SYSLOG.
 
 ##### `alertretries`
 
@@ -3576,7 +3856,8 @@ Default value: `present`
 
 Data type: `Optional[String]`
 
-Expression that evaluates the database server's response to a MYSQL-ECV or MSSQL-ECV monitoring query. Must produce a Boolean result. The result determines the state of the server. If the expression returns TRUE, the probe succeeds.\nFor example, if you want the appliance to evaluate the error message to determine the state of the server, use the rule MYSQL.RES.ROW(10) .TEXT_ELEM(2).EQ(\"MySQL\").
+Expression that evaluates the database server's response to a MYSQL-ECV or MSSQL-ECV monitoring query. Must produce a Boolean result. The result determines the state of the server. If the expression returns TRUE, the probe succeeds.
+For example, if you want the appliance to evaluate the error message to determine the state of the server, use the rule MYSQL.RES.ROW(10) .TEXT_ELEM(2).EQ("MySQL").
 
 ##### `failureretries`
 
@@ -3642,7 +3923,7 @@ Hostname in the FQDN format (Example: porche.cars.org). Applicable to STOREFRONT
 
 Data type: `Optional[String]`
 
-HTTP request to send to the server (for example, \"HEAD /file.html\").
+HTTP request to send to the server (for example, "HEAD /file.html").
 
 ##### `inbandsecurityid`
 
@@ -3840,13 +4121,15 @@ Response codes for which to mark the service as UP. For any other response code,
 
 Data type: `Optional[Integer[1, 20939]]`
 
-Amount of time for which the appliance must wait before it marks a probe as FAILED.  Must be less than the value specified for the Interval parameter.\n\nNote: For UDP-ECV monitors for which a receive string is not configured, response timeout does not apply. For UDP-ECV monitors with no receive string, probe failure is indicated by an ICMP port unreachable error received from the service.
+Amount of time for which the appliance must wait before it marks a probe as FAILED.  Must be less than the value specified for the Interval parameter.
+
+Note: For UDP-ECV monitors for which a receive string is not configured, response timeout does not apply. For UDP-ECV monitors with no receive string, probe failure is indicated by an ICMP port unreachable error received from the service.
 
 ##### `resptimeoutthresh`
 
 Data type: `Optional[Integer[0, 100]]`
 
-Response time threshold, specified as a percentage of the Response Time-out parameter. If the response to a monitor probe has not arrived when the threshold is reached, the appliance generates an SNMP trap called monRespTimeoutAboveThresh. After the response time returns to a value below the threshold, the appliance generates a monRespTimeoutBelowThresh SNMP trap. For the traps to be generated, the \"MONITOR-RTO-THRESHOLD\" alarm must also be enabled.
+Response time threshold, specified as a percentage of the Response Time-out parameter. If the response to a monitor probe has not arrived when the threshold is reached, the appliance generates an SNMP trap called monRespTimeoutAboveThresh. After the response time returns to a value below the threshold, the appliance generates a monRespTimeoutBelowThresh SNMP trap. For the traps to be generated, the "MONITOR-RTO-THRESHOLD" alarm must also be enabled.
 
 ##### `retries`
 
@@ -3864,7 +4147,7 @@ Mark a service as DOWN, instead of UP, when probe criteria are satisfied, and as
 
 Data type: `Optional[String]`
 
-RTSP request to send to the server (for example, \"OPTIONS *\").
+RTSP request to send to the server (for example, "OPTIONS *").
 
 ##### `scriptargs`
 
@@ -4112,9 +4395,10 @@ namevar
 Data type: `String[1]`
 
 Name for the monitor. Must begin with an ASCII alphanumeric or underscore (_) character, and must contain only ASCII
-alphanumeric, underscore, hash (#), period (.), space, colon (:), at (@), equals (=), and hyphen (-) characters.\n\nCLI
-Users:  If the name includes one or more spaces, enclose the name in double or single quotation marks (for example, \"my
-monitor\" or 'my monitor'). (NITRO: `monitorname`)
+alphanumeric, underscore, hash (#), period (.), space, colon (:), at (@), equals (=), and hyphen (-) characters.
+
+CLI Users:  If the name includes one or more spaces, enclose the name in double or single quotation marks (for example,
+"my monitor" or 'my monitor'). (NITRO: `monitorname`)
 
 ##### <a name="-nitro_lbmonitor--password"></a>`password`
 
@@ -4219,7 +4503,9 @@ Name of an authentication virtual server with which to authenticate users.
 
 Data type: `Optional[Enum['ROUNDROBIN', 'LEASTCONNECTION', 'LEASTRESPONSETIME', 'SOURCEIPHASH', 'LEASTBANDWIDTH', 'LEASTPACKETS', 'CUSTOMLOAD']]`
 
-Backup load balancing method. Becomes operational if the primary load balancing me\nthod fails or cannot be used.\n                       Valid only if the primary method is based on static proximity.
+Backup load balancing method. Becomes operational if the primary load balancing me
+thod fails or cannot be used.
+                       Valid only if the primary method is based on static proximity.
 
 ##### `backuppersistencetimeout`
 
@@ -4261,7 +4547,10 @@ Any comments that you might want to associate with the virtual server.
 
 Data type: `Optional[Enum['DISABLED', 'STATEFUL', 'STATELESS']]`
 
-Mode in which the connection failover feature must operate for the virtual server. After a failover, established TCP connections and UDP packet flows are kept active and resumed on the secondary appliance. Clients remain connected to the same servers. Available settings function as follows:\n* STATEFUL - The primary appliance shares state information with the secondary appliance, in real time, resulting in some runtime processing overhead.\n* STATELESS - State information is not shared, and the new primary appliance tries to re-create the packet flow on the basis of the information contained in the packets it receives.\n* DISABLED - Connection failover does not occur.
+Mode in which the connection failover feature must operate for the virtual server. After a failover, established TCP connections and UDP packet flows are kept active and resumed on the secondary appliance. Clients remain connected to the same servers. Available settings function as follows:
+* STATEFUL - The primary appliance shares state information with the secondary appliance, in real time, resulting in some runtime processing overhead.
+* STATELESS - State information is not shared, and the new primary appliance tries to re-create the packet flow on the basis of the information contained in the packets it receives.
+* DISABLED - Connection failover does not occur.
 
 ##### `cookiename`
 
@@ -4359,13 +4648,20 @@ URL to which all HTTP traffic received on the port specified in the -redirectFro
 
 Data type: `Optional[Enum['PASSIVE', 'ACTIVE']]`
 
-How the Citrix ADC responds to ping requests received for an IP address that is common to one or more virtual servers. Available settings function as follows:\n* If set to PASSIVE on all the virtual servers that share the IP address, the appliance always responds to the ping requests.\n* If set to ACTIVE on all the virtual servers that share the IP address, the appliance responds to the ping requests if at least one of the virtual servers is UP. Otherwise, the appliance does not respond.\n* If set to ACTIVE on some virtual servers and PASSIVE on the others, the appliance responds if at least one virtual server with the ACTIVE setting is UP. Otherwise, the appliance does not respond.\nNote: This parameter is available at the virtual server level. A similar parameter, ICMP Response, is available at the IP address level, for IPv4 addresses of type VIP. To set that parameter, use the add ip command in the CLI or the Create IP dialog box in the GUI.
+How the Citrix ADC responds to ping requests received for an IP address that is common to one or more virtual servers. Available settings function as follows:
+* If set to PASSIVE on all the virtual servers that share the IP address, the appliance always responds to the ping requests.
+* If set to ACTIVE on all the virtual servers that share the IP address, the appliance responds to the ping requests if at least one of the virtual servers is UP. Otherwise, the appliance does not respond.
+* If set to ACTIVE on some virtual servers and PASSIVE on the others, the appliance responds if at least one virtual server with the ACTIVE setting is UP. Otherwise, the appliance does not respond.
+Note: This parameter is available at the virtual server level. A similar parameter, ICMP Response, is available at the IP address level, for IPv4 addresses of type VIP. To set that parameter, use the add ip command in the CLI or the Create IP dialog box in the GUI.
 
 ##### `insertvserveripport`
 
 Data type: `Optional[Enum['OFF', 'VIPADDR', 'V6TOV4MAPPING']]`
 
-Insert an HTTP header, whose value is the IP address and port number of the virtual server, before forwarding a request to the server. The format of the header is <vipHeader>: <virtual server IP address>_<port number >, where vipHeader is the name that you specify for the header. If the virtual server has an IPv6 address, the address in the header is enclosed in brackets ([ and ]) to separate it from the port number. If you have mapped an IPv4 address to a virtual server's IPv6 address, the value of this parameter determines which IP address is inserted in the header, as follows:\n* VIPADDR - Insert the IP address of the virtual server in the HTTP header regardless of whether the virtual server has an IPv4 address or an IPv6 address. A mapped IPv4 address, if configured, is ignored.\n* V6TOV4MAPPING - Insert the IPv4 address that is mapped to the virtual server's IPv6 address. If a mapped IPv4 address is not configured, insert the IPv6 address.\n* OFF - Disable header insertion.
+Insert an HTTP header, whose value is the IP address and port number of the virtual server, before forwarding a request to the server. The format of the header is <vipHeader>: <virtual server IP address>_<port number >, where vipHeader is the name that you specify for the header. If the virtual server has an IPv6 address, the address in the header is enclosed in brackets ([ and ]) to separate it from the port number. If you have mapped an IPv4 address to a virtual server's IPv6 address, the value of this parameter determines which IP address is inserted in the header, as follows:
+* VIPADDR - Insert the IP address of the virtual server in the HTTP header regardless of whether the virtual server has an IPv4 address or an IPv6 address. A mapped IPv4 address, if configured, is ignored.
+* V6TOV4MAPPING - Insert the IPv4 address that is mapped to the virtual server's IPv6 address. If a mapped IPv4 address is not configured, insert the IPv6 address.
+* OFF - Disable header insertion.
 
 ##### `ipmask`
 
@@ -4377,7 +4673,9 @@ IP mask, in dotted decimal notation, for the IP Pattern parameter. Can have lead
 
 Data type: `Optional[String]`
 
-IP address pattern, in dotted decimal notation, for identifying packets to be accepted by the virtual server. The IP Mask parameter specifies which part of the destination IP address is matched against the pattern.  Mutually exclusive with the IP Address parameter.\nFor example, if the IP pattern assigned to the virtual server is 198.51.100.0 and the IP mask is 255.255.240.0 (a forward mask), the first 20 bits in the destination IP addresses are matched with the first 20 bits in the pattern. The virtual server accepts requests with IP addresses that range from 198.51.96.1 to 198.51.111.254.  You can also use a pattern such as 0.0.2.2 and a mask such as 0.0.255.255 (a reverse mask).\nIf a destination IP address matches more than one IP pattern, the pattern with the longest match is selected, and the associated virtual server processes the request. For example, if virtual servers vs1 and vs2 have the same IP pattern, 0.0.100.128, but different IP masks of 0.0.255.255 and 0.0.224.255, a destination IP address of 198.51.100.128 has the longest match with the IP pattern of vs1. If a destination IP address matches two or more virtual servers to the same extent, the request is processed by the virtual server whose port number matches the port number in the request.
+IP address pattern, in dotted decimal notation, for identifying packets to be accepted by the virtual server. The IP Mask parameter specifies which part of the destination IP address is matched against the pattern.  Mutually exclusive with the IP Address parameter.
+For example, if the IP pattern assigned to the virtual server is 198.51.100.0 and the IP mask is 255.255.240.0 (a forward mask), the first 20 bits in the destination IP addresses are matched with the first 20 bits in the pattern. The virtual server accepts requests with IP addresses that range from 198.51.96.1 to 198.51.111.254.  You can also use a pattern such as 0.0.2.2 and a mask such as 0.0.255.255 (a reverse mask).
+If a destination IP address matches more than one IP pattern, the pattern with the longest match is selected, and the associated virtual server processes the request. For example, if virtual servers vs1 and vs2 have the same IP pattern, 0.0.100.128, but different IP masks of 0.0.255.255 and 0.0.224.255, a destination IP address of 198.51.100.128 has the longest match with the IP pattern of vs1. If a destination IP address matches two or more virtual servers to the same extent, the request is processed by the virtual server whose port number matches the port number in the request.
 
 ##### `ipset`
 
@@ -4401,7 +4699,25 @@ Use Layer 2 parameters (channel number, MAC address, and VLAN ID) in addition to
 
 Data type: `Optional[Enum['ROUNDROBIN', 'LEASTCONNECTION', 'LEASTRESPONSETIME', 'URLHASH', 'DOMAINHASH', 'DESTINATIONIPHASH', 'SOURCEIPHASH', 'SRCIPDESTIPHASH', 'LEASTBANDWIDTH', 'LEASTPACKETS', 'TOKEN', 'SRCIPSRCPORTHASH', 'LRTM', 'CALLIDHASH', 'CUSTOMLOAD', 'LEASTREQUEST', 'AUDITLOGHASH', 'STATICPROXIMITY', 'USER_TOKEN', 'LEASTLLMTOKENLATENCY']]`
 
-Load balancing method.  The available settings function as follows:\n* ROUNDROBIN - Distribute requests in rotation, regardless of the load. Weights can be assigned to services to enforce weighted round robin distribution.\n* LEASTCONNECTION (default) - Select the service with the fewest connections.\n* LEASTRESPONSETIME - Select the service with the lowest average response time.\n* LEASTBANDWIDTH - Select the service currently handling the least traffic.\n* LEASTPACKETS - Select the service currently serving the lowest number of packets per second.\n* CUSTOMLOAD - Base service selection on the SNMP metrics obtained by custom load monitors.\n* LRTM - Select the service with the lowest response time. Response times are learned through monitoring probes. This method also takes the number of active connections into account.\nAlso available are a number of hashing methods, in which the appliance extracts a predetermined portion of the request, creates a hash of the portion, and then checks whether any previous requests had the same hash value. If it finds a match, it forwards the request to the service that served those previous requests. Following are the hashing methods:\n* URLHASH - Create a hash of the request URL (or part of the URL).\n* DOMAINHASH - Create a hash of the domain name in the request (or part of the domain name). The domain name is taken from either the URL or the Host header. If the domain name appears in both locations, the URL is preferred. If the request does not contain a domain name, the load balancing method defaults to LEASTCONNECTION.\n* DESTINATIONIPHASH - Create a hash of the destination IP address in the IP header.\n* SOURCEIPHASH - Create a hash of the source IP address in the IP header.\n* TOKEN - Extract a token from the request, create a hash of the token, and then select the service to which any previous requests with the same token hash value were sent.\n* SRCIPDESTIPHASH - Create a hash of the string obtained by concatenating the source IP address and destination IP address in the IP header.\n* SRCIPSRCPORTHASH - Create a hash of the source IP address and source port in the IP header.\n* CALLIDHASH - Create a hash of the SIP Call-ID header.\n* USER_TOKEN - Same as TOKEN LB method but token needs to be provided from an extension.\n* LEASTLLMTOKENLATENCY - Select the service with the least LLM token latency.
+Load balancing method.  The available settings function as follows:
+* ROUNDROBIN - Distribute requests in rotation, regardless of the load. Weights can be assigned to services to enforce weighted round robin distribution.
+* LEASTCONNECTION (default) - Select the service with the fewest connections.
+* LEASTRESPONSETIME - Select the service with the lowest average response time.
+* LEASTBANDWIDTH - Select the service currently handling the least traffic.
+* LEASTPACKETS - Select the service currently serving the lowest number of packets per second.
+* CUSTOMLOAD - Base service selection on the SNMP metrics obtained by custom load monitors.
+* LRTM - Select the service with the lowest response time. Response times are learned through monitoring probes. This method also takes the number of active connections into account.
+Also available are a number of hashing methods, in which the appliance extracts a predetermined portion of the request, creates a hash of the portion, and then checks whether any previous requests had the same hash value. If it finds a match, it forwards the request to the service that served those previous requests. Following are the hashing methods:
+* URLHASH - Create a hash of the request URL (or part of the URL).
+* DOMAINHASH - Create a hash of the domain name in the request (or part of the domain name). The domain name is taken from either the URL or the Host header. If the domain name appears in both locations, the URL is preferred. If the request does not contain a domain name, the load balancing method defaults to LEASTCONNECTION.
+* DESTINATIONIPHASH - Create a hash of the destination IP address in the IP header.
+* SOURCEIPHASH - Create a hash of the source IP address in the IP header.
+* TOKEN - Extract a token from the request, create a hash of the token, and then select the service to which any previous requests with the same token hash value were sent.
+* SRCIPDESTIPHASH - Create a hash of the string obtained by concatenating the source IP address and destination IP address in the IP header.
+* SRCIPSRCPORTHASH - Create a hash of the source IP address and source port in the IP header.
+* CALLIDHASH - Create a hash of the SIP Call-ID header.
+* USER_TOKEN - Same as TOKEN LB method but token needs to be provided from an extension.
+* LEASTLLMTOKENLATENCY - Select the service with the least LLM token latency.
 
 ##### `lbprofilename`
 
@@ -4425,7 +4741,12 @@ Integer specifying the priority of the listen policy. A higher number specifies 
 
 Data type: `Optional[Enum['IP', 'MAC', 'IPTUNNEL', 'TOS']]`
 
-Redirection mode for load balancing. Available settings function as follows:\n* IP - Before forwarding a request to a server, change the destination IP address to the server's IP address.\n* MAC - Before forwarding a request to a server, change the destination MAC address to the server's MAC address.  The destination IP address is not changed. MAC-based redirection mode is used mostly in firewall load balancing deployments.\n* IPTUNNEL - Perform IP-in-IP encapsulation for client IP packets. In the outer IP headers, set the destination IP address to the IP address of the server and the source IP address to the subnet IP (SNIP). The client IP packets are not modified. Applicable to both IPv4 and IPv6 packets.\n* TOS - Encode the virtual server's TOS ID in the TOS field of the IP header.\nYou can use either the IPTUNNEL or the TOS option to implement Direct Server Return (DSR).
+Redirection mode for load balancing. Available settings function as follows:
+* IP - Before forwarding a request to a server, change the destination IP address to the server's IP address.
+* MAC - Before forwarding a request to a server, change the destination MAC address to the server's MAC address.  The destination IP address is not changed. MAC-based redirection mode is used mostly in firewall load balancing deployments.
+* IPTUNNEL - Perform IP-in-IP encapsulation for client IP packets. In the outer IP headers, set the destination IP address to the IP address of the server and the source IP address to the subnet IP (SNIP). The client IP packets are not modified. Applicable to both IPv4 and IPv6 packets.
+* TOS - Encode the virtual server's TOS ID in the TOS field of the IP header.
+You can use either the IPTUNNEL or the TOS option to implement Direct Server Return (DSR).
 
 ##### `macmoderetainvlan`
 
@@ -4533,7 +4854,10 @@ This option is used to to specify the threshold of minimum number of services to
 
 Data type: `Optional[Array[Integer[1]]]`
 
-Persist AVP number for Diameter Persistency.\n            In case this AVP is not defined in Base RFC 3588 and it is nested inside a Grouped AVP,\n            define a sequence of AVP numbers (max 3) in order of parent to child. So say persist AVP number X\n            is nested inside AVP Y which is nested in Z, then define the list as  Z Y X
+Persist AVP number for Diameter Persistency.
+            In case this AVP is not defined in Base RFC 3588 and it is nested inside a Grouped AVP,
+            define a sequence of AVP numbers (max 3) in order of parent to child. So say persist AVP number X
+            is nested inside AVP Y which is nested in Z, then define the list as  Z Y X
 
 ##### `persistencebackup`
 
@@ -4545,7 +4869,19 @@ Backup persistence type for the virtual server. Becomes operational if the prima
 
 Data type: `Optional[Enum['SOURCEIP', 'COOKIEINSERT', 'SSLSESSION', 'RULE', 'URLPASSIVE', 'CUSTOMSERVERID', 'DESTIP', 'SRCIPDESTIP', 'CALLID', 'RTSPSID', 'DIAMETER', 'FIXSESSION', 'USERSESSION', 'NONE']]`
 
-Type of persistence for the virtual server. Available settings function as follows:\n* SOURCEIP - Connections from the same client IP address belong to the same persistence session.\n* COOKIEINSERT - Connections that have the same HTTP Cookie, inserted by a Set-Cookie directive from a server, belong to the same persistence session.\n* SSLSESSION - Connections that have the same SSL Session ID belong to the same persistence session.\n* CUSTOMSERVERID - Connections with the same server ID form part of the same session. For this persistence type, set the Server ID (CustomServerID) parameter for each service and configure the Rule parameter to identify the server ID in a request.\n* RULE - All connections that match a user defined rule belong to the same persistence session.\n* URLPASSIVE - Requests that have the same server ID in the URL query belong to the same persistence session. The server ID is the hexadecimal representation of the IP address and port of the service to which the request must be forwarded. This persistence type requires a rule to identify the server ID in the request.\n* DESTIP - Connections to the same destination IP address belong to the same persistence session.\n* SRCIPDESTIP - Connections that have the same source IP address and destination IP address belong to the same persistence session.\n* CALLID - Connections that have the same CALL-ID SIP header belong to the same persistence session.\n* RTSPSID - Connections that have the same RTSP Session ID belong to the same persistence session.\n* FIXSESSION - Connections that have the same SenderCompID and TargetCompID values belong to the same persistence session.\n* USERSESSION - Persistence session is created based on the persistence parameter value provided from an extension.
+Type of persistence for the virtual server. Available settings function as follows:
+* SOURCEIP - Connections from the same client IP address belong to the same persistence session.
+* COOKIEINSERT - Connections that have the same HTTP Cookie, inserted by a Set-Cookie directive from a server, belong to the same persistence session.
+* SSLSESSION - Connections that have the same SSL Session ID belong to the same persistence session.
+* CUSTOMSERVERID - Connections with the same server ID form part of the same session. For this persistence type, set the Server ID (CustomServerID) parameter for each service and configure the Rule parameter to identify the server ID in a request.
+* RULE - All connections that match a user defined rule belong to the same persistence session.
+* URLPASSIVE - Requests that have the same server ID in the URL query belong to the same persistence session. The server ID is the hexadecimal representation of the IP address and port of the service to which the request must be forwarded. This persistence type requires a rule to identify the server ID in the request.
+* DESTIP - Connections to the same destination IP address belong to the same persistence session.
+* SRCIPDESTIP - Connections that have the same source IP address and destination IP address belong to the same persistence session.
+* CALLID - Connections that have the same CALL-ID SIP header belong to the same persistence session.
+* RTSPSID - Connections that have the same RTSP Session ID belong to the same persistence session.
+* FIXSESSION - Connections that have the same SenderCompID and TargetCompID values belong to the same persistence session.
+* USERSESSION - Persistence session is created based on the persistence parameter value provided from an extension.
 
 ##### `persistmask`
 
@@ -4623,7 +4959,11 @@ Name of QUIC profile which will be attached to the VServer.
 
 Data type: `Optional[Integer[1, 254]]`
 
-Number of IP addresses that the appliance must generate and assign to the virtual server. The virtual server then functions as a network virtual server, accepting traffic on any of the generated IP addresses. The IP addresses are generated automatically, as follows:\n* For a range of n, the last octet of the address specified by the IP Address parameter increments n-1 times.\n* If the last octet exceeds 255, it rolls over to 0 and the third octet increments by 1.\nNote: The Range parameter assigns multiple IP addresses to one virtual server. To generate an array of virtual servers, each of which owns only one IP address, use brackets in the IP Address and Name parameters to specify the range. For example:\nadd lb vserver my_vserver[1-3] HTTP 192.0.2.[1-3] 80
+Number of IP addresses that the appliance must generate and assign to the virtual server. The virtual server then functions as a network virtual server, accepting traffic on any of the generated IP addresses. The IP addresses are generated automatically, as follows:
+* For a range of n, the last octet of the address specified by the IP Address parameter increments n-1 times.
+* If the last octet exceeds 255, it rolls over to 0 and the third octet increments by 1.
+Note: The Range parameter assigns multiple IP addresses to one virtual server. To generate an array of virtual servers, each of which owns only one IP address, use brackets in the IP Address and Name parameters to specify the range. For example:
+add lb vserver my_vserver[1-3] HTTP 192.0.2.[1-3] 80
 
 ##### `recursionavailable`
 
@@ -4647,13 +4987,16 @@ Rewrite the port and change the protocol to ensure successful HTTP redirects fro
 
 Data type: `Optional[String[1]]`
 
-URL to which to redirect traffic if the virtual server becomes unavailable.\nWARNING! Make sure that the domain in the URL does not match the domain specified for a content switching policy. If it does, requests are continuously redirected to the unavailable virtual server.
+URL to which to redirect traffic if the virtual server becomes unavailable.
+WARNING! Make sure that the domain in the URL does not match the domain specified for a content switching policy. If it does, requests are continuously redirected to the unavailable virtual server.
 
 ##### `resrule`
 
 Data type: `Optional[String]`
 
-Expression specifying which part of a server's response to use for creating rule based persistence sessions (persistence type RULE). Can be either an expression or the name of a named expression.\nExample:\nHTTP.RES.HEADER(\"setcookie\").VALUE(0).TYPECAST_NVLIST_T('=',';').VALUE(\"server1\").
+Expression specifying which part of a server's response to use for creating rule based persistence sessions (persistence type RULE). Can be either an expression or the name of a named expression.
+Example:
+HTTP.RES.HEADER("setcookie").VALUE(0).TYPECAST_NVLIST_T('=',';').VALUE("server1").
 
 ##### `retainconnectionsoncluster`
 
@@ -4665,7 +5008,10 @@ This option enables you to retain existing connections on a node joining a Clust
 
 Data type: `Optional[Enum['PASSIVE', 'ACTIVE']]`
 
-Route Health Injection (RHI) functionality of the NetSaler appliance for advertising the route of the VIP address associated with the virtual server. When Vserver RHI Level (RHI) parameter is set to VSVR_CNTRLD, the following are different RHI behaviors for the VIP address on the basis of RHIstate (RHI STATE) settings on the virtual servers associated with the VIP address:\n* If you set RHI STATE to PASSIVE on all virtual servers, the Citrix ADC always advertises the route for the VIP address.\n* If you set RHI STATE to ACTIVE on all virtual servers, the Citrix ADC advertises the route for the VIP address if at least one of the associated virtual servers is in UP state.\n* If you set RHI STATE to ACTIVE on some and PASSIVE on others, the Citrix ADC advertises the route for the VIP address if at least one of the associated virtual servers, whose RHI STATE set to ACTIVE, is in UP state.
+Route Health Injection (RHI) functionality of the NetSaler appliance for advertising the route of the VIP address associated with the virtual server. When Vserver RHI Level (RHI) parameter is set to VSVR_CNTRLD, the following are different RHI behaviors for the VIP address on the basis of RHIstate (RHI STATE) settings on the virtual servers associated with the VIP address:
+* If you set RHI STATE to PASSIVE on all virtual servers, the Citrix ADC always advertises the route for the VIP address.
+* If you set RHI STATE to ACTIVE on all virtual servers, the Citrix ADC advertises the route for the VIP address if at least one of the associated virtual servers is in UP state.
+* If you set RHI STATE to ACTIVE on some and PASSIVE on others, the Citrix ADC advertises the route for the VIP address if at least one of the associated virtual servers, whose RHI STATE set to ACTIVE, is in UP state.
 
 ##### `rtspnat`
 
@@ -4677,7 +5023,11 @@ Use network address translation (NAT) for RTSP data connections.
 
 Data type: `Optional[String]`
 
-Expression, or name of a named expression, against which traffic is evaluated.\nThe following requirements apply only to the Citrix ADC CLI:\n* If the expression includes one or more spaces, enclose the entire expression in double quotation marks.\n* If the expression itself includes double quotation marks, escape the quotations by using the \\ character.\n* Alternatively, you can use single quotation marks to enclose the rule, in which case you do not have to escape the double quotation marks.
+Expression, or name of a named expression, against which traffic is evaluated.
+The following requirements apply only to the Citrix ADC CLI:
+* If the expression includes one or more spaces, enclose the entire expression in double quotation marks.
+* If the expression itself includes double quotation marks, escape the quotations by using the \ character.
+* Alternatively, you can use single quotation marks to enclose the rule, in which case you do not have to escape the double quotation marks.
 
 ##### `servicename`
 
@@ -4713,7 +5063,13 @@ Action to be performed if spillover is to take effect, but no backup chain to sp
 
 Data type: `Optional[Enum['CONNECTION', 'DYNAMICCONNECTION', 'BANDWIDTH', 'HEALTH', 'LLMQUOTA', 'NONE']]`
 
-Type of threshold that, when exceeded, triggers spillover. Available settings function as follows:\n* CONNECTION - Spillover occurs when the number of client connections exceeds the threshold.\n* DYNAMICCONNECTION - Spillover occurs when the number of client connections at the virtual server exceeds the sum of the maximum client (Max Clients) settings for bound services. Do not specify a spillover threshold for this setting, because the threshold is implied by the Max Clients settings of bound services.\n* BANDWIDTH - Spillover occurs when the bandwidth consumed by the virtual server's incoming and outgoing traffic exceeds the threshold.\n* HEALTH - Spillover occurs when the percentage of weights of the services that are UP drops below the threshold. For example, if services svc1, svc2, and svc3 are bound to a virtual server, with weights 1, 2, and 3, and the spillover threshold is 50%, spillover occurs if svc1 and svc3 or svc2 and svc3 transition to DOWN.\n* LLMQUOTA - Spillover occurs when the LLM token quota of all the services bound the vserver is exhausted. Do not specify a spillover threshold for this setting, because the threshold is implied by the max tokens settings on the bound services.\n* NONE - Spillover does not occur.
+Type of threshold that, when exceeded, triggers spillover. Available settings function as follows:
+* CONNECTION - Spillover occurs when the number of client connections exceeds the threshold.
+* DYNAMICCONNECTION - Spillover occurs when the number of client connections at the virtual server exceeds the sum of the maximum client (Max Clients) settings for bound services. Do not specify a spillover threshold for this setting, because the threshold is implied by the Max Clients settings of bound services.
+* BANDWIDTH - Spillover occurs when the bandwidth consumed by the virtual server's incoming and outgoing traffic exceeds the threshold.
+* HEALTH - Spillover occurs when the percentage of weights of the services that are UP drops below the threshold. For example, if services svc1, svc2, and svc3 are bound to a virtual server, with weights 1, 2, and 3, and the spillover threshold is 50%, spillover occurs if svc1 and svc3 or svc2 and svc3 transition to DOWN.
+* LLMQUOTA - Spillover occurs when the LLM token quota of all the services bound the vserver is exhausted. Do not specify a spillover threshold for this setting, because the threshold is implied by the max tokens settings on the bound services.
+* NONE - Spillover does not occur.
 
 ##### `sopersistence`
 
@@ -4825,8 +5181,10 @@ Data type: `String[1]`
 
 Name for the virtual server. Must begin with an ASCII alphanumeric or underscore (_) character, and must contain only
 ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at sign (@), equal sign (=), and hyphen (-)
-characters. Can be changed after the virtual server is created.\n\nCLI Users: If the name includes one or more spaces,
-enclose the name in double or single quotation marks (for example, \"my vserver\" or 'my vserver').
+characters. Can be changed after the virtual server is created.
+
+CLI Users: If the name includes one or more spaces, enclose the name in double or single quotation marks (for example,
+"my vserver" or 'my vserver').
 
 ### <a name="nitro_lbvserver_service_binding"></a>`nitro_lbvserver_service_binding`
 
@@ -4880,8 +5238,10 @@ Data type: `String[1]`
 
 Name for the virtual server. Must begin with an ASCII alphanumeric or underscore (_) character, and must contain only
 ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at sign (@), equal sign (=), and hyphen (-)
-characters. Can be changed after the virtual server is created.\n\nCLI Users: If the name includes one or more spaces,
-enclose the name in double or single quotation marks (for example, \"my vserver\" or 'my vserver').
+characters. Can be changed after the virtual server is created.
+
+CLI Users: If the name includes one or more spaces, enclose the name in double or single quotation marks (for example,
+"my vserver" or 'my vserver').
 
 ##### <a name="-nitro_lbvserver_service_binding--servicename"></a>`servicename`
 
@@ -4943,8 +5303,10 @@ Data type: `String[1]`
 
 Name for the virtual server. Must begin with an ASCII alphanumeric or underscore (_) character, and must contain only
 ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at sign (@), equal sign (=), and hyphen (-)
-characters. Can be changed after the virtual server is created.\n\nCLI Users: If the name includes one or more spaces,
-enclose the name in double or single quotation marks (for example, \"my vserver\" or 'my vserver').
+characters. Can be changed after the virtual server is created.
+
+CLI Users: If the name includes one or more spaces, enclose the name in double or single quotation marks (for example,
+"my vserver" or 'my vserver').
 
 ##### <a name="-nitro_lbvserver_servicegroup_binding--servicegroupname"></a>`servicegroupname`
 
@@ -5067,9 +5429,10 @@ namevar
 
 Data type: `String[1]`
 
-Name for the server.\nMust begin with an ASCII alphabetic or underscore (_) character, and must contain only ASCII
-alphanumeric, underscore, hash (#), period (.), space, colon (:), at (@), equals (=), and hyphen (-) characters.\nCan be
-changed after the name is created.
+Name for the server.
+Must begin with an ASCII alphabetic or underscore (_) character, and must contain only ASCII alphanumeric, underscore,
+hash (#), period (.), space, colon (:), at (@), equals (=), and hyphen (-) characters.
+Can be changed after the name is created.
 
 ### <a name="nitro_service"></a>`nitro_service`
 
@@ -5104,7 +5467,8 @@ Enable logging of AppFlow information.
 
 Data type: `Optional[Enum['YES', 'NO']]`
 
-Use the transparent cache redirection virtual server to forward requests to the cache server.\nNote: Do not specify this parameter if you set the Cache Type parameter.
+Use the transparent cache redirection virtual server to forward requests to the cache server.
+Note: Do not specify this parameter if you set the Cache Type parameter.
 
 ##### `cachetype`
 
@@ -5122,7 +5486,7 @@ Before forwarding a request to the service, insert an HTTP header with the clien
 
 Data type: `Optional[String[1]]`
 
-Name for the HTTP header whose value must be set to the IP address of the client. Used with the Client IP parameter. If you set the Client IP parameter, and you do not specify a name for the header, the appliance uses the header name specified for the global Client IP Header parameter (the cipHeader parameter in the set ns param CLI command or the Client IP Header parameter in the Configure HTTP Parameters dialog box at System > Settings > Change HTTP parameters). If the global Client IP Header parameter is not specified, the appliance inserts a header with the name \"client-ip.\"
+Name for the HTTP header whose value must be set to the IP address of the client. Used with the Client IP parameter. If you set the Client IP parameter, and you do not specify a name for the header, the appliance uses the header name specified for the global Client IP Header parameter (the cipHeader parameter in the set ns param CLI command or the Client IP Header parameter in the Configure HTTP Parameters dialog box at System > Settings > Change HTTP parameters). If the global Client IP Header parameter is not specified, the appliance inserts a header with the name "client-ip."
 
 ##### `cka`
 
@@ -5196,7 +5560,9 @@ A numerical identifier that can be used by hash based load balancing methods. Mu
 
 Data type: `Optional[Enum['YES', 'NO']]`
 
-Monitor the health of this service. Available settings function as follows:\nYES - Send probes to check the health of the service.\nNO - Do not send probes to check the health of the service. With the NO option, the appliance shows the service as UP at all times.
+Monitor the health of this service. Available settings function as follows:
+YES - Send probes to check the health of the service.
+NO - Do not send probes to check the health of the service. With the NO option, the appliance shows the service as UP at all times.
 
 ##### `httpprofilename`
 
@@ -5226,7 +5592,8 @@ Maximum number of simultaneous open connections to the service.
 
 Data type: `Optional[Integer[0, 65535]]`
 
-Maximum number of requests that can be sent on a persistent connection to the service.\nNote: Connection requests beyond this value are rejected.
+Maximum number of requests that can be sent on a persistent connection to the service.
+Note: Connection requests beyond this value are rejected.
 
 ##### `mcpprofilename`
 
@@ -5346,7 +5713,8 @@ Integer value that uniquely identifies the traffic domain in which you want to c
 
 Data type: `Optional[Enum['YES', 'NO']]`
 
-Use the proxy port as the source port when initiating connections with the server. With the NO setting, the client-side connection port is used as the source port for the server-side connection.\nNote: This parameter is available only when the Use Source IP (USIP) parameter is set to YES.
+Use the proxy port as the source port when initiating connections with the server. With the NO setting, the client-side connection port is used as the source port for the server-side connection.
+Note: This parameter is available only when the Use Source IP (USIP) parameter is set to YES.
 
 ##### `usip`
 
@@ -5531,7 +5899,8 @@ Flag to check if kafka broker servicegroup is of type bootstrap or not.
 
 Data type: `Optional[Enum['YES', 'NO']]`
 
-Use the transparent cache redirection virtual server to forward the request to the cache server.\nNote: Do not set this parameter if you set the Cache Type.
+Use the transparent cache redirection virtual server to forward the request to the cache server.
+Note: Do not set this parameter if you set the Cache Type.
 
 ##### `cachetype`
 
@@ -5611,7 +5980,9 @@ The hash identifier for the service. This must be unique for each service. This 
 
 Data type: `Optional[Enum['YES', 'NO']]`
 
-Monitor the health of this service.  Available settings function as follows:\nYES - Send probes to check the health of the service.\nNO - Do not send probes to check the health of the service. With the NO option, the appliance shows the service as UP at all times.
+Monitor the health of this service.  Available settings function as follows:
+YES - Send probes to check the health of the service.
+NO - Do not send probes to check the health of the service. With the NO option, the appliance shows the service as UP at all times.
 
 ##### `httpprofilename`
 
@@ -5635,7 +6006,8 @@ Maximum number of simultaneous open connections for the service group.
 
 Data type: `Optional[Integer[0, 65535]]`
 
-Maximum number of requests that can be sent on a persistent connection to the service group.\nNote: Connection requests beyond this value are rejected.
+Maximum number of requests that can be sent on a persistent connection to the service group.
+Note: Connection requests beyond this value are rejected.
 
 ##### `mcpprofilename`
 
@@ -5773,7 +6145,8 @@ Name of the Kafka topic.
 
 Data type: `Optional[Enum['YES', 'NO']]`
 
-Use the proxy port as the source port when initiating connections with the server. With the NO setting, the client-side connection port is used as the source port for the server-side connection.\nNote: This parameter is available only when the Use Source IP (USIP) parameter is set to YES.
+Use the proxy port as the source port when initiating connections with the server. With the NO setting, the client-side connection port is used as the source port for the server-side connection.
+Note: This parameter is available only when the Use Source IP (USIP) parameter is set to YES.
 
 ##### `usip`
 
@@ -6045,7 +6418,7 @@ The following parameters are available in the `nitro_servicegroup_servicegroupme
 
 namevar
 
-Data type: `Pattern[/\\A\\d+\\z/]`
+Data type: `Pattern[/\A\d+\z/]`
 _*this data type contains a regex that may not be accurately reflected in generated documentation_
 
 Server port number. A string of digits, as in the title: quote the value.
@@ -6119,7 +6492,10 @@ Name of the HSM key that was created in the External Hardware Security Module (H
 
 Data type: `Optional[Enum['DER', 'PEM', 'PFX']]`
 
-Input format of the certificate and the private-key files. The three formats supported by the appliance are:\nPEM - Privacy Enhanced Mail\nDER - Distinguished Encoding Rule\nPFX - Personal Information Exchange
+Input format of the certificate and the private-key files. The three formats supported by the appliance are:
+PEM - Privacy Enhanced Mail
+DER - Distinguished Encoding Rule
+PFX - Personal Information Exchange
 
 ##### `key`
 
@@ -6164,9 +6540,11 @@ Data type: `String[1]`
 
 Name for the certificate and private-key pair. Must begin with an ASCII alphanumeric or underscore (_) character, and
 must contain only ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at (@), equals (=), and hyphen
-(-) characters. Cannot be changed after the certificate-key pair is created.\n\nThe following requirement applies only
-to the Citrix ADC CLI:\nIf the name includes one or more spaces, enclose the name in double or single quotation marks
-(for example, \"my cert\" or 'my cert'). (NITRO: `certkey`)
+(-) characters. Cannot be changed after the certificate-key pair is created.
+
+The following requirement applies only to the Citrix ADC CLI:
+If the name includes one or more spaces, enclose the name in double or single quotation marks (for example, "my cert" or
+'my cert'). (NITRO: `certkey`)
 
 ##### <a name="-nitro_sslcertkey--nodomaincheck"></a>`nodomaincheck`
 
@@ -6225,13 +6603,15 @@ State of client authentication. If client authentication is enabled, the virtual
 
 Data type: `Optional[Enum['Mandatory', 'Optional']]`
 
-Type of client authentication. If this parameter is set to MANDATORY, the appliance terminates the SSL handshake if the SSL client does not provide a valid certificate. With the OPTIONAL setting, the appliance requests a certificate from the SSL clients but proceeds with the SSL transaction even if the client presents an invalid certificate.\nCaution: Define proper access control policies before changing this setting to Optional.
+Type of client authentication. If this parameter is set to MANDATORY, the appliance terminates the SSL handshake if the SSL client does not provide a valid certificate. With the OPTIONAL setting, the appliance requests a certificate from the SSL clients but proceeds with the SSL transaction even if the client presents an invalid certificate.
+Caution: Define proper access control policies before changing this setting to Optional.
 
 ##### `defaultsni`
 
 Data type: `Optional[String[1, 126]]`
 
-Default domain name supported by the SSL virtual server. The parameter is effective, when zero touch certificate management is active for the SSL virtual server i.e. no manual SNI cert or default server cert is bound to the v-server.\nFor SSL transactions, when SNI is not presented by the client, server-certificate corresponding to the default SNI, if available in the cert-store, is selected else connection is terminated.
+Default domain name supported by the SSL virtual server. The parameter is effective, when zero touch certificate management is active for the SSL virtual server i.e. no manual SNI cert or default server cert is bound to the v-server.
+For SSL transactions, when SNI is not presented by the client, server-certificate corresponding to the default SNI, if available in the cert-store, is selected else connection is terminated.
 
 ##### `dh`
 
@@ -6249,7 +6629,10 @@ Number of interactions, between the client and the Citrix ADC, after which the D
 
 Data type: `Optional[Enum['YES', 'NO']]`
 
-Whether or not the SSL Virtual Server will require a DHE key exchange to occur when a PSK is accepted during a TLS 1.3 resumption handshake.\nA DHE key exchange ensures forward secrecy even in the event that ticket keys are compromised, at the expense of an additional round trip and resources required to carry out the DHE key exchange.\nIf disabled, a DHE key exchange will be performed when a PSK is accepted but only if requested by the client.\nIf enabled, the server will require a DHE key exchange when a PSK is accepted regardless of whether the client supports combined PSK-DHE key exchange. This setting only has an effect when resumption is enabled.
+Whether or not the SSL Virtual Server will require a DHE key exchange to occur when a PSK is accepted during a TLS 1.3 resumption handshake.
+A DHE key exchange ensures forward secrecy even in the event that ticket keys are compromised, at the expense of an additional round trip and resources required to carry out the DHE key exchange.
+If disabled, a DHE key exchange will be performed when a PSK is accepted but only if requested by the client.
+If enabled, the server will require a DHE key exchange when a PSK is accepted regardless of whether the client supports combined PSK-DHE key exchange. This setting only has an effect when resumption is enabled.
 
 ##### `dhfile`
 
@@ -6315,7 +6698,9 @@ Set the maximum time, in seconds, in the strict transport security (STS) header 
 
 Data type: `Optional[Enum['ENABLED', 'DISABLED']]`
 
-State of OCSP stapling support on the SSL virtual server. Supported only if the protocol used is higher than SSLv3. Possible values:\nENABLED: The appliance sends a request to the OCSP responder to check the status of the server certificate and caches the response for the specified time. If the response is valid at the time of SSL handshake with the client, the OCSP-based server certificate status is sent to the client during the handshake.\nDISABLED: The appliance does not check the status of the server certificate.
+State of OCSP stapling support on the SSL virtual server. Supported only if the protocol used is higher than SSLv3. Possible values:
+ENABLED: The appliance sends a request to the OCSP responder to check the status of the server certificate and caches the response for the specified time. If the response is valid at the time of SSL handshake with the client, the OCSP-based server certificate status is sent to the client during the handshake.
+DISABLED: The appliance does not check the status of the server certificate.
 
 ##### `preload`
 
@@ -6327,7 +6712,11 @@ Flag indicates the consent of the site owner to have their domain preloaded.
 
 Data type: `Optional[Enum['Always', 'Merge', 'Ignore', 'Timer']]`
 
-Trigger encryption on the basis of the PUSH flag value. Available settings function as follows:\n* ALWAYS - Any PUSH packet triggers encryption.\n* IGNORE - Ignore PUSH packet for triggering encryption.\n* MERGE - For a consecutive sequence of PUSH packets, the last PUSH packet triggers encryption.\n* TIMER - PUSH packet triggering encryption is delayed by the time defined in the set ssl parameter command or in the Change Advanced SSL Settings dialog box.
+Trigger encryption on the basis of the PUSH flag value. Available settings function as follows:
+* ALWAYS - Any PUSH packet triggers encryption.
+* IGNORE - Ignore PUSH packet for triggering encryption.
+* MERGE - For a consecutive sequence of PUSH packets, the last PUSH packet triggers encryption.
+* TIMER - PUSH packet triggering encryption is delayed by the time defined in the set ssl parameter command or in the Change Advanced SSL Settings dialog box.
 
 ##### `redirectportrewrite`
 
@@ -6369,7 +6758,8 @@ State of SSLv2 protocol support for the SSL Virtual Server.
 
 Data type: `Optional[Enum['ENABLED', 'DISABLED']]`
 
-State of SSLv3 protocol support for the SSL Virtual Server.\nNote: On platforms with SSL acceleration chips, if the SSL chip does not support SSLv3, this parameter cannot be set to ENABLED.
+State of SSLv3 protocol support for the SSL Virtual Server.
+Note: On platforms with SSL acceleration chips, if the SSL chip does not support SSLv3, this parameter cannot be set to ENABLED.
 
 ##### `sslclientlogs`
 
@@ -6387,7 +6777,10 @@ Name of the SSL profile that contains SSL settings for the virtual server.
 
 Data type: `Optional[Enum['ENABLED', 'DISABLED']]`
 
-State of HTTPS redirects for the SSL virtual server.\n\nFor an SSL session, if the client browser receives a redirect message, the browser tries to connect to the new location. However, the secure SSL session breaks if the object has moved from a secure site (https://) to an unsecure site (http://). Typically, a warning message appears on the screen, prompting the user to continue or disconnect.\nIf SSL Redirect is ENABLED, the redirect message is automatically converted from http:// to https:// and the SSL session does not break.
+State of HTTPS redirects for the SSL virtual server.
+
+For an SSL session, if the client browser receives a redirect message, the browser tries to connect to the new location. However, the secure SSL session breaks if the object has moved from a secure site (https://) to an unsecure site (http://). Typically, a warning message appears on the screen, prompting the user to continue or disconnect.
+If SSL Redirect is ENABLED, the redirect message is automatically converted from http:// to https:// and the SSL session does not break.
 
 ##### `sslv2redirect`
 
@@ -6441,13 +6834,16 @@ State of TLSv1.3 protocol support for the SSL Virtual Server.
 
 Data type: `Optional[Integer[1, 10]]`
 
-Number of tickets the SSL Virtual Server will issue anytime TLS 1.3 is negotiated, ticket-based resumption is enabled, and either (1) a handshake completes or (2) post-handhsake client auth completes.\nThis value can be increased to enable clients to open multiple parallel connections using a fresh ticket for each connection.\nNo tickets are sent if resumption is disabled.
+Number of tickets the SSL Virtual Server will issue anytime TLS 1.3 is negotiated, ticket-based resumption is enabled, and either (1) a handshake completes or (2) post-handhsake client auth completes.
+This value can be increased to enable clients to open multiple parallel connections using a fresh ticket for each connection.
+No tickets are sent if resumption is disabled.
 
 ##### `zerorttearlydata`
 
 Data type: `Optional[Enum['ENABLED', 'DISABLED']]`
 
-State of TLS 1.3 0-RTT early data support for the SSL Virtual Server. This setting only has an effect if resumption is enabled, as early data cannot be sent along with an initial handshake.\nEarly application data has significantly different security properties - in particular there is no guarantee that the data cannot be replayed.
+State of TLS 1.3 0-RTT early data support for the SSL Virtual Server. This setting only has an effect if resumption is enabled, as early data cannot be sent along with an initial handshake.
+Early application data has significantly different security properties - in particular there is no guarantee that the data cannot be replayed.
 
 #### Parameters
 

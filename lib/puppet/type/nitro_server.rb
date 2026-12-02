@@ -23,7 +23,9 @@ The title is the NITRO `name`.
     },
     name: {
       type: "String[1]",
-      desc: "Name for the server.\nMust begin with an ASCII alphabetic or underscore (_) character, and must contain only ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at (@), equals (=), and hyphen (-) characters.\nCan be changed after the name is created.",
+      desc: 'Name for the server.
+Must begin with an ASCII alphabetic or underscore (_) character, and must contain only ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at (@), equals (=), and hyphen (-) characters.
+Can be changed after the name is created.',
       behaviour: :namevar,
     },
     comment: {

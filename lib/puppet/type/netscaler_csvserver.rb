@@ -26,12 +26,16 @@ Puppet::ResourceApi.register_type(
     },
     purge_bindings: {
       type: "Optional[String]",
-      desc: "Remove the rewrite and responder policy bindings of the virtual server that the catalog does not declare.\n\nIgnored: it did not work in puppetlabs-netscaler, and this module has no rewrite or responder policy bindings.",
+      desc: 'Remove the rewrite and responder policy bindings of the virtual server that the catalog does not declare.
+
+Ignored: it did not work in puppetlabs-netscaler, and this module has no rewrite or responder policy bindings.',
       behaviour: :parameter,
     },
     traffic_domain: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "Integer value that uniquely identifies the traffic domain in which you want to configure the entity. If you do not specify an ID, the entity becomes part of the default traffic domain, which has an ID of 0.\nMinimum value = 0\nMaximum value = 4094",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: 'Integer value that uniquely identifies the traffic domain in which you want to configure the entity. If you do not specify an ID, the entity becomes part of the default traffic domain, which has an ID of 0.
+Minimum value = 0
+Maximum value = 4094',
       behaviour: :init_only,
     },
     service_type: {
@@ -48,13 +52,16 @@ Puppet::ResourceApi.register_type(
       desc: "The IP Pattern of the virtual server.",
     },
     range: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "An IP address range.\nMinimum value: 1\nMaximum value: 254",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: 'An IP address range.
+Minimum value: 1
+Maximum value: 254',
       behaviour: :init_only,
     },
     port: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "A port number for the virtual server.\nMinimum value: 1",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: 'A port number for the virtual server.
+Minimum value: 1',
       behaviour: :init_only,
     },
     state: {
@@ -74,16 +81,23 @@ Puppet::ResourceApi.register_type(
       desc: "The redirect URL for content switching.",
     },
     client_timeout: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "Client timeout in seconds.\nMaximum value: 31536000",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: 'Client timeout in seconds.
+Maximum value: 31536000',
     },
     precedence: {
       type: "Optional[String]",
-      desc: "The precedence on the content switching virtual server between rule-based and URL-based policies. The default precedence is set to RULE.\nIf the precedence is configured as RULE, the incoming request is applied against the content switching policies created with the -rule argument. If none of the rules match, then the URL in the request is applied against the content switching policies created with the -url option.\nFor example, this precedence can be used if certain client attributes (such as a specific type of browser) need to be served different content and all other clients can be served from the content distributed among the servers.\nIf the precedence is configured as URL, the incoming request URL is applied against the content switching policies created with the -url option. If none of the policies match, then the request is applied against the content switching policies created with the -rule option.\nAlso, this precedence can be used if some content (such as images) is the same for all clients, but other content (such as text) is different for different clients. In this case, the images will be served to all clients, but the text will be served to specific clients based on specific attributes, such as Accept-Language. Valid options: RULE, URL.",
+      desc: 'The precedence on the content switching virtual server between rule-based and URL-based policies. The default precedence is set to RULE.
+If the precedence is configured as RULE, the incoming request is applied against the content switching policies created with the -rule argument. If none of the rules match, then the URL in the request is applied against the content switching policies created with the -url option.
+For example, this precedence can be used if certain client attributes (such as a specific type of browser) need to be served different content and all other clients can be served from the content distributed among the servers.
+If the precedence is configured as URL, the incoming request URL is applied against the content switching policies created with the -url option. If none of the policies match, then the request is applied against the content switching policies created with the -rule option.
+Also, this precedence can be used if some content (such as images) is the same for all clients, but other content (such as text) is different for different clients. In this case, the images will be served to all clients, but the text will be served to specific clients based on specific attributes, such as Accept-Language. Valid options: RULE, URL.',
     },
     case_sensitive: {
       type: "Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]",
-      desc: "The URL lookup case option on the content switching vserver.\nIf case sensitivity of a content switching virtual server is set to 'ON', the URLs /a/1.html and /A/1.HTML are treated differently and may have different targets (set by content switching policies).\nIf case sensitivity is set to 'OFF', the URLs /a/1.html and /A/1.HTML are treated the same, and will be switched to the same target.",
+      desc: "The URL lookup case option on the content switching vserver.
+If case sensitivity of a content switching virtual server is set to 'ON', the URLs /a/1.html and /A/1.HTML are treated differently and may have different targets (set by content switching policies).
+If case sensitivity is set to 'OFF', the URLs /a/1.html and /A/1.HTML are treated the same, and will be switched to the same target.",
     },
     spillover_method: {
       type: "Optional[String]",
@@ -94,12 +108,15 @@ Puppet::ResourceApi.register_type(
       desc: "The state of the spillover persistence.",
     },
     spillover_threshold: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "If the spillover method is set to CONNECTION or DYNAMICCONNECTION, this value is treated as the maximum number of connections a virtual server will handle before spillover takes place. If the spillover method is set to BANDWIDTH, this value is treated as the amount of incoming and outgoing traffic (in Kbps) a vserver will handle before spillover takes place.\nMinimum value: 1\nMaximum value: 4294967287",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: 'If the spillover method is set to CONNECTION or DYNAMICCONNECTION, this value is treated as the maximum number of connections a virtual server will handle before spillover takes place. If the spillover method is set to BANDWIDTH, this value is treated as the amount of incoming and outgoing traffic (in Kbps) a vserver will handle before spillover takes place.
+Minimum value: 1
+Maximum value: 4294967287',
     },
     spillover_backup_action: {
       type: "Optional[String]",
-      desc: "Action to be performed if spillover is to take effect, but no backup chain to spillover is usable or exists.\nValid options: DROP, ACCEPT, REDIRECT",
+      desc: 'Action to be performed if spillover is to take effect, but no backup chain to spillover is usable or exists.
+Valid options: DROP, ACCEPT, REDIRECT',
     },
     redirect_port_rewrite: {
       type: "Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]",
@@ -119,11 +136,15 @@ Puppet::ResourceApi.register_type(
     },
     virtual_server_ip_port_insertion: {
       type: "Optional[String]",
-      desc: "The virtual IP and port header insertion option for the vserver.\nVIPADDR - Header contains the vserver's IP address and port number without any translation.\nOFF - The virtual IP and port header insertion option is disabled.\nV6TOV4MAPPING - Header contains the mapped IPv4 address that corresponds to the IPv6 address of the vserver and the port number. An IPv6 address can be mapped to a user-specified IPv4 address using the set ns ip6 command.",
+      desc: "The virtual IP and port header insertion option for the vserver.
+VIPADDR - Header contains the vserver's IP address and port number without any translation.
+OFF - The virtual IP and port header insertion option is disabled.
+V6TOV4MAPPING - Header contains the mapped IPv4 address that corresponds to the IPv6 address of the vserver and the port number. An IPv6 address can be mapped to a user-specified IPv4 address using the set ns ip6 command.",
     },
     vip_header_name: {
       type: "Optional[String]",
-      desc: "Name of virtual server IP and port header, for use with the VServer IP Port Insertion parameter.\nMinimum length = 1",
+      desc: 'Name of virtual server IP and port header, for use with the VServer IP Port Insertion parameter.
+Minimum length = 1',
     },
     rtsp_natting: {
       type: "Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]",
@@ -139,11 +160,13 @@ Puppet::ResourceApi.register_type(
     },
     listen_policy: {
       type: "Optional[String]",
-      desc: "Use this parameter to specify the listen policy for CS Vserver.\nThe string can be either an existing expression name (configured using add policy expression command) or else it can be an in-line expression with a maximum of 1499 characters.",
+      desc: 'Use this parameter to specify the listen policy for CS Vserver.
+The string can be either an existing expression name (configured using add policy expression command) or else it can be an in-line expression with a maximum of 1499 characters.',
     },
     listen_priority: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "Use this parameter to specify the priority for listen policy of CS Vserver.\nMaximum value: 100",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: 'Use this parameter to specify the priority for listen policy of CS Vserver.
+Maximum value: 100',
     },
     authentication_401: {
       type: "Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]",
@@ -163,7 +186,8 @@ Puppet::ResourceApi.register_type(
     },
     push_label_expression: {
       type: "Optional[String]",
-      desc: "Use this parameter to specify the expression to extract the label in response from server.\nThe string can be either a named expression (configured using add policy expression command) or else it can be an in-line expression with a maximum of 63 characters.",
+      desc: 'Use this parameter to specify the expression to extract the label in response from server.
+The string can be either a named expression (configured using add policy expression command) or else it can be an in-line expression with a maximum of 63 characters.',
     },
     push_multiple_clients: {
       type: "Optional[Variant[Boolean, Enum['true', 'TRUE', 'yes', 'YES', 'enabled', 'ENABLED', 'on', 'ON', 'false', 'FALSE', 'no', 'NO', 'disabled', 'DISABLED', 'off', 'OFF']]]",
@@ -198,7 +222,7 @@ Puppet::ResourceApi.register_type(
       desc: "Use L2 Parameters to identify a connection",
     },
     mysql_protocol_version: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
       desc: "The protocol version returned by the mysql vserver.",
     },
     mysql_server_version: {
@@ -206,11 +230,11 @@ Puppet::ResourceApi.register_type(
       desc: "The server version string returned by the mysql vserver.",
     },
     mysql_character_set: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
       desc: "The character set returned by the mysql vserver.",
     },
     mysql_server_capabilities: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
       desc: "The server capabilities returned by the mysql vserver.",
     },
     appflow_logging: {
@@ -230,8 +254,10 @@ Puppet::ResourceApi.register_type(
       desc: "The IP Mask of the virtual server IP Pattern",
     },
     spillover_persistence_timeout: {
-      type: "Optional[Variant[Integer, Pattern[/\\A\\d+\\z/]]]",
-      desc: "The spillover persistency entry timeout.\nMinimum value: 2\nMaximum value: 1440",
+      type: 'Optional[Variant[Integer, Pattern[/\A\d+\z/]]]',
+      desc: 'The spillover persistency entry timeout.
+Minimum value: 2
+Maximum value: 1440',
     },
     rhi_state: {
       type: "Optional[String]",

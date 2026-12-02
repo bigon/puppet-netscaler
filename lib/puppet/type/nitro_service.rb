@@ -41,7 +41,8 @@ The title is the NITRO `name`.
     },
     cacheable: {
       type: "Optional[Enum['YES', 'NO']]",
-      desc: "Use the transparent cache redirection virtual server to forward requests to the cache server.\nNote: Do not specify this parameter if you set the Cache Type parameter.",
+      desc: 'Use the transparent cache redirection virtual server to forward requests to the cache server.
+Note: Do not specify this parameter if you set the Cache Type parameter.',
     },
     cachetype: {
       type: "Optional[Enum['TRANSPARENT', 'REVERSE', 'FORWARD']]",
@@ -54,7 +55,7 @@ The title is the NITRO `name`.
     },
     cipheader: {
       type: "Optional[String[1]]",
-      desc: "Name for the HTTP header whose value must be set to the IP address of the client. Used with the Client IP parameter. If you set the Client IP parameter, and you do not specify a name for the header, the appliance uses the header name specified for the global Client IP Header parameter (the cipHeader parameter in the set ns param CLI command or the Client IP Header parameter in the Configure HTTP Parameters dialog box at System > Settings > Change HTTP parameters). If the global Client IP Header parameter is not specified, the appliance inserts a header with the name \"client-ip.\"",
+      desc: 'Name for the HTTP header whose value must be set to the IP address of the client. Used with the Client IP parameter. If you set the Client IP parameter, and you do not specify a name for the header, the appliance uses the header name specified for the global Client IP Header parameter (the cipHeader parameter in the set ns param CLI command or the Client IP Header parameter in the Configure HTTP Parameters dialog box at System > Settings > Change HTTP parameters). If the global Client IP Header parameter is not specified, the appliance inserts a header with the name "client-ip."',
     },
     cka: {
       type: "Optional[Enum['YES', 'NO']]",
@@ -109,7 +110,9 @@ The title is the NITRO `name`.
     },
     healthmonitor: {
       type: "Optional[Enum['YES', 'NO']]",
-      desc: "Monitor the health of this service. Available settings function as follows:\nYES - Send probes to check the health of the service.\nNO - Do not send probes to check the health of the service. With the NO option, the appliance shows the service as UP at all times.",
+      desc: 'Monitor the health of this service. Available settings function as follows:
+YES - Send probes to check the health of the service.
+NO - Do not send probes to check the health of the service. With the NO option, the appliance shows the service as UP at all times.',
     },
     httpprofilename: {
       type: "Optional[String[1, 127]]",
@@ -134,7 +137,8 @@ The title is the NITRO `name`.
     },
     maxreq: {
       type: "Optional[Integer[0, 65535]]",
-      desc: "Maximum number of requests that can be sent on a persistent connection to the service.\nNote: Connection requests beyond this value are rejected.",
+      desc: 'Maximum number of requests that can be sent on a persistent connection to the service.
+Note: Connection requests beyond this value are rejected.',
     },
     mcpprofilename: {
       type: "Optional[String]",
@@ -223,7 +227,8 @@ The title is the NITRO `name`.
     },
     useproxyport: {
       type: "Optional[Enum['YES', 'NO']]",
-      desc: "Use the proxy port as the source port when initiating connections with the server. With the NO setting, the client-side connection port is used as the source port for the server-side connection.\nNote: This parameter is available only when the Use Source IP (USIP) parameter is set to YES.",
+      desc: 'Use the proxy port as the source port when initiating connections with the server. With the NO setting, the client-side connection port is used as the source port for the server-side connection.
+Note: This parameter is available only when the Use Source IP (USIP) parameter is set to YES.',
     },
     usip: {
       type: "Optional[Enum['YES', 'NO']]",

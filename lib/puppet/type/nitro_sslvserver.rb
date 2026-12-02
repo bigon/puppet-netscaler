@@ -39,11 +39,13 @@ This entity cannot be created or deleted; it exists together with its parent and
     },
     clientcert: {
       type: "Optional[Enum['Mandatory', 'Optional']]",
-      desc: "Type of client authentication. If this parameter is set to MANDATORY, the appliance terminates the SSL handshake if the SSL client does not provide a valid certificate. With the OPTIONAL setting, the appliance requests a certificate from the SSL clients but proceeds with the SSL transaction even if the client presents an invalid certificate.\nCaution: Define proper access control policies before changing this setting to Optional.",
+      desc: 'Type of client authentication. If this parameter is set to MANDATORY, the appliance terminates the SSL handshake if the SSL client does not provide a valid certificate. With the OPTIONAL setting, the appliance requests a certificate from the SSL clients but proceeds with the SSL transaction even if the client presents an invalid certificate.
+Caution: Define proper access control policies before changing this setting to Optional.',
     },
     defaultsni: {
       type: "Optional[String[1, 126]]",
-      desc: "Default domain name supported by the SSL virtual server. The parameter is effective, when zero touch certificate management is active for the SSL virtual server i.e. no manual SNI cert or default server cert is bound to the v-server.\nFor SSL transactions, when SNI is not presented by the client, server-certificate corresponding to the default SNI, if available in the cert-store, is selected else connection is terminated.",
+      desc: 'Default domain name supported by the SSL virtual server. The parameter is effective, when zero touch certificate management is active for the SSL virtual server i.e. no manual SNI cert or default server cert is bound to the v-server.
+For SSL transactions, when SNI is not presented by the client, server-certificate corresponding to the default SNI, if available in the cert-store, is selected else connection is terminated.',
     },
     dh: {
       type: "Optional[Enum['ENABLED', 'DISABLED']]",
@@ -55,7 +57,10 @@ This entity cannot be created or deleted; it exists together with its parent and
     },
     dhekeyexchangewithpsk: {
       type: "Optional[Enum['YES', 'NO']]",
-      desc: "Whether or not the SSL Virtual Server will require a DHE key exchange to occur when a PSK is accepted during a TLS 1.3 resumption handshake.\nA DHE key exchange ensures forward secrecy even in the event that ticket keys are compromised, at the expense of an additional round trip and resources required to carry out the DHE key exchange.\nIf disabled, a DHE key exchange will be performed when a PSK is accepted but only if requested by the client.\nIf enabled, the server will require a DHE key exchange when a PSK is accepted regardless of whether the client supports combined PSK-DHE key exchange. This setting only has an effect when resumption is enabled.",
+      desc: 'Whether or not the SSL Virtual Server will require a DHE key exchange to occur when a PSK is accepted during a TLS 1.3 resumption handshake.
+A DHE key exchange ensures forward secrecy even in the event that ticket keys are compromised, at the expense of an additional round trip and resources required to carry out the DHE key exchange.
+If disabled, a DHE key exchange will be performed when a PSK is accepted but only if requested by the client.
+If enabled, the server will require a DHE key exchange when a PSK is accepted regardless of whether the client supports combined PSK-DHE key exchange. This setting only has an effect when resumption is enabled.',
     },
     dhfile: {
       type: "Optional[String[1]]",
@@ -99,7 +104,9 @@ This entity cannot be created or deleted; it exists together with its parent and
     },
     ocspstapling: {
       type: "Optional[Enum['ENABLED', 'DISABLED']]",
-      desc: "State of OCSP stapling support on the SSL virtual server. Supported only if the protocol used is higher than SSLv3. Possible values:\nENABLED: The appliance sends a request to the OCSP responder to check the status of the server certificate and caches the response for the specified time. If the response is valid at the time of SSL handshake with the client, the OCSP-based server certificate status is sent to the client during the handshake.\nDISABLED: The appliance does not check the status of the server certificate.",
+      desc: 'State of OCSP stapling support on the SSL virtual server. Supported only if the protocol used is higher than SSLv3. Possible values:
+ENABLED: The appliance sends a request to the OCSP responder to check the status of the server certificate and caches the response for the specified time. If the response is valid at the time of SSL handshake with the client, the OCSP-based server certificate status is sent to the client during the handshake.
+DISABLED: The appliance does not check the status of the server certificate.',
     },
     preload: {
       type: "Optional[Enum['YES', 'NO']]",
@@ -107,7 +114,11 @@ This entity cannot be created or deleted; it exists together with its parent and
     },
     pushenctrigger: {
       type: "Optional[Enum['Always', 'Merge', 'Ignore', 'Timer']]",
-      desc: "Trigger encryption on the basis of the PUSH flag value. Available settings function as follows:\n* ALWAYS - Any PUSH packet triggers encryption.\n* IGNORE - Ignore PUSH packet for triggering encryption.\n* MERGE - For a consecutive sequence of PUSH packets, the last PUSH packet triggers encryption.\n* TIMER - PUSH packet triggering encryption is delayed by the time defined in the set ssl parameter command or in the Change Advanced SSL Settings dialog box.",
+      desc: 'Trigger encryption on the basis of the PUSH flag value. Available settings function as follows:
+* ALWAYS - Any PUSH packet triggers encryption.
+* IGNORE - Ignore PUSH packet for triggering encryption.
+* MERGE - For a consecutive sequence of PUSH packets, the last PUSH packet triggers encryption.
+* TIMER - PUSH packet triggering encryption is delayed by the time defined in the set ssl parameter command or in the Change Advanced SSL Settings dialog box.',
     },
     redirectportrewrite: {
       type: "Optional[Enum['ENABLED', 'DISABLED']]",
@@ -135,7 +146,8 @@ This entity cannot be created or deleted; it exists together with its parent and
     },
     ssl3: {
       type: "Optional[Enum['ENABLED', 'DISABLED']]",
-      desc: "State of SSLv3 protocol support for the SSL Virtual Server.\nNote: On platforms with SSL acceleration chips, if the SSL chip does not support SSLv3, this parameter cannot be set to ENABLED.",
+      desc: 'State of SSLv3 protocol support for the SSL Virtual Server.
+Note: On platforms with SSL acceleration chips, if the SSL chip does not support SSLv3, this parameter cannot be set to ENABLED.',
     },
     sslclientlogs: {
       type: "Optional[Enum['ENABLED', 'DISABLED']]",
@@ -147,7 +159,10 @@ This entity cannot be created or deleted; it exists together with its parent and
     },
     sslredirect: {
       type: "Optional[Enum['ENABLED', 'DISABLED']]",
-      desc: "State of HTTPS redirects for the SSL virtual server.\n\nFor an SSL session, if the client browser receives a redirect message, the browser tries to connect to the new location. However, the secure SSL session breaks if the object has moved from a secure site (https://) to an unsecure site (http://). Typically, a warning message appears on the screen, prompting the user to continue or disconnect.\nIf SSL Redirect is ENABLED, the redirect message is automatically converted from http:// to https:// and the SSL session does not break.",
+      desc: 'State of HTTPS redirects for the SSL virtual server.
+
+For an SSL session, if the client browser receives a redirect message, the browser tries to connect to the new location. However, the secure SSL session breaks if the object has moved from a secure site (https://) to an unsecure site (http://). Typically, a warning message appears on the screen, prompting the user to continue or disconnect.
+If SSL Redirect is ENABLED, the redirect message is automatically converted from http:// to https:// and the SSL session does not break.',
     },
     sslv2redirect: {
       type: "Optional[Enum['ENABLED', 'DISABLED']]",
@@ -183,11 +198,14 @@ This entity cannot be created or deleted; it exists together with its parent and
     },
     tls13sessionticketsperauthcontext: {
       type: "Optional[Integer[1, 10]]",
-      desc: "Number of tickets the SSL Virtual Server will issue anytime TLS 1.3 is negotiated, ticket-based resumption is enabled, and either (1) a handshake completes or (2) post-handhsake client auth completes.\nThis value can be increased to enable clients to open multiple parallel connections using a fresh ticket for each connection.\nNo tickets are sent if resumption is disabled.",
+      desc: 'Number of tickets the SSL Virtual Server will issue anytime TLS 1.3 is negotiated, ticket-based resumption is enabled, and either (1) a handshake completes or (2) post-handhsake client auth completes.
+This value can be increased to enable clients to open multiple parallel connections using a fresh ticket for each connection.
+No tickets are sent if resumption is disabled.',
     },
     zerorttearlydata: {
       type: "Optional[Enum['ENABLED', 'DISABLED']]",
-      desc: "State of TLS 1.3 0-RTT early data support for the SSL Virtual Server. This setting only has an effect if resumption is enabled, as early data cannot be sent along with an initial handshake.\nEarly application data has significantly different security properties - in particular there is no guarantee that the data cannot be replayed.",
+      desc: 'State of TLS 1.3 0-RTT early data support for the SSL Virtual Server. This setting only has an effect if resumption is enabled, as early data cannot be sent along with an initial handshake.
+Early application data has significantly different security properties - in particular there is no guarantee that the data cannot be replayed.',
     },
   },
 )

@@ -23,7 +23,11 @@ The title is the NITRO `monitorname`.
     },
     name: {
       type: "String[1]",
-      desc: "Name for the monitor. Must begin with an ASCII alphanumeric or underscore (_) character, and must contain only ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at (@), equals (=), and hyphen (-) characters.\n\nCLI Users:  If the name includes one or more spaces, enclose the name in double or single quotation marks (for example, \"my monitor\" or 'my monitor'). (NITRO: `monitorname`)",
+      desc: <<-'EOS',
+Name for the monitor. Must begin with an ASCII alphanumeric or underscore (_) character, and must contain only ASCII alphanumeric, underscore, hash (#), period (.), space, colon (:), at (@), equals (=), and hyphen (-) characters.
+
+CLI Users:  If the name includes one or more spaces, enclose the name in double or single quotation marks (for example, "my monitor" or 'my monitor'). (NITRO: `monitorname`)
+      EOS
       behaviour: :namevar,
     },
     acctapplicationid: {
@@ -32,7 +36,11 @@ The title is the NITRO `monitorname`.
     },
     action: {
       type: "Optional[Enum['NONE', 'LOG', 'DOWN']]",
-      desc: "Action to perform when the response to an inline monitor (a monitor of type HTTP-INLINE) indicates that the service is down. A service monitored by an inline monitor is considered DOWN if the response code is not one of the codes that have been specified for the Response Code parameter.\nAvailable settings function as follows:\n* NONE - Do not take any action. However, the show service command and the show lb monitor command indicate the total number of responses that were checked and the number of consecutive error responses received after the last successful probe.\n* LOG - Log the event in NSLOG or SYSLOG.\n* DOWN - Mark the service as being down, and then do not direct any traffic to the service until the configured down time has expired. Persistent connections to the service are terminated as soon as the service is marked as DOWN. Also, log the event in NSLOG or SYSLOG.",
+      desc: 'Action to perform when the response to an inline monitor (a monitor of type HTTP-INLINE) indicates that the service is down. A service monitored by an inline monitor is considered DOWN if the response code is not one of the codes that have been specified for the Response Code parameter.
+Available settings function as follows:
+* NONE - Do not take any action. However, the show service command and the show lb monitor command indicate the total number of responses that were checked and the number of consecutive error responses received after the last successful probe.
+* LOG - Log the event in NSLOG or SYSLOG.
+* DOWN - Mark the service as being down, and then do not direct any traffic to the service until the configured down time has expired. Persistent connections to the service are terminated as soon as the service is marked as DOWN. Also, log the event in NSLOG or SYSLOG.',
     },
     alertretries: {
       type: "Optional[Integer[0, 32]]",
@@ -96,7 +104,10 @@ The title is the NITRO `monitorname`.
     },
     evalrule: {
       type: "Optional[String]",
-      desc: "Expression that evaluates the database server's response to a MYSQL-ECV or MSSQL-ECV monitoring query. Must produce a Boolean result. The result determines the state of the server. If the expression returns TRUE, the probe succeeds.\nFor example, if you want the appliance to evaluate the error message to determine the state of the server, use the rule MYSQL.RES.ROW(10) .TEXT_ELEM(2).EQ(\"MySQL\").",
+      desc: <<-'EOS',
+Expression that evaluates the database server's response to a MYSQL-ECV or MSSQL-ECV monitoring query. Must produce a Boolean result. The result determines the state of the server. If the expression returns TRUE, the probe succeeds.
+For example, if you want the appliance to evaluate the error message to determine the state of the server, use the rule MYSQL.RES.ROW(10) .TEXT_ELEM(2).EQ("MySQL").
+      EOS
     },
     failureretries: {
       type: "Optional[Integer[0, 32]]",
@@ -140,7 +151,7 @@ The title is the NITRO `monitorname`.
     },
     httprequest: {
       type: "Optional[String]",
-      desc: "HTTP request to send to the server (for example, \"HEAD /file.html\").",
+      desc: 'HTTP request to send to the server (for example, "HEAD /file.html").',
     },
     inbandsecurityid: {
       type: "Optional[Enum['NO_INBAND_SECURITY', 'TLS']]",
@@ -282,11 +293,13 @@ The title is the NITRO `monitorname`.
     },
     resptimeout: {
       type: "Optional[Integer[1, 20939]]",
-      desc: "Amount of time for which the appliance must wait before it marks a probe as FAILED.  Must be less than the value specified for the Interval parameter.\n\nNote: For UDP-ECV monitors for which a receive string is not configured, response timeout does not apply. For UDP-ECV monitors with no receive string, probe failure is indicated by an ICMP port unreachable error received from the service.",
+      desc: 'Amount of time for which the appliance must wait before it marks a probe as FAILED.  Must be less than the value specified for the Interval parameter.
+
+Note: For UDP-ECV monitors for which a receive string is not configured, response timeout does not apply. For UDP-ECV monitors with no receive string, probe failure is indicated by an ICMP port unreachable error received from the service.',
     },
     resptimeoutthresh: {
       type: "Optional[Integer[0, 100]]",
-      desc: "Response time threshold, specified as a percentage of the Response Time-out parameter. If the response to a monitor probe has not arrived when the threshold is reached, the appliance generates an SNMP trap called monRespTimeoutAboveThresh. After the response time returns to a value below the threshold, the appliance generates a monRespTimeoutBelowThresh SNMP trap. For the traps to be generated, the \"MONITOR-RTO-THRESHOLD\" alarm must also be enabled.",
+      desc: 'Response time threshold, specified as a percentage of the Response Time-out parameter. If the response to a monitor probe has not arrived when the threshold is reached, the appliance generates an SNMP trap called monRespTimeoutAboveThresh. After the response time returns to a value below the threshold, the appliance generates a monRespTimeoutBelowThresh SNMP trap. For the traps to be generated, the "MONITOR-RTO-THRESHOLD" alarm must also be enabled.',
     },
     retries: {
       type: "Optional[Integer[1, 127]]",
@@ -298,7 +311,7 @@ The title is the NITRO `monitorname`.
     },
     rtsprequest: {
       type: "Optional[String]",
-      desc: "RTSP request to send to the server (for example, \"OPTIONS *\").",
+      desc: 'RTSP request to send to the server (for example, "OPTIONS *").',
     },
     scriptargs: {
       type: "Optional[String]",
